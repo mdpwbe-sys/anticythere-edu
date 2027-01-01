@@ -1,13 +1,13 @@
 // Visite guidée. Chaque chapitre attend que sa version soit vraiment à l'écran ; texte et modèle changent ensemble.
 let visite=null;
 // Narration : un fichier par chapitre, chargé au moment de le dire. La voix attend la fin du fondu et laisse un silence avant la scène suivante.
-const NARR=(()=>{let voulue=true,bloquee=false,joue=null;const AVANT=1.3,APRES=1.7,la=()=>window.LECTEUR??=new Audio,N=i=>X.narration?.[i],actif=()=>voulue&&!bloquee&&!!X.narration;
+const NARR=(()=>{let voulue=true,bloquee=false,joue=null;const AVANT=1.3,APRES=1.7,la=()=>window.LECTEUR??=new Audio,N=i=>X.narration?.[i],actif=()=>voulue&&!bloquee&&!!X.narration&&typeof Audio==="function"&&!!Audio.prototype.play;
  const taire=()=>{if(joue){joue=null;la().pause()}SON.baisser(false)};
  return{get actif(){return actif()},get joue(){return joue},taire,
   duree:i=>actif()?Math.max(CHAP[i].s,AVANT+N(i)[0]+APRES):CHAP[i].s,
   basculer(x=!actif()){voulue=x;bloquee=false;const v=visite;if(!x)taire();if(v?.i>=0){v.s=NARR.duree(v.i);if(x){v.tt=0;v.dit=false}else v.tt=Math.min(v.tt,v.s-.1)}puces()},
   // appelé à chaque image de la visite
-  suivre(v){if(!actif()||v.dit||v.tt<AVANT)return;v.dit=true;const a=la(),j={i:v.i,fini:false};joue=j;a.onended=a.onerror=()=>{j.fini=true;if(joue===j)SON.baisser(false)};a.src=window.ANTI.base+"app/voix/"+X.code+"/"+v.i+".m4a";SON.baisser(true);a.play().catch(e=>{if(joue!==j)return;j.fini=true;SON.baisser(false);if(e.name==="NotAllowedError"){bloquee=true;joue=null;v.s=NARR.duree(v.i);puces()}})},
+  suivre(v){if(!actif()||v.dit||v.tt<AVANT)return;v.dit=true;const a=la(),j={i:v.i,fini:false};joue=j;a.onended=a.onerror=()=>{j.fini=true;if(joue===j)SON.baisser(false)};a.src=window.ANTI.base+"app/voix/"+X.code+"/"+v.i+".m4a";SON.baisser(true);Promise.resolve(a.play()).catch(e=>{if(joue!==j)return;j.fini=true;SON.baisser(false);if(e.name==="NotAllowedError"){bloquee=true;joue=null;v.s=NARR.duree(v.i);puces()}})},
   pause(x){if(!joue||joue.fini)return;if(x)la().pause();else la().play().catch(()=>{joue&&(joue.fini=true)});SON.baisser(!x)},
   enCours:v=>!!joue&&joue.i===v.i&&!joue.fini,
   phrase:v=>joue&&joue.i===v.i?(joue.fini||la().currentTime>=N(v.i)[1]-.15?1:0):0}})();
@@ -23,7 +23,7 @@ const FONDU=1.5,trajet=v=>{const c=CHAP[v.i];return c.tenu>=1?0:lisse(Math.max(c
 const pose=p=>({...cadrage(p.az,p.el,p.e?enveloppe(1.35):BOITE(),Math.max(Math.min(p.m,1.06),p.m*Math.min(1,LIBRE.h/480)))});
 function recadrerVisite(){const v=visite;if(v?.poses){v.poses=CHAP[v.i].c.map(pose);if(v.pause){const[a,b]=v.poses,s=calme?1:trajet(v),q={};for(const k in C)q[k]=a[k]+(b[k]-a[k])*s;Object.assign(C,q);Object.assign(cible,q)}sale=true}}
 function debutVisite(i=0){if(visite)return;const neuf=!vueC;visite={i:-1,tt:0,etat:"charge",pause:false,lent:visiteLente,jeton:0,poses:null,dec:null,garde:neuf?null:{a:ACT[0]?.cle||DEFAUT,b:ACT[1]?.cle||"",vueC,choix:{...choix},suivi,histo,diff,ecartC,cible:{...cible},lumiere,deco:!!deco,marche,logV,t}};
- tiroir(null);choisi=null;fiche();document.body.classList.add("visite");$("#film").hidden=false;lumiere="nuit";logV=Math.log10(8/AN);suivi=null;histo=false;choix={};if(!neuf&&!deco&&!sobre)entrer(true);pauser(true);SON.visiter();textesFilm();return chapitre(i)}
+ tiroir(null);choisi=null;fiche();document.body.classList.add("visite");$("#film").hidden=false;lumiere="nuit";logV=Math.log10(8/AN);suivi=null;histo=false;choix={};if(!neuf&&!deco&&!sobre)entrer(true);filtrer(false);pauser(true);SON.visiter();textesFilm();return chapitre(i)}
 let visiteLente=false;
 async function chapitre(i){const v=visite;if(!v)return;if(i>=CHAP.length)return finVisite();i=Math.max(0,i);const j=++v.jeton,c=CHAP[i];v.vise=i;v.etat="charge";NARR.taire();puces();figer();
  try{const ok=await montrer(c.v);if(!ok||visite!==v||j!==v.jeton)return}catch{if(visite===v&&j===v.jeton){fondre();v.etat="erreur";etat(ui("echec",{v:nomV(c.v)}),()=>chapitre(i))}return}

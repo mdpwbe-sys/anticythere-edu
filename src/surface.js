@@ -1,7 +1,7 @@
 // Surface des matières : micro-relief, brillance inégale, usure et patine, projetés sur les trois axes (aucune coordonnée à préparer, aucune géométrie modifiée).
 // P : ech (mm par motif), relief, brille, teinte, raies (rayures, brosse), fil (veines de bois le long de y), tour (stries de tournage), vert (vert-de-gris), use (poli d'usage)
 const SURFACE=(()=>{let tex=null;
- const faire=()=>{let g=77;const al=()=>(g=g*16807%2147483647)/2147483647,N=innerWidth<900?256:512,A=new Float32Array(N*N),B=new Float32Array(N*N),L=new Float32Array(N*N);
+ const faire=()=>{let g=77;const al=()=>(g=g*16807%2147483647)/2147483647,N=leger&&!poche?256:512,A=new Float32Array(N*N),B=new Float32Array(N*N),L=new Float32Array(N*N);
   const octave=(T,n,a)=>{const v=Array.from({length:n*n},al);for(let j=0;j<N;j++){const y=j/N*n,J=y|0;let f=y-J;f*=f*(3-2*f);const r0=J%n*n,r1=(J+1)%n*n;for(let i=0;i<N;i++){const x=i/N*n,I=x|0;let u=x-I;u*=u*(3-2*u);const k=I%n,l=(I+1)%n,p=v[r0+k]+(v[r0+l]-v[r0+k])*u,q=v[r1+k]+(v[r1+l]-v[r1+k])*u;T[j*N+i]+=a*(p+(q-p)*f-.5)}}};
   for(const[n,a]of[[6,.35],[13,.3],[29,.26],[61,.22],[127,.17]])octave(A,n,a);for(const[n,a]of[[3,.6],[7,.45],[17,.25],[41,.15]])octave(L,n,a);
   // piqûres

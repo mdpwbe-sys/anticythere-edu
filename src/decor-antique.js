@@ -93,7 +93,7 @@ function decorAntique(D,leger){
  for(const s of[-1,1]){torche(s*1250,1600,ZF,0);torche(s*LX,1600,300,-s*Math.PI/2);if(!leger)torche(s*850,900,ZA,Math.PI)}
  // lumières
  const LU=[],lum=(l,p,cd,f)=>{l.position.copy(p);l.decay=2;racine.add(l);LU.push([l,cd,f]);return l},cible=new T.Object3D;cible.position.set(0,130,0);racine.add(cible);
- const cle=lum(new T.SpotLight(0xffc896,1,0,.8,.7),V3(-430,640,980),5.6e6,1);cle.target=cible;if(!leger){cle.castShadow=true;cle.shadow.mapSize.set(2048,2048);cle.shadow.camera.near=250;cle.shadow.camera.far=2600;cle.shadow.bias=-.0006;cle.shadow.normalBias=1.2;cle.shadow.radius=5}
+ const cle=lum(new T.SpotLight(0xffc896,1,0,.8,.7),V3(-430,640,980),5.6e6,1);cle.target=cible;{cle.castShadow=true;cle.shadow.mapSize.setScalar(leger?1024:2048);cle.shadow.camera.near=250;cle.shadow.camera.far=2600;cle.shadow.bias=-.0006;cle.shadow.normalBias=1.2;cle.shadow.radius=5}
  lum(new T.PointLight(0xffae6a),p1,1.5e6,2);lum(new T.PointLight(0xffae6a),p2,2.1e6,3);lum(new T.PointLight(0xffc07a),V3(l1.x,l1.y+40,l1.z+12),2.3e4,4);lum(new T.PointLight(0xffa562),V3(0,1250,ZF+620),4.2e6,5);lum(new T.PointLight(0xffb070),V3(0,1300,ZA-700),3.6e6,6);
  const am=new T.HemisphereLight(0x9fb2d6,0x5a3c24,.5);racine.add(am);
  const NU=new T.Color(0x9fb2d6),JO=new T.Color(0xe4edf2),CR=new T.Color(0xd8a58a),CLN=new T.Color(0xffc896),CLJ=new T.Color(0xfff0dc),SOH=new T.Color(0xfff1d8),SOB=new T.Color(0xff9a4e);

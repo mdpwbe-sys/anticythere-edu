@@ -1,7 +1,9 @@
 {
 "meta":{"titre":"El mecanismo de Anticitera, para explorar en 3D","desc":"Explore una reconstrucción digital del mecanismo de Anticitera: engranajes en movimiento, visita guiada, seis versiones comparadas y fuentes científicas.","image":"Reconstrucción digital del mecanismo de Anticitera sobre un banco de trabajo, en un taller imaginario"},
 "ui":{
-"t_affichage":"Visualización","etiquettes":"Etiquetas","leger":"Modo ligero","leger_note":"Para un ordenador lento o sin tarjeta gráfica: imagen menos fina, sin sombras ni halos. Se activa solo si la imagen va a tirones.",
+"commandes":"Controles","qualite":"Calidad de imagen","p_auto":"Automática","p_eco":"Ahorro","p_haute":"Alta calidad","qualite_note":"Automática: el detalle sigue lo que su dispositivo puede hacer, más ligero al mover, más nítido en reposo. Ahorro: sin sombras ni halos, para un dispositivo lento o para cuidar la batería. Alta calidad: detalle máximo.",
+"filtre":"Filtro","f_defaut":"Piezas por defecto","f_decor":"Taller antiguo","f_taille":"Tamaño impreso",
+"t_affichage":"Visualización","etiquettes":"Etiquetas",
 "apropos":"Acerca de","contact":"Contacto",
 "encyclopedie":"Enciclopedia","faq":"Preguntas","voix":"Voz","projet_taciclei":"El proyecto de taciclei en GitHub",
 "aller":"Ir al contenido","decouvrir":"Descubrir","explorer":"Explorar","evolution":"Evolución","fabrication":"Fabricación","sources":"Fuentes","langue":"Idioma","chercher_langue":"Buscar un idioma","en_preparation":"En preparación","statut_ia":"Traducción asistida por IA, aún no revisada por una persona.",

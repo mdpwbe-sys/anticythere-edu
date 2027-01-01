@@ -1,7 +1,9 @@
 {
 "meta":{"titre":"Der Mechanismus von Antikythera, in 3D erkunden","desc":"Erkunden Sie eine digitale Rekonstruktion des Mechanismus von Antikythera: Zahnräder in Bewegung, Führung, sechs Versionen im Vergleich und wissenschaftliche Quellen.","image":"Digitale Rekonstruktion des Mechanismus von Antikythera auf einer Werkbank in einer erfundenen Werkstatt"},
 "ui":{
-"t_affichage":"Anzeige","etiquettes":"Beschriftungen","leger":"Sparmodus","leger_note":"Für langsame Computer oder Computer ohne Grafikkarte: gröberes Bild, ohne Schatten und Leuchten. Schaltet sich selbst ein, wenn die Anzeige stockt.",
+"commandes":"Steuerung","qualite":"Bildqualität","p_auto":"Automatisch","p_eco":"Sparsam","p_haute":"Hohe Qualität","qualite_note":"Automatisch: Die Schärfe richtet sich nach Ihrem Gerät, geringer beim Bewegen, höher im Stillstand. Sparsam: ohne Schatten und Leuchten, für langsame Geräte oder um den Akku zu schonen. Hohe Qualität: maximale Schärfe.",
+"filtre":"Filter","f_defaut":"Standardteile","f_decor":"Antike Werkstatt","f_taille":"Druckgröße",
+"t_affichage":"Anzeige","etiquettes":"Beschriftungen",
 "apropos":"Über uns","contact":"Kontakt",
 "encyclopedie":"Enzyklopädie","faq":"Fragen","voix":"Stimme","projet_taciclei":"Das Projekt von taciclei auf GitHub",
 "aller":"Zum Inhalt","decouvrir":"Entdecken","explorer":"Erkunden","evolution":"Entwicklung","fabrication":"Herstellung","sources":"Quellen","langue":"Sprache","chercher_langue":"Sprache suchen","en_preparation":"In Vorbereitung","statut_ia":"Mit KI-Unterstützung übersetzt, noch nicht von einem Menschen geprüft.",

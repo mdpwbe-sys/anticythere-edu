@@ -18,6 +18,8 @@ change = {b: [n for n in E_[b] if E_[a].get(n) != E_[b][n]] for a, b in zip(ORDR
 app = P / "app"; shutil.rmtree(app, ignore_errors=True); (app / "polices").mkdir(parents=True)
 js = "/* Anticythère Edu, ATSETOP, CC BY 4.0. Moteur et lois de mouvement d'après taciclei (MIT). Voir LICENCES. */\nwindow.ANTI.change=" + json.dumps(change, separators=(",", ":")) + ";\n" + "\n".join((S / f).read_text() for f in ("surface.js", "exterieur.js", "decor-antique.js", "son.js", "moteur.js", "visite.js", "commandes.js"))
 assert "http://" not in js and "https://" not in js, "aucun appel extérieur dans le moteur"
+noms = re.findall(r"^(?:async )?function (\w+)", js, re.M); doubles = {n for n in noms if noms.count(n) > 1}
+assert not doubles, f"deux fonctions du même nom : {doubles}"      # la seconde écraserait la première sans rien dire
 (app / "atelier.js").write_text(js)
 for f in ("three.min.js", "style.css", "accueil.js", "icone.svg"): shutil.copy(S / f, app)
 for f in (S / "polices").iterdir(): shutil.copy(f, app / "polices")

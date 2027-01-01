@@ -17,7 +17,8 @@ const SON=(()=>{let A=null,N=null,voulu=false,touche=false,niveau=.9,prochV=0,pr
  return{get actif(){return voulu},niveau(){if(!A)return 0;const d=new Float32Array(N.an.fftSize);N.an.getFloatTimeDomainData(d);return Math.sqrt(d.reduce((a,x)=>a+x*x,0)/d.length)},etat:()=>A?.state,
   basculer(x=!voulu){voulu=x;if(x&&!A)monter();if(A){if(x)A.resume();vers(N.tout,x?niveau:0,.25);if(!x)setTimeout(()=>{if(!voulu)A.suspend()},900)}bouton()},
   // la visite met le son, sauf si la personne l'a déjà réglé elle-même
-  visiter(){if(!touche&&!voulu)SON.basculer(true)},choisir(){touche=true;SON.basculer()},
+  visiter(){if(!touche&&!voulu)try{SON.basculer(true)}catch{voulu=false}}      // sans son, la visite continue
+ ,choisir(){touche=true;SON.basculer()},
   // l'ambiance baisse quand le narrateur parle
   baisser(x){const n=x?.32:.9;if(n===niveau)return;niveau=n;if(A&&voulu)vers(N.tout,n,.5)},
   dormir(x){if(!A||!voulu)return;x?A.suspend():A.resume()},
