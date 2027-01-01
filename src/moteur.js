@@ -46,8 +46,8 @@ function poser(t){const A=local(t);for(const k in N)if(k!=="frame")N[k].rotation
   if(h==="a"||h==="q"){const a=A[h];m.position.y+=e*Math.sin(a);m.position.z+=e*Math.cos(a);if(h==="a")m.position.x+=ecart*90}else m.position.z+=e}return A}
 
 // ---- temps. t, en années simulées de 365 jours, est la seule horloge : la lumière du décor en est déduite, jamais l'inverse.
-const AN=365,CYCLE=76,VMIN=1/AN,LOGMIN=Math.log10(VMIN),LOGLENT=Math.log10(VMIN/24),DECALAGE=.3,SEUIL=1.5;        // à t = 0 il est 7 h 12 ; 76 × 365 jours = nombre entier, le retour à zéro est continu
-let t=0,marche=true,logV=LOGMIN,lumiere="cycle",moyenne=0,glisse=0;const vitesse=()=>Math.abs(logV-LOGMIN)<1e-9?VMIN:10**logV,phase=x=>mod(x*AN+DECALAGE,1);
+const AN=365,CYCLE=76,VMIN=1/AN,LOGMIN=Math.log10(VMIN),LOG_DEFAUT=Math.log10(VMIN/2),LOGLENT=Math.log10(VMIN/24),DECALAGE=.3,SEUIL=1.5;        // à t = 0 il est 7 h 12 ; 76 × 365 jours = nombre entier, le retour à zéro est continu
+let t=0,marche=true,logV=LOG_DEFAUT,lumiere="cycle",moyenne=0,glisse=0;const vitesse=()=>Math.abs(logV-LOGMIN)<1e-9?VMIN:10**logV,phase=x=>mod(x*AN+DECALAGE,1);
 // Onglet caché ou ordinateur en veille : pas de rattrapage. Image lente : le temps reste juste, jusqu'à une seconde par image.
 const avancerTemps=dt=>{t=mod(t+Math.min(dt,1)*vitesse(),CYCLE)};
 const cielDe=p=>{const h=-Math.cos(TAU*p);return{p,jour:lisse(-.15,.4,h),crep:Math.exp(-(((h-.02)/.3)**2)),nuit:1-lisse(-.4,.05,h),astre:1}},FIXE={jour:{p:.43,jour:1,crep:0,nuit:0,astre:1},nuit:{p:0,jour:0,crep:0,nuit:1,astre:1}},MOY={jour:.5,crep:.2,nuit:.12,astre:0};

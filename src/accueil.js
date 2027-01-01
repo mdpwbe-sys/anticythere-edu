@@ -18,7 +18,10 @@ async function suivre(){const m=location.hash.match(/^#(visite|explorer)(?:-(ori
  if(!ouvert){ouvert=true;retourA=document.activeElement;copierMenu();menus();$("#musee").inert=true;document.body.classList.add("ouvert");$("#atelier").hidden=false;if(!window.ATELIER)$("#attente").textContent=JSON.parse($("#textes").textContent).ui.chargement.replace("{v}","3D")}
  try{await preparer();if(!ouvert)return;$("#atelier canvas")?.focus({preventScroll:true});await ATELIER.ouvrir(m[1],m[2])}catch(e){console.warn(e);$("#sans3d").hidden=false;history.replaceState(null,"",location.pathname+location.search);fermer()}}
 // narration : un navigateur n'autorise le son qu'après un geste. Le clic qui lance la visite prépare donc le lecteur, avec un silence.
-document.addEventListener("click",e=>{if(!e.target.closest('a[href^="#visite"],#lancer,#film-voix'))return;const K=window.AudioContext||window.webkitAudioContext;if(K)(window.CONTEXTE??=new K).resume().catch(()=>{});const a=window.LECTEUR??=new Audio;if(a.src)return;a.src="data:audio/wav;base64,UklGRiYAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQIAAAAAAA==";a.play().catch(()=>{})},true);
+document.addEventListener("click",e=>{if(!window.ATELIER&&e.target.closest('a[href^="#explorer"],a[href^="#visite"]')){
+ try{const K=window.AudioContext||window.webkitAudioContext;if(K)(window.CONTEXTE??=new K).resume().catch(()=>{})}catch{}
+ }
+ if(!e.target.closest('a[href^="#visite"],#lancer,#film-voix')||typeof Audio!=="function")return;const a=window.LECTEUR??=new Audio;if(a.src)return;a.src="data:audio/wav;base64,UklGRiYAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQIAAAAAAA==";a.play().catch(()=>{})},true);
 document.addEventListener("fin-visite",()=>{if(location.hash==="#visite")history.replaceState(null,"","#explorer")});
 document.addEventListener("click",e=>{const a=e.target.closest('a[href^="#visite"],a[href^="#explorer"]');if(a&&a.hash===location.hash){e.preventDefault();suivre()}});
 $("#sortir").onclick=()=>{history.pushState(null,"",location.pathname+location.search);fermer()};addEventListener("hashchange",suivre);addEventListener("popstate",suivre);menus();garder(document.documentElement.lang);suivre()})();

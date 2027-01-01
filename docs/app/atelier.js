@@ -310,34 +310,63 @@ function decorAntique(D,leger){
   maj(t,k,calme,J,lune){uni.el.value=lune??.5;uni.t.value=t;uni.j.value.set(J.jour,J.crep,J.nuit,J.astre);uni.p0.value=J.p;dehors(t,J,lune??.5);const q=(J.p-.25)*TAU;so.position.set(-900*Math.cos(q),900+1500*Math.max(0,Math.sin(q)),ZF-2300);so.color.copy(SOH).lerp(SOB,J.crep);so.intensity=k*k*(7.5e7*J.jour+2.2e7*J.crep*(1-J.nuit));am.intensity=.5+1.5*J.jour+.25*J.crep;am.color.copy(NU).lerp(JO,J.jour).lerp(CR,J.crep*.45);cle.color.copy(CLN).lerp(CLJ,J.jour);const lampe=1-.55*J.jour;for(const m of F)m.uniforms.t.value=t;for(const p of pp)p.uniforms.px.value=innerHeight/900*Math.min(2,devicePixelRatio);for(const[l,cd,f]of LU)l.intensity=cd*k*k*(l===cle?1-.15*J.jour:lampe)*(calme?1:vac(t,f))}}}
 
 // Ambiance sonore, entièrement calculée : vent, ressac, mouettes le jour, grillons la nuit, feu, et un tic de bois très doux quand un jour simulé passe lentement.
-// Muette tant que le visiteur ne la demande pas. Le dehors s'entend mieux près de la baie, et du bon côté.
-const SON=(()=>{let A=null,N=null,voulu=false,touche=false,niveau=.9,prochV=0,prochM=0,jourVu=null,dernier=0;const r=Math.random,BAIE=new THREE.Vector3(0,700,-2000),v=new THREE.Vector3,w=new THREE.Vector3;
+// Active dans l’atelier sauf choix contraire. Le dehors s'entend mieux près de la baie, et du bon côté.
+const SON=(()=>{let A=null,N=null,voulu=false,autorise=true,niveau=.9,prochV=0,prochM=0,jourVu=null,dernier=0;const r=Math.random,BAIE=new THREE.Vector3(0,700,-2000),v=new THREE.Vector3,w=new THREE.Vector3;
  const bruit=(s,f)=>{const b=A.createBuffer(1,A.sampleRate*s|0,A.sampleRate);f(b.getChannelData(0),A.sampleRate);return b},boucle=(b,vit=1)=>{const s=A.createBufferSource();s.buffer=b;s.loop=true;s.playbackRate.value=vit;s.start(0,r()*b.duration);return s},gain=(x=0)=>{const g=A.createGain();g.gain.value=x;return g},filtre=(t,f,q=.7)=>{const b=A.createBiquadFilter();b.type=t;b.frequency.value=f;b.Q.value=q;return b},suite=(...n)=>n.reduce((a,b)=>(a.connect(b),b)),vers=(g,x,d=.4)=>g.gain.setTargetAtTime(x,A.currentTime,d);
  const monter=()=>{A=window.CONTEXTE||new(window.AudioContext||window.webkitAudioContext);N={tout:gain(),an:A.createAnalyser()};suite(N.tout,A.createDynamicsCompressor(),N.an,A.destination);
   const bl=bruit(7,d=>{for(let i=0;i<d.length;i++)d[i]=r()*2-1}),de=N.dehors=gain(.4),pa=N.pan=A.createStereoPanner(),ou=N.ouv=filtre("lowpass",2500);suite(de,ou,pa,N.tout);
-  N.vent=gain(.1);N.vf=filtre("bandpass",330,.8);suite(boucle(bl,.8),N.vf,N.vent,de);N.siffle=gain(.01);N.sf=filtre("bandpass",820,9);suite(boucle(bl,1.1),N.sf,N.siffle,de);
-  N.fond=gain(.10);suite(boucle(bl,.6),filtre("lowpass",260),N.fond,de);
+  N.vent=gain(.012);N.vf=filtre("bandpass",330,.8);suite(boucle(bl,.8),N.vf,N.vent,de);N.siffle=gain(0);N.sf=filtre("bandpass",820,9);suite(boucle(bl,1.1),N.sf,N.siffle,de);
+  N.fond=gain(.043);suite(boucle(bl,.6),filtre("highpass",65),filtre("lowpass",235),N.fond,de);
   N.nuit=gain();suite(boucle(bruit(3.1,(d,f)=>{for(const[o,c,h]of[[0,.62,4300],[.31,.78,4750]])for(let i=0;i<d.length;i++){const t=i/f,k=(t+o)%c;if(k<.17)d[i]+=.3*Math.sin(TAU*h*t)*Math.max(0,Math.sin(TAU*k/.034))*Math.sin(Math.PI*k/.17)}for(let i=0;i<1500;i++){d[i]*=i/1500;d[d.length-1-i]*=i/1500}})),N.nuit,de);
-  N.feu=gain(.05);suite(boucle(bruit(9,(d,f)=>{let b=0;for(let i=0;i<d.length;i++){b=.985*b+.015*(r()*2-1);d[i]=b*1.6}for(let k=0;k<70;k++){let i=r()*(d.length-900)|0,a=.15+.7*r()**3,u=.985-.02*r();while(a>.004&&i<d.length){d[i++]+=a*(r()*2-1);a*=u}}})),filtre("highpass",180),N.feu,N.tout);
-  const re=A.createConvolver();re.buffer=bruit(1.1,(d,f)=>{for(let i=0;i<d.length;i++)d[i]=(r()*2-1)*Math.exp(-i/f*6)*.25});N.piece=gain(.5);N.piece.connect(N.tout);suite(N.piece,re,N.tout);
+  N.feu=gain();const braises=bruit(9,(d,f)=>{let b=0;for(let i=0;i<d.length;i++){b=.985*b+.015*(r()*2-1);d[i]=b*1.6}for(let k=0;k<70;k++){let i=r()*(d.length-900)|0,a=.15+.7*r()**3,u=.985-.02*r();while(a>.004&&i<d.length){d[i++]+=a*(r()*2-1);a*=u}}});
+  // Réflexions proches sur les murs, puis une queue diffuse différente à chaque oreille.
+  const re=A.createConvolver(),f=A.sampleRate,ir=A.createBuffer(2,Math.round(.76*f),f);
+  for(let c=0;c<2;c++){
+   const d=ir.getChannelData(c);
+   for(const [ms,a] of (c?[[16,.32],[24,-.21],[39,.14]]:[[12,.34],[29,-.19],[44,.13]]))d[Math.round(ms*f/1000)]=a;
+   for(let i=Math.round(.045*f);i<d.length;i++)d[i]=(r()*2-1)*.012*Math.exp(-8*(i/f-.045))
+  }
+  re.normalize=false;re.buffer=ir;N.piece=gain(1);N.piece.connect(N.tout);
+  suite(N.piece,re,filtre("lowpass",3200),gain(.48),N.tout);
+  // Deux foyers décalés, sans doubler le tampon ni durcir les crépitements.
+  for(const cote of [-1,1]){
+   const p=A.createStereoPanner();p.pan.value=cote*.55;
+   suite(boucle(braises,1+cote*.073),filtre("highpass",180),filtre("lowpass",4700),p,N.feu)
+  }
+  N.feu.connect(N.piece);
   const ec=A.createConvolver();ec.buffer=bruit(2.6,(d,f)=>{for(let i=0;i<d.length;i++)d[i]=(r()*2-1)*Math.exp(-i/f*2.4)*.3});N.echo=gain(.5);suite(N.echo,ec,filtre("lowpass",1600),N.dehors)};
- const vague=()=>{const t=A.currentTime+.05,m=2.8+r()*2.2,f=3.6+r()*3.2,a=.12+.13*r(),b=A.createBufferSource(),g=gain(),p=A.createStereoPanner(),l=filtre("lowpass",380);b.buffer=N.vf.b??=bruit(5,d=>{for(let i=0;i<d.length;i++)d[i]=r()*2-1});b.loop=true;p.pan.value=r()*1.4-.7;suite(b,l,g,p,N.dehors);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(a,t+m);g.gain.setTargetAtTime(0,t+m,f/3);l.frequency.setValueAtTime(260,t);l.frequency.exponentialRampToValueAtTime(1100+1000*r(),t+m*1.08);l.frequency.exponentialRampToValueAtTime(420,t+m+f);b.start(t);b.stop(t+m+f*1.8)};
- const mouette=()=>{let t=A.currentTime+.05;const n=2+r()*5|0,h=.85+.35*r(),p=A.createStereoPanner(),g0=gain(.018+.03*r());p.pan.value=r()*1.8-.9;suite(g0,filtre("lowpass",2100),p,N.dehors);p.connect(N.echo);for(let i=0;i<n;i++){const d=(i?.24:.5)+r()*.12,o=A.createOscillator(),o2=A.createOscillator(),g=gain(),f=filtre("bandpass",1900*h,1.6);o.type="triangle";o2.type="triangle";for(const[q,k]of[[o,1],[o2,2.01]]){q.frequency.setValueAtTime(760*h*k,t);q.frequency.linearRampToValueAtTime(1280*h*k,t+d*.28);q.frequency.exponentialRampToValueAtTime(690*h*k,t+d);q.connect(f);q.start(t);q.stop(t+d+.05)}suite(f,g,g0);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(1-.09*i,t+.04);g.gain.setValueAtTime(.8-.08*i,t+d*.6);g.gain.linearRampToValueAtTime(0,t+d);t+=d+.05+r()*.06}};
- const tic=()=>{const t=A.currentTime+.01,b=A.createBufferSource(),f=filtre("bandpass",520+80*r(),1.4),g=gain();b.buffer=N.bois??=bruit(.09,(d,s)=>{for(let i=0;i<d.length;i++)d[i]=(r()*2-1)*Math.min(1,i/s/.003)*Math.exp(-i/s*70)});suite(b,f,filtre("lowpass",900),g,N.piece);g.gain.value=.05;b.start(t)};
+ const vague=()=>{const t=A.currentTime+.05,m=2.8+r()*2.2,f=3.6+r()*3.2,a=.058+.063*r(),b=A.createBufferSource(),g=gain(),p=A.createStereoPanner(),l=filtre("lowpass",380);b.buffer=N.vf.b??=bruit(5,d=>{for(let i=0;i<d.length;i++)d[i]=r()*2-1});b.loop=true;p.pan.value=r()*1.4-.7;suite(b,l,g,p,N.dehors);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(a,t+m);g.gain.setTargetAtTime(0,t+m,f/3);l.frequency.setValueAtTime(260,t);l.frequency.exponentialRampToValueAtTime(840+710*r(),t+m*1.08);l.frequency.exponentialRampToValueAtTime(420,t+m+f);// L’écume se retire après la crête, avec un léger déplacement latéral.
+  const ecume=gain(),rive=A.createStereoPanner();
+  rive.pan.setValueAtTime(p.pan.value*.6,t+m);rive.pan.linearRampToValueAtTime(-p.pan.value*.4,t+m+f);
+  ecume.gain.setValueAtTime(0,t+m*.9);ecume.gain.linearRampToValueAtTime(a*.16,t+m+.55);
+  ecume.gain.setTargetAtTime(0,t+m+.55,f/4);
+  suite(b,filtre("bandpass",2150,1.3),ecume,rive,N.dehors);
+  b.start(t,r()*b.buffer.duration);b.stop(t+m+f*1.8)};
+ const mouette=()=>{let t=A.currentTime+.05;const n=2+r()*5|0,h=.85+.35*r(),p=A.createStereoPanner(),g0=gain(.013+.019*r());p.pan.value=r()*1.8-.9;suite(g0,filtre("lowpass",2100),p,N.dehors);p.connect(N.echo);for(let i=0;i<n;i++){const d=(i?.24:.5)+r()*.12,o=A.createOscillator(),o2=A.createOscillator(),g=gain(),f=filtre("bandpass",1900*h,1.6);o.type="triangle";o2.type="triangle";for(const[q,k]of[[o,1],[o2,2.01]]){q.frequency.setValueAtTime(760*h*k,t);q.frequency.linearRampToValueAtTime(1280*h*k,t+d*.28);q.frequency.exponentialRampToValueAtTime(690*h*k,t+d);q.connect(f);q.start(t);q.stop(t+d+.05)}suite(f,g,g0);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(1-.09*i,t+.04);g.gain.setValueAtTime(.8-.08*i,t+d*.6);g.gain.linearRampToValueAtTime(0,t+d);t+=d+.05+r()*.06}};
+ const tic=()=>{const t=A.currentTime+.01,b=A.createBufferSource(),f=filtre("bandpass",520+80*r(),1.4),g=gain();b.buffer=N.bois??=bruit(.09,(d,s)=>{for(let i=0;i<d.length;i++)d[i]=(r()*2-1)*Math.min(1,i/s/.003)*Math.exp(-i/s*70)});suite(b,f,filtre("lowpass",900),g,N.piece);g.gain.value=.042;b.start(t);
+  // Petite réponse du bois après la prise de dent.
+  const retour=A.createBufferSource();retour.buffer=b.buffer;retour.playbackRate.value=.78;
+  suite(retour,filtre("bandpass",340,2),gain(.021),N.piece);retour.start(t+.046)};
+ // Un lien direct peut ouvrir l’atelier avant tout geste autorisant le son.
+ const reprendre=()=>{if(voulu&&A?.state==="suspended")A.resume().catch(()=>{})};
+ for(const evenement of ["click","touchend","keydown"])document.addEventListener(evenement,reprendre,true);
  const bouton=()=>$("#son").setAttribute("aria-pressed",voulu);
  return{get actif(){return voulu},niveau(){if(!A)return 0;const d=new Float32Array(N.an.fftSize);N.an.getFloatTimeDomainData(d);return Math.sqrt(d.reduce((a,x)=>a+x*x,0)/d.length)},etat:()=>A?.state,
-  basculer(x=!voulu){voulu=x;if(x&&!A)monter();if(A){if(x)A.resume();vers(N.tout,x?niveau:0,.25);if(!x)setTimeout(()=>{if(!voulu)A.suspend()},900)}bouton()},
-  // la visite met le son, sauf si la personne l'a déjà réglé elle-même
-  visiter(){if(!touche&&!voulu)try{SON.basculer(true)}catch{voulu=false}}      // sans son, la visite continue
- ,choisir(){touche=true;SON.basculer()},
+  basculer(x=!voulu){
+   if(x&&!A)try{monter()}catch{A=N=null;x=false}
+   voulu=x;if(A){if(x)A.resume().catch(()=>{});vers(N.tout,x?niveau:0,.25);if(!x)setTimeout(()=>{if(!voulu)A.suspend().catch(()=>{})},900)}bouton()
+  },
+  // Le retour au musée suspend le son sans modifier le choix du visiteur.
+  ouvrir(){if(autorise&&!voulu)SON.basculer(true)},
+  choisir(){autorise=!voulu;SON.basculer(autorise)},
   // l'ambiance baisse quand le narrateur parle
   baisser(x){const n=x?.32:.9;if(n===niveau)return;niveau=n;if(A&&voulu)vers(N.tout,n,.5)},
   dormir(x){if(!A||!voulu)return;x?A.suspend():A.resume()},
   // appelé à chaque image : position d'écoute, heure simulée, jour simulé
   suivre(cam,racine,J,jours){if(!voulu||!A||A.state!=="running")return;const t=A.currentTime;if(t-dernier>.1){dernier=t;const de=!!racine;if(de){racine.worldToLocal(v.copy(cam.position));w.copy(BAIE).sub(v);const d=w.length()/1000;w.copy(BAIE).applyMatrix4(racine.matrixWorld).sub(cam.position).normalize();const pan=w.dot(v.setFromMatrixColumn(cam.matrixWorld,0));vers(N.dehors,1.25/(1+(d/2.1)**2)+.12);N.ouv.frequency.setTargetAtTime(900+9000/(1+d*d*.45),t,.4);N.pan.pan.setTargetAtTime(Math.max(-.8,Math.min(.8,pan*.8)),t,.3)}else vers(N.dehors,0);
-    const ra=.5+.3*Math.sin(t*.21)+.2*Math.sin(t*.53+1);vers(N.vent,.02+.055*ra*ra,1.5);N.vf.frequency.setTargetAtTime(230+260*ra,t,.8);vers(N.siffle,.008*ra**4,1.5);N.sf.frequency.setTargetAtTime(640+420*ra,t,1);vers(N.nuit,.045*J.nuit,1.5);vers(N.feu,de?.055*(1-.5*J.jour):0,1);
+    const ra=.5+.3*Math.sin(t*.21)+.2*Math.sin(t*.53+1);vers(N.vent,.009+.024*ra*ra,1.5);N.vf.frequency.setTargetAtTime(230+260*ra,t,.8);vers(N.siffle,.002*ra**4,1.5);N.sf.frequency.setTargetAtTime(640+420*ra,t,1);vers(N.nuit,.032*J.nuit,1.5);vers(N.feu,de?.048*(1-.5*J.jour):0,1);
     if(de&&t>prochV){vague();prochV=t+3.2+r()*3.6}if(de&&t>prochM){if(prochM&&J.nuit<.4)mouette();prochM=t+(prochM?14+r()*26:5)}}
-   const j=Math.floor(jours);if(jourVu!==null&&j!==jourVu){if(t-(N.tt||0)>2.5)tic();N.tt=t}jourVu=j}}})();
+   const j=Math.floor(jours);if(jourVu!==null&&j!==jourVu){if(t-(N.tt||0)>1.65&&Math.abs(j-jourVu)===1)tic();N.tt=t}jourVu=j}}})();
 
 // Moteur 3D d'Anticythère Edu. Dérivé de versions.html (dépôt de fabrication, révision 2a7f654).
 // Inchangés depuis la R5 : lireBloc, fabriquer, local, ecartLois, rho, pos. Aucune géométrie ni loi de mouvement n'est modifiée ici.
@@ -387,8 +416,8 @@ function poser(t){const A=local(t);for(const k in N)if(k!=="frame")N[k].rotation
   if(h==="a"||h==="q"){const a=A[h];m.position.y+=e*Math.sin(a);m.position.z+=e*Math.cos(a);if(h==="a")m.position.x+=ecart*90}else m.position.z+=e}return A}
 
 // ---- temps. t, en années simulées de 365 jours, est la seule horloge : la lumière du décor en est déduite, jamais l'inverse.
-const AN=365,CYCLE=76,VMIN=1/AN,LOGMIN=Math.log10(VMIN),LOGLENT=Math.log10(VMIN/24),DECALAGE=.3,SEUIL=1.5;        // à t = 0 il est 7 h 12 ; 76 × 365 jours = nombre entier, le retour à zéro est continu
-let t=0,marche=true,logV=LOGMIN,lumiere="cycle",moyenne=0,glisse=0;const vitesse=()=>Math.abs(logV-LOGMIN)<1e-9?VMIN:10**logV,phase=x=>mod(x*AN+DECALAGE,1);
+const AN=365,CYCLE=76,VMIN=1/AN,LOGMIN=Math.log10(VMIN),LOG_DEFAUT=Math.log10(VMIN/2),LOGLENT=Math.log10(VMIN/24),DECALAGE=.3,SEUIL=1.5;        // à t = 0 il est 7 h 12 ; 76 × 365 jours = nombre entier, le retour à zéro est continu
+let t=0,marche=true,logV=LOG_DEFAUT,lumiere="cycle",moyenne=0,glisse=0;const vitesse=()=>Math.abs(logV-LOGMIN)<1e-9?VMIN:10**logV,phase=x=>mod(x*AN+DECALAGE,1);
 // Onglet caché ou ordinateur en veille : pas de rattrapage. Image lente : le temps reste juste, jusqu'à une seconde par image.
 const avancerTemps=dt=>{t=mod(t+Math.min(dt,1)*vitesse(),CYCLE)};
 const cielDe=p=>{const h=-Math.cos(TAU*p);return{p,jour:lisse(-.15,.4,h),crep:Math.exp(-(((h-.02)/.3)**2)),nuit:1-lisse(-.4,.05,h),astre:1}},FIXE={jour:{p:.43,jour:1,crep:0,nuit:0,astre:1},nuit:{p:0,jour:0,crep:0,nuit:1,astre:1}},MOY={jour:.5,crep:.2,nuit:.12,astre:0};
@@ -582,7 +611,7 @@ const FONDU=1.5,trajet=v=>{const c=CHAP[v.i];return c.tenu>=1?0:lisse(Math.max(c
 const pose=p=>({...cadrage(p.az,p.el,p.e?enveloppe(1.35):BOITE(),Math.max(Math.min(p.m,1.06),p.m*Math.min(1,LIBRE.h/480)))});
 function recadrerVisite(){const v=visite;if(v?.poses){v.poses=CHAP[v.i].c.map(pose);if(v.pause){const[a,b]=v.poses,s=calme?1:trajet(v),q={};for(const k in C)q[k]=a[k]+(b[k]-a[k])*s;Object.assign(C,q);Object.assign(cible,q)}sale=true}}
 function debutVisite(i=0){if(visite)return;const neuf=!vueC;visite={i:-1,tt:0,etat:"charge",pause:false,lent:visiteLente,jeton:0,poses:null,dec:null,garde:neuf?null:{a:ACT[0]?.cle||DEFAUT,b:ACT[1]?.cle||"",vueC,choix:{...choix},suivi,histo,diff,ecartC,cible:{...cible},lumiere,deco:!!deco,marche,logV,t}};
- tiroir(null);choisi=null;fiche();document.body.classList.add("visite");$("#film").hidden=false;lumiere="nuit";logV=Math.log10(8/AN);suivi=null;histo=false;choix={};if(!neuf&&!deco&&!sobre)entrer(true);filtrer(false);pauser(true);SON.visiter();textesFilm();return chapitre(i)}
+ tiroir(null);choisi=null;fiche();document.body.classList.add("visite");$("#film").hidden=false;lumiere="nuit";logV=Math.log10(8/AN);suivi=null;histo=false;choix={};if(!neuf&&!deco&&!sobre)entrer(true);filtrer(false);pauser(true);textesFilm();return chapitre(i)}
 let visiteLente=false;
 async function chapitre(i){const v=visite;if(!v)return;if(i>=CHAP.length)return finVisite();i=Math.max(0,i);const j=++v.jeton,c=CHAP[i];v.vise=i;v.etat="charge";NARR.taire();puces();figer();
  try{const ok=await montrer(c.v);if(!ok||visite!==v||j!==v.jeton)return}catch{if(visite===v&&j===v.jeton){fondre();v.etat="erreur";etat(ui("echec",{v:nomV(c.v)}),()=>chapitre(i))}return}
@@ -601,7 +630,7 @@ function puces(){const v=visite;if(!v)return;const o=$("#film-puces");if(o.child
 function pauseVisite(){const v=visite;if(!v||v.etat!=="joue")return;v.pause=!v.pause;NARR.pause(v.pause);pauser(!v.pause);if(!v.pause&&v.poses){const[a,b]=v.poses,s=trajet(v);v.dec={};for(const k in C)v.dec[k]=C[k]-(a[k]+(b[k]-a[k])*s)}puces()}
 // Sortie : tout ce que la personne avait réglé revient. Une promesse en route ne peut plus rien ajouter (demande et voulus ont changé).
 async function finVisite(){const v=visite;if(!v)return;figer();NARR.taire();visite=null;v.jeton++;demande++;voulus=new Set;document.body.classList.remove("visite");$("#film").hidden=true;const g=v.garde;
- lumiere=g?g.lumiere:calme?"nuit":"cycle";logV=g?g.logV:LOGMIN;diff=g?g.diff:false;histo=g?g.histo:false;suivi=g?g.suivi:null;choix=g?g.choix:{};vueC=g?g.vueC:"complete";ecartC=g?g.ecartC:0;ecart=calme?ecartC:ecart;if(g)t=g.t;pauser(g?g.marche:true);reglages();etat("");
+ lumiere=g?g.lumiere:calme?"nuit":"cycle";logV=g?g.logV:LOG_DEFAUT;diff=g?g.diff:false;histo=g?g.histo:false;suivi=g?g.suivi:null;choix=g?g.choix:{};vueC=g?g.vueC:"complete";ecartC=g?g.ecartC:0;ecart=calme?ecartC:ecart;if(g)t=g.t;pauser(g?g.marche:true);reglages();etat("");
  if(ACT[0]){if(g&&!g.deco)entrer(false);taille();peindre();viser()}
  await demander(g?g.a:DEFAUT,g?g.b:"");if(visite)return;viser(true);if(g){Object.assign(cible,g.cible);Object.assign(C,cible)}fondre();document.dispatchEvent(new Event("fin-visite"))}
 
@@ -637,8 +666,8 @@ if(logiciel()){sobre=true;econome=SURFACE.simple=true}leger=sobre||poche||(navig
 if(calme)lumiere="nuit";
 $("#vit").min=LOGLENT;$("#vit").max=.7;$("#ecl").max=ECART_MAX;
 // appelée par la page du musée : mode "explorer" ou "visite", version facultative
-async function ouvrirAtelier(mode,v){if(!actif){actif=true;avant=0;charge=performance.now();boucleId=requestAnimationFrame(boucle)}taille();if(mode==="visite")return debutVisite();if(visite)await finVisite();if(!ACT.length||v&&ACT[0].cle!==v)await demander(v||DEFAUT,"")}
-function fermerAtelier(){if(visite){const v=visite;visite=null;v.jeton++;document.body.classList.remove("visite");$("#film").hidden=true;const g=v.garde;lumiere=g?.lumiere??(calme?"nuit":"cycle");logV=g?.logV??LOGMIN;diff=false;choix=g?.choix||{};vueC=vueC&&"complete";ecart=ecartC=0;reglages()}demande++;voulus=new Set(ACT.map(m=>m.cle));etat("");actif=false;SON.basculer(false);cancelAnimationFrame(boucleId)}
+async function ouvrirAtelier(mode,v){if(!actif){actif=true;SON.ouvrir();avant=0;charge=performance.now();boucleId=requestAnimationFrame(boucle)}taille();if(mode==="visite")return debutVisite();if(visite)await finVisite();if(!ACT.length||v&&ACT[0].cle!==v)await demander(v||DEFAUT,"")}
+function fermerAtelier(){if(visite){const v=visite;visite=null;v.jeton++;document.body.classList.remove("visite");$("#film").hidden=true;const g=v.garde;lumiere=g?.lumiere??(calme?"nuit":"cycle");logV=g?.logV??LOG_DEFAUT;diff=false;choix=g?.choix||{};vueC=vueC&&"complete";ecart=ecartC=0;reglages()}demande++;voulus=new Set(ACT.map(m=>m.cle));etat("");actif=false;SON.basculer(false);cancelAnimationFrame(boucleId)}
 retraduire();reglages();
 window.ATELIER={ouvrir:ouvrirAtelier,fermer:fermerAtelier,retraduire};
 // accès pour les essais automatiques
