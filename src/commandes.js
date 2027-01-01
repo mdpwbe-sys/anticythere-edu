@@ -11,11 +11,12 @@ document.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>vue(b.dataset.v))
 $("#tiroir-fermer").onclick=()=>{const b=$(`[data-o="${onglet}"]`);tiroir(null);b?.focus()};
 $("#marche").onclick=()=>pauser(!marche);$("#vit").oninput=e=>{const v=+e.target.value;logV=Math.abs(v-LOGMIN)<.03?LOGMIN:Math.max(v,LOGLENT);horloge();sale=true};$("#tps").oninput=e=>{t=mod(+e.target.value,CYCLE);glisse=.35;sale=true};$("#ecl").oninput=e=>{ecartC=+e.target.value;sale=true};$("#ecl").onchange=()=>viser();
 $("#reinit").onclick=reinitialiser;$("#certitude").onclick=()=>{histo=!histo;if(histo)diff=false;peindre()};$("#changements").onclick=()=>{diff=!diff;if(diff){histo=false;if(suivi!==null){suivi=null;detail()}}peindre()};
-$("#antique").onchange=e=>entrer(e.target.checked);for(const i of["#replique","#cotes","#noms"])$(i).onchange=()=>sale=true;document.querySelectorAll("[name=lum]").forEach(r=>r.onchange=()=>{lumiere=r.value;horloge();sale=true});
+$("#antique").onchange=e=>{regle=true;sobre=!e.target.checked;entrer(e.target.checked)};$("#econome").onchange=e=>{regle=true;alleger(e.target.checked)};for(const i of["#replique","#cotes","#noms"])$(i).onchange=()=>sale=true;document.querySelectorAll("[name=lum]").forEach(r=>r.onchange=()=>{lumiere=r.value;horloge();sale=true});
 $("#fiche-fermer").onclick=()=>choisir(null);$("#va").onchange=$("#vb").onchange=()=>demander($("#va").value,$("#vb").value).then(()=>{if(ACT.length>1)viser()});
-$("#son").onclick=()=>SON.basculer();$("#lancer").onclick=()=>location.hash="visite";$("#film-pause").onclick=pauseVisite;$("#film-voix").onclick=()=>NARR.basculer();$("#film-prec").onclick=()=>chapitre((visite?.vise??1)-1);$("#film-suiv").onclick=()=>chapitre((visite?.vise??0)+1);$("#film-fin").onclick=()=>finVisite();$("#film-lent").onclick=()=>{visiteLente=visite.lent=!visite.lent;puces()};
+$("#son").onclick=()=>SON.choisir();$("#lancer").onclick=()=>location.hash="visite";$("#film-pause").onclick=pauseVisite;$("#film-voix").onclick=()=>NARR.basculer();$("#film-prec").onclick=()=>chapitre((visite?.vise??1)-1);$("#film-suiv").onclick=()=>chapitre((visite?.vise??0)+1);$("#film-fin").onclick=()=>finVisite();$("#film-lent").onclick=()=>{visiteLente=visite.lent=!visite.lent;puces()};
 document.addEventListener("keydown",e=>{if(!actif||e.key!=="Escape")return;if(visite)finVisite();else if(onglet)$("#tiroir-fermer").click();else if(choisi)choisir(null)});
-leger=innerWidth<900||matchMedia("(pointer:coarse)").matches;qual=leger?1:2;if(calme)lumiere="nuit";
+leger=innerWidth<900||matchMedia("(pointer:coarse)").matches;qual=leger?1:2;if(logiciel()){leger=sobre=true;alleger(true)}      // pas de carte graphique : mode léger d'office
+if(calme)lumiere="nuit";
 $("#vit").min=LOGLENT;$("#vit").max=.7;$("#ecl").max=ECART_MAX;
 // appelée par la page du musée : mode "explorer" ou "visite", version facultative
 async function ouvrirAtelier(mode,v){if(!actif){actif=true;avant=0;boucleId=requestAnimationFrame(boucle)}taille();if(mode==="visite")return debutVisite();if(visite)await finVisite();if(!ACT.length||v&&ACT[0].cle!==v)await demander(v||DEFAUT,"")}

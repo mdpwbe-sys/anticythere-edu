@@ -1,6 +1,7 @@
 {
 "meta":{"titre":"La machine d'Anticythère, à explorer en 3D","desc":"Explorez une reconstruction numérique de la machine d'Anticythère : engrenages en mouvement, visite guidée, six versions comparées et sources scientifiques.","image":"Reconstruction numérique de la machine d'Anticythère sur un établi, dans un atelier imaginaire"},
 "ui":{
+"t_affichage":"Affichage","etiquettes":"Étiquettes","leger":"Mode léger","leger_note":"Pour un ordinateur lent ou sans carte graphique : image moins fine, sans ombres ni halos. Il s'active seul si l'affichage peine.",
 "apropos":"À propos","contact":"Contact",
 "encyclopedie":"Encyclopédie","faq":"Questions","voix":"Voix","projet_taciclei":"Le projet de taciclei sur GitHub",
 "aller":"Aller au contenu","decouvrir":"Découvrir","explorer":"Explorer","evolution":"Évolution","fabrication":"Fabrication","sources":"Sources","langue":"Langue","chercher_langue":"Chercher une langue","en_preparation":"En préparation","statut_ia":"Traduction assistée par IA, pas encore relue par une personne.",

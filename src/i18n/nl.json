@@ -1,6 +1,7 @@
 {
 "meta":{"titre":"Het mechanisme van Antikythera, te ontdekken in 3D","desc":"Ontdek een digitale reconstructie van het mechanisme van Antikythera: draaiende tandwielen, een rondleiding, zes versies naast elkaar en wetenschappelijke bronnen.","image":"Digitale reconstructie van het mechanisme van Antikythera op een werkbank, in een denkbeeldig atelier"},
 "ui":{
+"t_affichage":"Weergave","etiquettes":"Labels","leger":"Lichte modus","leger_note":"Voor een trage computer of een computer zonder grafische kaart: minder scherp beeld, zonder schaduwen of gloed. Gaat vanzelf aan als het beeld hapert.",
 "apropos":"Over ons","contact":"Contact",
 "encyclopedie":"Encyclopedie","faq":"Vragen","voix":"Stem","projet_taciclei":"Het project van taciclei op GitHub",
 "aller":"Naar de inhoud","decouvrir":"Ontdekken","explorer":"Verkennen","evolution":"Evolutie","fabrication":"Maken","sources":"Bronnen","langue":"Taal","chercher_langue":"Zoek een taal","en_preparation":"In voorbereiding","statut_ia":"Vertaald met hulp van AI, nog niet door een mens nagelezen.",

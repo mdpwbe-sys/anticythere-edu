@@ -1,6 +1,7 @@
 {
 "meta":{"titre":"The Antikythera Mechanism, explored in 3D","desc":"Explore a digital reconstruction of the Antikythera Mechanism: gears in motion, a guided tour, six versions compared, and scientific sources.","image":"Digital reconstruction of the Antikythera Mechanism on a workbench, in an imaginary workshop"},
 "ui":{
+"t_affichage":"Display","etiquettes":"Labels","leger":"Light mode","leger_note":"For a slow computer or one without a graphics card: a coarser image, without shadows or glow. It turns on by itself if the display struggles.",
 "apropos":"About","contact":"Contact",
 "encyclopedie":"Encyclopedia","faq":"Questions","voix":"Voice","projet_taciclei":"The taciclei project on GitHub",
 "aller":"Skip to content","decouvrir":"Discover","explorer":"Explore","evolution":"Evolution","fabrication":"Making","sources":"Sources","langue":"Language","chercher_langue":"Find a language","en_preparation":"In preparation","statut_ia":"Translated with AI assistance, not yet reviewed by a person.",

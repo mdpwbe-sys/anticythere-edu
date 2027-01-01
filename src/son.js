@@ -1,8 +1,8 @@
 // Ambiance sonore, entièrement calculée : vent, ressac, mouettes le jour, grillons la nuit, feu, et un tic de bois très doux quand un jour simulé passe lentement.
 // Muette tant que le visiteur ne la demande pas. Le dehors s'entend mieux près de la baie, et du bon côté.
-const SON=(()=>{let A=null,N=null,voulu=false,niveau=.9,prochV=0,prochM=0,jourVu=null,dernier=0;const r=Math.random,BAIE=new THREE.Vector3(0,700,-2000),v=new THREE.Vector3,w=new THREE.Vector3;
+const SON=(()=>{let A=null,N=null,voulu=false,touche=false,niveau=.9,prochV=0,prochM=0,jourVu=null,dernier=0;const r=Math.random,BAIE=new THREE.Vector3(0,700,-2000),v=new THREE.Vector3,w=new THREE.Vector3;
  const bruit=(s,f)=>{const b=A.createBuffer(1,A.sampleRate*s|0,A.sampleRate);f(b.getChannelData(0),A.sampleRate);return b},boucle=(b,vit=1)=>{const s=A.createBufferSource();s.buffer=b;s.loop=true;s.playbackRate.value=vit;s.start(0,r()*b.duration);return s},gain=(x=0)=>{const g=A.createGain();g.gain.value=x;return g},filtre=(t,f,q=.7)=>{const b=A.createBiquadFilter();b.type=t;b.frequency.value=f;b.Q.value=q;return b},suite=(...n)=>n.reduce((a,b)=>(a.connect(b),b)),vers=(g,x,d=.4)=>g.gain.setTargetAtTime(x,A.currentTime,d);
- const monter=()=>{A=new(window.AudioContext||window.webkitAudioContext);N={tout:gain(),an:A.createAnalyser()};suite(N.tout,A.createDynamicsCompressor(),N.an,A.destination);
+ const monter=()=>{A=window.CONTEXTE||new(window.AudioContext||window.webkitAudioContext);N={tout:gain(),an:A.createAnalyser()};suite(N.tout,A.createDynamicsCompressor(),N.an,A.destination);
   const bl=bruit(7,d=>{for(let i=0;i<d.length;i++)d[i]=r()*2-1}),de=N.dehors=gain(.4),pa=N.pan=A.createStereoPanner(),ou=N.ouv=filtre("lowpass",2500);suite(de,ou,pa,N.tout);
   N.vent=gain(.1);N.vf=filtre("bandpass",330,.8);suite(boucle(bl,.8),N.vf,N.vent,de);N.siffle=gain(.01);N.sf=filtre("bandpass",820,9);suite(boucle(bl,1.1),N.sf,N.siffle,de);
   N.fond=gain(.10);suite(boucle(bl,.6),filtre("lowpass",260),N.fond,de);
@@ -16,6 +16,8 @@ const SON=(()=>{let A=null,N=null,voulu=false,niveau=.9,prochV=0,prochM=0,jourVu
  const bouton=()=>$("#son").setAttribute("aria-pressed",voulu);
  return{get actif(){return voulu},niveau(){if(!A)return 0;const d=new Float32Array(N.an.fftSize);N.an.getFloatTimeDomainData(d);return Math.sqrt(d.reduce((a,x)=>a+x*x,0)/d.length)},etat:()=>A?.state,
   basculer(x=!voulu){voulu=x;if(x&&!A)monter();if(A){if(x)A.resume();vers(N.tout,x?niveau:0,.25);if(!x)setTimeout(()=>{if(!voulu)A.suspend()},900)}bouton()},
+  // la visite met le son, sauf si la personne l'a déjà réglé elle-même
+  visiter(){if(!touche&&!voulu)SON.basculer(true)},choisir(){touche=true;SON.basculer()},
   // l'ambiance baisse quand le narrateur parle
   baisser(x){const n=x?.32:.9;if(n===niveau)return;niveau=n;if(A&&voulu)vers(N.tout,n,.5)},
   dormir(x){if(!A||!voulu)return;x?A.suspend():A.resume()},
