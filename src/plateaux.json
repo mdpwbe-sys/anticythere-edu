@@ -1,0 +1,798 @@
+{
+ "avertissement": "Estimations du logiciel de préparation. Aucun plateau n'est imprimé. Aucune géométrie imprimable n'est publiée : geometrie et sha256 restent vides jusqu'à une décision.",
+ "plateaux": [
+  {
+   "id": "A01",
+   "revision": "R5",
+   "echelle": 1.5,
+   "buse_mm": 0.2,
+   "couche_mm": 0.15,
+   "masse_g": 61.9,
+   "duree_h": 11.9,
+   "pieces": [
+    "metonic_slider",
+    "saros_slider",
+    "back_plate-1g",
+    "i1",
+    "o1",
+    "n1",
+    "f1",
+    "k2",
+    "k1",
+    "moon_hanger_1"
+   ],
+   "numerique": "accepte",
+   "physique": "aucun essai",
+   "limites": null,
+   "geometrie": null,
+   "sha256": null
+  },
+  {
+   "id": "A02",
+   "revision": "R5",
+   "echelle": 1.5,
+   "buse_mm": 0.2,
+   "couche_mm": 0.15,
+   "masse_g": 68.4,
+   "duree_h": 13.9,
+   "pieces": [
+    "back_plate-3d",
+    "n3",
+    "e6",
+    "e5",
+    "b2",
+    "vn44",
+    "vn34",
+    "hub_me20",
+    "cp64",
+    "fx56",
+    "calendar_ring-3"
+   ],
+   "numerique": "accepte",
+   "physique": "aucun essai",
+   "limites": null,
+   "geometrie": null,
+   "sha256": null
+  },
+  {
+   "id": "A03",
+   "revision": "R5",
+   "echelle": 1.5,
+   "buse_mm": 0.2,
+   "couche_mm": 0.15,
+   "masse_g": 69.3,
+   "duree_h": 13.5,
+   "pieces": [
+    "back_plate-2d",
+    "m2",
+    "moon_hanger_2",
+    "c1",
+    "d1",
+    "vn26",
+    "crank_disc_su56",
+    "ju40",
+    "ju45",
+    "sa86s",
+    "sa40",
+    "front_plate-1g",
+    "parapegma_2-b",
+    "phase_sphere_silver",
+    "phase_sphere_dark"
+   ],
+   "numerique": "non valide",
+   "physique": "aucun essai",
+   "limites": "Trois cordons de remplissage de moins de 0,9 mm s'écartent du calcul d'environ 0,0001 mm de fil.",
+   "geometrie": null,
+   "sha256": null
+  },
+  {
+   "id": "A04",
+   "revision": "R5",
+   "echelle": 1.5,
+   "buse_mm": 0.2,
+   "couche_mm": 0.15,
+   "masse_g": 21.9,
+   "duree_h": 4.9,
+   "pieces": [
+    "h2",
+    "e4",
+    "m1",
+    "c2",
+    "l2",
+    "l1"
+   ],
+   "numerique": "accepte",
+   "physique": "aucun essai",
+   "limites": null,
+   "geometrie": null,
+   "sha256": null
+  },
+  {
+   "id": "A05",
+   "revision": "R5",
+   "echelle": 1.5,
+   "buse_mm": 0.2,
+   "couche_mm": 0.15,
+   "masse_g": 78.4,
+   "duree_h": 14.8,
+   "pieces": [
+    "back_plate-1d",
+    "back_plate-2g",
+    "g2",
+    "h1",
+    "m3",
+    "crank_bracket",
+    "ma80s",
+    "ma71",
+    "ma38",
+    "ma40",
+    "sa68"
+   ],
+   "numerique": "accepte",
+   "physique": "aucun essai",
+   "limites": null,
+   "geometrie": null,
+   "sha256": null
+  },
+  {
+   "id": "A06",
+   "revision": "R5",
+   "echelle": 1.5,
+   "buse_mm": 0.2,
+   "couche_mm": 0.15,
+   "masse_g": 89.1,
+   "duree_h": 17.6,
+   "pieces": [
+    "back_plate-3g",
+    "g1",
+    "fx51",
+    "hub_r1",
+    "me40",
+    "sa61",
+    "cp52"
+   ],
+   "numerique": "accepte",
+   "physique": "aucun essai",
+   "limites": null,
+   "geometrie": null,
+   "sha256": null
+  },
+  {
+   "id": "A07",
+   "revision": "R5",
+   "echelle": 1.5,
+   "buse_mm": 0.2,
+   "couche_mm": 0.15,
+   "masse_g": 39.7,
+   "duree_h": 8.1,
+   "pieces": [
+    "p2",
+    "cal1",
+    "n2",
+    "p1",
+    "f2",
+    "e3",
+    "d2",
+    "e2",
+    "b3",
+    "e1",
+    "nd62"
+   ],
+   "numerique": "accepte",
+   "physique": "aucun essai",
+   "limites": null,
+   "geometrie": null,
+   "sha256": null
+  },
+  {
+   "id": "A08",
+   "revision": "R5",
+   "echelle": 1.5,
+   "buse_mm": 0.2,
+   "couche_mm": 0.15,
+   "masse_g": 62.8,
+   "duree_h": 11.4,
+   "pieces": [
+    "b1",
+    "fx49",
+    "nd48",
+    "d_plate",
+    "calendar_peg_1",
+    "calendar_peg_2"
+   ],
+   "numerique": "accepte",
+   "physique": "aucun essai",
+   "limites": null,
+   "geometrie": null,
+   "sha256": null
+  },
+  {
+   "id": "A09",
+   "revision": "R5",
+   "echelle": 1.5,
+   "buse_mm": 0.2,
+   "couche_mm": 0.15,
+   "masse_g": 74.6,
+   "duree_h": 14.4,
+   "pieces": [
+    "nd64",
+    "mercury_disk",
+    "ju43",
+    "front_plate-3g",
+    "parapegma_1-b",
+    "date_pointer"
+   ],
+   "numerique": "accepte",
+   "physique": "aucun essai",
+   "limites": null,
+   "geometrie": null,
+   "sha256": null
+  },
+  {
+   "id": "A10",
+   "revision": "R5",
+   "echelle": 1.5,
+   "buse_mm": 0.2,
+   "couche_mm": 0.15,
+   "masse_g": 72.7,
+   "duree_h": 13.7,
+   "pieces": [
+    "me72",
+    "me89",
+    "me20",
+    "r1",
+    "front_plate-3d"
+   ],
+   "numerique": "accepte",
+   "physique": "aucun essai",
+   "limites": null,
+   "geometrie": null,
+   "sha256": null
+  },
+  {
+   "id": "A11",
+   "revision": "R5",
+   "echelle": 1.5,
+   "buse_mm": 0.2,
+   "couche_mm": 0.15,
+   "masse_g": 93.9,
+   "duree_h": 17.1,
+   "pieces": [
+    "ju65s",
+    "su56",
+    "front_plate-1d",
+    "front_plate-2g"
+   ],
+   "numerique": "accepte",
+   "physique": "aucun essai",
+   "limites": null,
+   "geometrie": null,
+   "sha256": null
+  },
+  {
+   "id": "A12",
+   "revision": "R5",
+   "echelle": 1.5,
+   "buse_mm": 0.2,
+   "couche_mm": 0.15,
+   "masse_g": 66.7,
+   "duree_h": 12.7,
+   "pieces": [
+    "front_plate-2d",
+    "calendar_ring-1",
+    "calendar_peg_3"
+   ],
+   "numerique": "accepte",
+   "physique": "aucun essai",
+   "limites": null,
+   "geometrie": null,
+   "sha256": null
+  },
+  {
+   "id": "A13",
+   "revision": "R5",
+   "echelle": 1.5,
+   "buse_mm": 0.2,
+   "couche_mm": 0.15,
+   "masse_g": 16.7,
+   "duree_h": 3.8,
+   "pieces": [
+    "calendar_ring-2",
+    "ring_trueSun",
+    "b0"
+   ],
+   "numerique": "accepte",
+   "physique": "aucun essai",
+   "limites": null,
+   "geometrie": null,
+   "sha256": null
+  },
+  {
+   "id": "A14",
+   "revision": "R5",
+   "echelle": 1.5,
+   "buse_mm": 0.2,
+   "couche_mm": 0.15,
+   "masse_g": 17.9,
+   "duree_h": 3.9,
+   "pieces": [
+    "parapegma_1-a",
+    "ring_venus"
+   ],
+   "numerique": "accepte",
+   "physique": "aucun essai",
+   "limites": null,
+   "geometrie": null,
+   "sha256": null
+  },
+  {
+   "id": "A15",
+   "revision": "R5",
+   "echelle": 1.5,
+   "buse_mm": 0.2,
+   "couche_mm": 0.15,
+   "masse_g": 19.0,
+   "duree_h": 4.2,
+   "pieces": [
+    "parapegma_2-a",
+    "ring_mercury"
+   ],
+   "numerique": "accepte",
+   "physique": "aucun essai",
+   "limites": null,
+   "geometrie": null,
+   "sha256": null
+  },
+  {
+   "id": "A16",
+   "revision": "R5",
+   "echelle": 1.5,
+   "buse_mm": 0.2,
+   "couche_mm": 0.15,
+   "masse_g": 14.1,
+   "duree_h": 3.1,
+   "pieces": [
+    "ring_mars",
+    "earth_dome"
+   ],
+   "numerique": "accepte",
+   "physique": "aucun essai",
+   "limites": null,
+   "geometrie": null,
+   "sha256": null
+  },
+  {
+   "id": "A17",
+   "revision": "R5",
+   "echelle": 1.5,
+   "buse_mm": 0.2,
+   "couche_mm": 0.15,
+   "masse_g": 21.3,
+   "duree_h": 4.7,
+   "pieces": [
+    "ring_saturn",
+    "crank_arm"
+   ],
+   "numerique": "accepte",
+   "physique": "aucun essai",
+   "limites": null,
+   "geometrie": null,
+   "sha256": null
+  },
+  {
+   "id": "A18",
+   "revision": "R5",
+   "echelle": 1.5,
+   "buse_mm": 0.2,
+   "couche_mm": 0.15,
+   "masse_g": 16.8,
+   "duree_h": 3.7,
+   "pieces": [
+    "ring_jupiter"
+   ],
+   "numerique": "accepte",
+   "physique": "aucun essai",
+   "limites": null,
+   "geometrie": null,
+   "sha256": null
+  },
+  {
+   "id": "A19",
+   "revision": "R5",
+   "echelle": 1.5,
+   "buse_mm": 0.2,
+   "couche_mm": 0.15,
+   "masse_g": 4.7,
+   "duree_h": 1.0,
+   "pieces": [
+    "q1",
+    "a1"
+   ],
+   "numerique": "non valide",
+   "physique": "aucun essai",
+   "limites": "Pointes de dents des roues A1 et Q1 : 0,11 et 0,20 mm, pour un trait de 0,22 mm.",
+   "geometrie": null,
+   "sha256": null
+  },
+  {
+   "id": "A20",
+   "revision": "R5",
+   "echelle": 1.5,
+   "buse_mm": 0.2,
+   "couche_mm": 0.15,
+   "masse_g": 16.3,
+   "duree_h": 4.6,
+   "pieces": [
+    "metonic_pointer",
+    "saros_pointer",
+    "callippic_pointer",
+    "exeligmos_pointer",
+    "olympiad_pointer",
+    "shaft_e_inner",
+    "shaft_f",
+    "shaft_h",
+    "shaft_p",
+    "q_arbor",
+    "a_shaft",
+    "mean_sun_bar",
+    "mercury_follower",
+    "venus_follower",
+    "true_sun_follower",
+    "dragon_hand",
+    "moon_pointer"
+   ],
+   "numerique": "accepte",
+   "physique": "aucun essai",
+   "limites": null,
+   "geometrie": null,
+   "sha256": null
+  },
+  {
+   "id": "A21",
+   "revision": "R5",
+   "echelle": 1.5,
+   "buse_mm": 0.2,
+   "couche_mm": 0.15,
+   "masse_g": 9.1,
+   "duree_h": 2.1,
+   "pieces": [
+    "ma80o",
+    "ju65o",
+    "sa86o"
+   ],
+   "numerique": "accepte",
+   "physique": "aucun essai",
+   "limites": null,
+   "geometrie": null,
+   "sha256": null
+  },
+  {
+   "id": "B01",
+   "revision": "R5",
+   "echelle": 1.5,
+   "buse_mm": 0.4,
+   "couche_mm": 0.15,
+   "masse_g": 131.8,
+   "duree_h": 8.6,
+   "pieces": [
+    "frame_pillar_1",
+    "frame_pillar_2",
+    "frame_pillar_3",
+    "frame_pillar_4",
+    "main_plate-1g",
+    "main_plate-2g",
+    "strap",
+    "case_corner_1",
+    "case_corner_2",
+    "case_corner_3",
+    "case_corner_4",
+    "case_cover_back-3d"
+   ],
+   "numerique": "accepte",
+   "physique": "aucun essai",
+   "limites": null,
+   "geometrie": null,
+   "sha256": null
+  },
+  {
+   "id": "B02",
+   "revision": "R5",
+   "echelle": 1.5,
+   "buse_mm": 0.4,
+   "couche_mm": 0.15,
+   "masse_g": 102.7,
+   "duree_h": 5.8,
+   "pieces": [
+    "main_plate-3d"
+   ],
+   "numerique": "accepte",
+   "physique": "aucun essai",
+   "limites": null,
+   "geometrie": null,
+   "sha256": null
+  },
+  {
+   "id": "B03",
+   "revision": "R5",
+   "echelle": 1.5,
+   "buse_mm": 0.4,
+   "couche_mm": 0.15,
+   "masse_g": 97.8,
+   "duree_h": 5.5,
+   "pieces": [
+    "main_plate-1d"
+   ],
+   "numerique": "accepte",
+   "physique": "aucun essai",
+   "limites": null,
+   "geometrie": null,
+   "sha256": null
+  },
+  {
+   "id": "B04",
+   "revision": "R5",
+   "echelle": 1.5,
+   "buse_mm": 0.4,
+   "couche_mm": 0.15,
+   "masse_g": 105.3,
+   "duree_h": 6.2,
+   "pieces": [
+    "main_plate-2d",
+    "main_plate-3g"
+   ],
+   "numerique": "accepte",
+   "physique": "aucun essai",
+   "limites": null,
+   "geometrie": null,
+   "sha256": null
+  },
+  {
+   "id": "B05",
+   "revision": "R5",
+   "echelle": 1.5,
+   "buse_mm": 0.4,
+   "couche_mm": 0.15,
+   "masse_g": 60.0,
+   "duree_h": 3.2,
+   "pieces": [
+    "venus_disk",
+    "sub_plate"
+   ],
+   "numerique": "accepte",
+   "physique": "aucun essai",
+   "limites": null,
+   "geometrie": null,
+   "sha256": null
+  },
+  {
+   "id": "B06",
+   "revision": "R5",
+   "echelle": 1.5,
+   "buse_mm": 0.4,
+   "couche_mm": 0.15,
+   "masse_g": 110.7,
+   "duree_h": 6.6,
+   "pieces": [
+    "cp"
+   ],
+   "numerique": "accepte",
+   "physique": "aucun essai",
+   "limites": null,
+   "geometrie": null,
+   "sha256": null
+  },
+  {
+   "id": "C01",
+   "revision": "R5",
+   "echelle": 1.5,
+   "buse_mm": 0.4,
+   "couche_mm": 0.15,
+   "masse_g": 217.0,
+   "duree_h": 10.9,
+   "pieces": [
+    "case_cover_front-3g",
+    "case_top-1d",
+    "case_top-1g"
+   ],
+   "numerique": "accepte",
+   "physique": "aucun essai",
+   "limites": null,
+   "geometrie": null,
+   "sha256": null
+  },
+  {
+   "id": "C02",
+   "revision": "R5",
+   "echelle": 1.5,
+   "buse_mm": 0.4,
+   "couche_mm": 0.15,
+   "masse_g": 235.6,
+   "duree_h": 11.5,
+   "pieces": [
+    "case_cover_front-1d"
+   ],
+   "numerique": "accepte",
+   "physique": "aucun essai",
+   "limites": null,
+   "geometrie": null,
+   "sha256": null
+  },
+  {
+   "id": "C03",
+   "revision": "R5",
+   "echelle": 1.5,
+   "buse_mm": 0.4,
+   "couche_mm": 0.15,
+   "masse_g": 232.1,
+   "duree_h": 11.9,
+   "pieces": [
+    "case_cover_back-2g",
+    "case_cover_back-3g",
+    "case_cover_front-3d"
+   ],
+   "numerique": "accepte",
+   "physique": "aucun essai",
+   "limites": null,
+   "geometrie": null,
+   "sha256": null
+  },
+  {
+   "id": "C04",
+   "revision": "R5",
+   "echelle": 1.5,
+   "buse_mm": 0.4,
+   "couche_mm": 0.15,
+   "masse_g": 231.7,
+   "duree_h": 11.5,
+   "pieces": [
+    "case_cover_front-2d",
+    "case_right-1"
+   ],
+   "numerique": "accepte",
+   "physique": "aucun essai",
+   "limites": null,
+   "geometrie": null,
+   "sha256": null
+  },
+  {
+   "id": "C05",
+   "revision": "R5",
+   "echelle": 1.5,
+   "buse_mm": 0.4,
+   "couche_mm": 0.15,
+   "masse_g": 235.1,
+   "duree_h": 11.7,
+   "pieces": [
+    "case_cover_front-1g",
+    "case_left-1"
+   ],
+   "numerique": "accepte",
+   "physique": "aucun essai",
+   "limites": null,
+   "geometrie": null,
+   "sha256": null
+  },
+  {
+   "id": "C06",
+   "revision": "R5",
+   "echelle": 1.5,
+   "buse_mm": 0.4,
+   "couche_mm": 0.15,
+   "masse_g": 235.1,
+   "duree_h": 12.2,
+   "pieces": [
+    "case_cover_back-1d"
+   ],
+   "numerique": "accepte",
+   "physique": "aucun essai",
+   "limites": null,
+   "geometrie": null,
+   "sha256": null
+  },
+  {
+   "id": "C07",
+   "revision": "R5",
+   "echelle": 1.5,
+   "buse_mm": 0.4,
+   "couche_mm": 0.15,
+   "masse_g": 225.8,
+   "duree_h": 12.3,
+   "pieces": [
+    "case_cover_back-2d"
+   ],
+   "numerique": "accepte",
+   "physique": "aucun essai",
+   "limites": null,
+   "geometrie": null,
+   "sha256": null
+  },
+  {
+   "id": "C08",
+   "revision": "R5",
+   "echelle": 1.5,
+   "buse_mm": 0.4,
+   "couche_mm": 0.15,
+   "masse_g": 189.9,
+   "duree_h": 9.5,
+   "pieces": [
+    "case_bottom-1g",
+    "case_right-2"
+   ],
+   "numerique": "accepte",
+   "physique": "aucun essai",
+   "limites": null,
+   "geometrie": null,
+   "sha256": null
+  },
+  {
+   "id": "C09",
+   "revision": "R5",
+   "echelle": 1.5,
+   "buse_mm": 0.4,
+   "couche_mm": 0.15,
+   "masse_g": 234.4,
+   "duree_h": 11.6,
+   "pieces": [
+    "case_bottom-1d",
+    "case_cover_back-1g"
+   ],
+   "numerique": "accepte",
+   "physique": "aucun essai",
+   "limites": null,
+   "geometrie": null,
+   "sha256": null
+  },
+  {
+   "id": "C10",
+   "revision": "R5",
+   "echelle": 1.5,
+   "buse_mm": 0.4,
+   "couche_mm": 0.15,
+   "masse_g": 181.7,
+   "duree_h": 9.1,
+   "pieces": [
+    "case_left-2",
+    "case_left-3"
+   ],
+   "numerique": "accepte",
+   "physique": "aucun essai",
+   "limites": null,
+   "geometrie": null,
+   "sha256": null
+  },
+  {
+   "id": "C11",
+   "revision": "R5",
+   "echelle": 1.5,
+   "buse_mm": 0.4,
+   "couche_mm": 0.15,
+   "masse_g": 235.1,
+   "duree_h": 11.6,
+   "pieces": [
+    "case_cover_front-2g"
+   ],
+   "numerique": "accepte",
+   "physique": "aucun essai",
+   "limites": null,
+   "geometrie": null,
+   "sha256": null
+  },
+  {
+   "id": "C12",
+   "revision": "R5",
+   "echelle": 1.5,
+   "buse_mm": 0.4,
+   "couche_mm": 0.15,
+   "masse_g": 40.2,
+   "duree_h": 2.1,
+   "pieces": [
+    "case_right-3"
+   ],
+   "numerique": "accepte",
+   "physique": "aucun essai",
+   "limites": null,
+   "geometrie": null,
+   "sha256": null
+  }
+ ]
+}

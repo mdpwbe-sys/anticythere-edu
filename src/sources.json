@@ -1,0 +1,17 @@
+[
+{"id":"S01","texte":"National Archaeological Museum, Athens. Timeline and history of research.","url":"https://antikythera-mechanism.namuseum.gr/en/science-historian/"},
+{"id":"S02","texte":"Hellenic Ministry of Culture. The Antikythera Mechanism.","url":"https://olympicgames.culture.gov.gr/en/texnologia/1_Mixanismos-Antikithirwn.html"},
+{"id":"S03","texte":"Antikythera Mechanism Research Project. Fragments.","url":"https://www.antikythera-mechanism.gr/data/fragments"},
+{"id":"S04","texte":"Antikythera Mechanism Research Project. Museum.","url":"https://www.antikythera-mechanism.gr/museum"},
+{"id":"S05","texte":"Freeth et al. Decoding the ancient Greek astronomical calculator known as the Antikythera Mechanism. Nature 444, 587–591 (2006).","url":"https://doi.org/10.1038/nature05357"},
+{"id":"S06","texte":"Freeth, Jones, Steele, Bitsakis. Calendars with Olympiad display and eclipse prediction on the Antikythera Mechanism. Nature 454, 614–617 (2008).","url":"https://doi.org/10.1038/nature07130"},
+{"id":"S07","texte":"Seiradakis, Edmunds. Our current knowledge of the Antikythera Mechanism. Nature Astronomy 2, 35–42 (2018).","url":"https://doi.org/10.1038/s41550-017-0347-2"},
+{"id":"S08","texte":"Freeth, Higgon, Dacanalis, MacDonald, Georgakopoulou, Wojcik. A Model of the Cosmos in the ancient Greek Antikythera Mechanism. Scientific Reports 11, 5821 (2021). CC BY 4.0.","url":"https://doi.org/10.1038/s41598-021-84310-w"},
+{"id":"S09","texte":"Bitsakis, Jones. The Front Dial and Parapegma Inscriptions. Almagest 7(1), 68–137 (2016). CC BY-NC 4.0.","url":"https://doi.org/10.1484/J.ALMAGEST.5.110734"},
+{"id":"S10","texte":"Anastasiou, Bitsakis, Jones, Steele, Zafeiropoulou. The Back Dial and Back Plate Inscriptions. Almagest 7(1), 138–215 (2016). CC BY-NC 4.0.","url":"https://doi.org/10.1484/J.ALMAGEST.5.110735"},
+{"id":"S11","texte":"Bitsakis, Jones. The Back Cover Inscription. Almagest 7(1), 216–249 (2016). CC BY-NC 4.0.","url":"https://doi.org/10.1484/J.ALMAGEST.5.110736"},
+{"id":"S12","texte":"Anastasiou, Bitsakis, Jones, Moussas, Tselikas, Zafeiropoulou. The Front Cover Inscription. Almagest 7(1), 250–297 (2016). CC BY-NC 4.0.","url":"https://doi.org/10.1484/J.ALMAGEST.5.110737"},
+{"id":"S13","texte":"Jones. The Epoch Dates of the Antikythera Mechanism. ISAW Papers 17 (2020). CC BY 4.0.","url":"https://dlib.nyu.edu/awdl/isaw/isaw-papers/17/"},
+{"id":"S14","texte":"taciclei. Antikythera Mechanism reconstruction, v1-historique (b202f29). CC BY 4.0, MIT.","url":"https://github.com/taciclei/antikythera-mechanism"},
+{"id":"S15","texte":"Freeth. Eclipse Prediction on the Ancient Greek Astronomical Calculating Machine Known as the Antikythera Mechanism. PLoS ONE 9(7), e103275 (2014). CC BY 4.0.","url":"https://doi.org/10.1371/journal.pone.0103275"}
+]

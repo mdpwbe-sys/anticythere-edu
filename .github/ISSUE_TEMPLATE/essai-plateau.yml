@@ -1,0 +1,35 @@
+name: Essai d'un plateau
+description: Campagne pas encore ouverte. Ce formulaire servira à publier un essai réel, réussi ou non.
+title: "[Essai] Plateau "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **La campagne n'est pas ouverte et aucun fichier imprimable n'est publié.** A03 et A19 ne sont pas validés.
+        Ne publiez ni adresse, ni visage, ni numéro de série.
+  - type: input
+    id: plateau
+    attributes: {label: Plateau et révision, placeholder: "B02, R5"}
+    validations: {required: true}
+  - type: input
+    id: empreinte
+    attributes: {label: SHA-256 du fichier imprimé}
+    validations: {required: true}
+  - type: input
+    id: machine
+    attributes: {label: "Imprimante, buse et matière", placeholder: "Modèle, 0,4 mm, PLA"}
+    validations: {required: true}
+  - type: textarea
+    id: profil
+    attributes: {label: "Profil : logiciel, couche, températures, vitesses"}
+  - type: textarea
+    id: mesures
+    attributes: {label: "Mesures en mm : attendu, mesuré, instrument"}
+    validations: {required: true}
+  - type: textarea
+    id: photos
+    attributes: {label: Photos des pièces}
+  - type: dropdown
+    id: resultat
+    attributes: {label: Résultat, options: [Réussi, Réussi avec retouches, Raté]}
+    validations: {required: true}
