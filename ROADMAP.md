@@ -6,7 +6,7 @@ Projet indépendant du Studio : versions, calendrier et publication séparés.
 - [x] Original et R1 à R5, comparaison côte à côte, échelle antique ou imprimée.
 - [x] Atelier antique, visite filmée.
 - [ ] Essai sur un vrai téléphone.
-- [ ] R5 définitive à la place de la provisoire.
+- [x] R5 définitive (01/01/2027).
 
 ## Ensuite
 - [x] Adresse `anticythere.atsetop.be`, HTTPS forcé (01/01/2027).
