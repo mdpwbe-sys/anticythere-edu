@@ -1,12 +1,21 @@
 # ATSETOP Anticythère Edu
 
-La machine d'Anticythère en 3D, dans un petit musée numérique gratuit et non commercial, https://anticythere.atsetop.be : une visite guidée, six versions à comparer, des sources. Aucun serveur, aucun compte, aucune mesure d'audience.
+La machine d'Anticythère en 3D, dans un petit musée numérique gratuit et non commercial, https://anticythere.atsetop.be : une visite guidée et racontée, une encyclopédie, six versions à comparer, des réponses aux questions et des sources. Aucun serveur, aucun compte, aucune mesure d'audience.
 
-*The Antikythera Mechanism in 3D: a guided tour, six versions to compare, and sources. No server, no account, no tracking.*
+*The Antikythera Mechanism in 3D: a narrated guided tour, an encyclopedia, six versions to compare, questions and answers, and sources. No server, no account, no tracking.*
 
 ![L'atelier](src/images/partage.jpg)
 
 Ce modèle est une reconstruction moderne, pas l'objet antique. **Rien n'est encore imprimé.** Les fichiers de `docs/modeles/` servent à l'affichage : ils ne sont pas imprimables.
+
+## Le projet
+Le but est de construire ensemble une machine qui fonctionne, à partir de la reconstruction libre de [taciclei](https://github.com/taciclei/antikythera-mechanism). ATSETOP l'adapte à l'impression 3D, version après version. Chacun pourra un jour imprimer un plateau, le mesurer et partager son résultat.
+
+**Où en est-on ?** 37 plateaux sur 39 passent le contrôle numérique. La fabrication à plusieurs n'est pas ouverte, et les fichiers à imprimer ne sont pas encore publiés.
+
+**Aider dès maintenant :** signaler une erreur, relire une traduction, améliorer le code ou proposer une source. Voir `CONTRIBUTING.md`.
+
+*Goal: build a working machine together, from taciclei's open reconstruction. Printing is not open yet; you can already report errors, review translations, improve the code or suggest sources.*
 
 ## Construire
 Python 3, sans dépendance.
@@ -25,7 +34,9 @@ node essais/essais.mjs    # essais dans Chromium
 | `src/page.html`, `style.css`, `accueil.js` | La page du musée, lisible sans 3D |
 | `src/moteur.js` | Modèles, mouvement, caméra, temps |
 | `src/decor-antique.js` | L'atelier imaginaire et sa lumière |
-| `src/visite.js`, `commandes.js` | La visite guidée et les boutons |
+| `src/exterieur.js`, `surface.js`, `son.js` | Le paysage, les matières et l'ambiance sonore, calculés |
+| `src/visite.js`, `commandes.js` | La visite guidée, sa narration et les boutons |
+| `src/voix/` | La narration, un fichier par chapitre et par langue |
 | `src/i18n/` | Les textes, un fichier par langue |
 | `src/plateaux.json` | Les 39 plateaux de la R5 et leur statut |
 

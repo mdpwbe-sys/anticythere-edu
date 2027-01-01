@@ -1,6 +1,6 @@
 // Ambiance sonore, entièrement calculée : vent, ressac, mouettes le jour, grillons la nuit, feu, et un tic de bronze par jour simulé.
 // Muette tant que le visiteur ne la demande pas. Le dehors s'entend mieux près de la baie, et du bon côté.
-const SON=(()=>{let A=null,N=null,voulu=false,prochV=0,prochM=0,jourVu=null,dernier=0;const r=Math.random,BAIE=new THREE.Vector3(0,700,-2000),v=new THREE.Vector3,w=new THREE.Vector3;
+const SON=(()=>{let A=null,N=null,voulu=false,niveau=.9,prochV=0,prochM=0,jourVu=null,dernier=0;const r=Math.random,BAIE=new THREE.Vector3(0,700,-2000),v=new THREE.Vector3,w=new THREE.Vector3;
  const bruit=(s,f)=>{const b=A.createBuffer(1,A.sampleRate*s|0,A.sampleRate);f(b.getChannelData(0),A.sampleRate);return b},boucle=(b,vit=1)=>{const s=A.createBufferSource();s.buffer=b;s.loop=true;s.playbackRate.value=vit;s.start(0,r()*b.duration);return s},gain=(x=0)=>{const g=A.createGain();g.gain.value=x;return g},filtre=(t,f,q=.7)=>{const b=A.createBiquadFilter();b.type=t;b.frequency.value=f;b.Q.value=q;return b},suite=(...n)=>n.reduce((a,b)=>(a.connect(b),b)),vers=(g,x,d=.4)=>g.gain.setTargetAtTime(x,A.currentTime,d);
  const monter=()=>{A=new(window.AudioContext||window.webkitAudioContext);N={tout:gain(),an:A.createAnalyser()};suite(N.tout,A.createDynamicsCompressor(),N.an,A.destination);
   const bl=bruit(7,d=>{for(let i=0;i<d.length;i++)d[i]=r()*2-1}),de=N.dehors=gain(.4),pa=N.pan=A.createStereoPanner(),ou=N.ouv=filtre("lowpass",2500);suite(de,ou,pa,N.tout);
@@ -14,7 +14,9 @@ const SON=(()=>{let A=null,N=null,voulu=false,prochV=0,prochM=0,jourVu=null,dern
  const tic=()=>{const t=A.currentTime;for(const[f,a,d]of[[2130,.05,.05],[3470,.03,.03],[5210,.02,.018],[640,.05,.03]]){const o=A.createOscillator(),g=gain();o.frequency.value=f*(.985+.03*r());suite(o,g,N.piece);g.gain.setValueAtTime(a,t);g.gain.exponentialRampToValueAtTime(1e-4,t+d*5);o.start(t);o.stop(t+d*5)}};
  const bouton=()=>$("#son").setAttribute("aria-pressed",voulu);
  return{get actif(){return voulu},niveau(){if(!A)return 0;const d=new Float32Array(N.an.fftSize);N.an.getFloatTimeDomainData(d);return Math.sqrt(d.reduce((a,x)=>a+x*x,0)/d.length)},etat:()=>A?.state,
-  basculer(x=!voulu){voulu=x;if(x&&!A)monter();if(A){if(x)A.resume();vers(N.tout,x?.9:0,.25);if(!x)setTimeout(()=>{if(!voulu)A.suspend()},900)}bouton()},
+  basculer(x=!voulu){voulu=x;if(x&&!A)monter();if(A){if(x)A.resume();vers(N.tout,x?niveau:0,.25);if(!x)setTimeout(()=>{if(!voulu)A.suspend()},900)}bouton()},
+  // l'ambiance baisse quand le narrateur parle
+  baisser(x){const n=x?.32:.9;if(n===niveau)return;niveau=n;if(A&&voulu)vers(N.tout,n,.5)},
   dormir(x){if(!A||!voulu)return;x?A.suspend():A.resume()},
   // appelé à chaque image : position d'écoute, heure simulée, jour simulé
   suivre(cam,racine,J,jours){if(!voulu||!A||A.state!=="running")return;const t=A.currentTime;if(t-dernier>.1){dernier=t;const de=!!racine;if(de){racine.worldToLocal(v.copy(cam.position));w.copy(BAIE).sub(v);const d=w.length()/1000;w.copy(BAIE).applyMatrix4(racine.matrixWorld).sub(cam.position).normalize();const pan=w.dot(v.setFromMatrixColumn(cam.matrixWorld,0));vers(N.dehors,1.25/(1+(d/2.1)**2)+.12);N.ouv.frequency.setTargetAtTime(900+9000/(1+d*d*.45),t,.4);N.pan.pan.setTargetAtTime(Math.max(-.8,Math.min(.8,pan*.8)),t,.3)}else vers(N.dehors,0);

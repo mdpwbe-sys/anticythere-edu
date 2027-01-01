@@ -21,6 +21,8 @@ assert "http://" not in js and "https://" not in js, "aucun appel extérieur dan
 (app / "atelier.js").write_text(js)
 for f in ("three.min.js", "style.css", "accueil.js", "icone.svg"): shutil.copy(S / f, app)
 for f in (S / "polices").iterdir(): shutil.copy(f, app / "polices")
+VOIX = json.loads((S / "voix/voix.json").read_text()) if (S / "voix").exists() else {}       # durée de chaque chapitre, et début de la deuxième phrase
+if VOIX: shutil.copytree(S / "voix", app / "voix", ignore=shutil.ignore_patterns("voix.json"))
 if (S / "images").exists(): shutil.copytree(S / "images", app / "images")
 V = "v=" + hashlib.sha256(b"".join((app / f).read_bytes() for f in ("atelier.js", "three.min.js", "style.css", "accueil.js"))).hexdigest()[:10]
 if P != I / "docs": shutil.copytree(MOD, P / "modeles", dirs_exist_ok=True)
@@ -30,16 +32,21 @@ assert set(ORDRE) == set(i18n.lire("fr")["versions"])
 for l in L:
     c = l["code"]; X = i18n.lire(c); err, _ = i18n.controler(c); assert not err, (c, err[:5]); u, m = X["ui"], X["musee"]; dec = lambda x: str(x).replace(".", l["virgule"])
     ref = lambda s: re.sub(r" ?\[(S\d+)\]", lambda k: f'<a class="ref" href="#{k[1]}" aria-label="{e(m["q_titre"])} {num[k[1]]}">{num[k[1]]}</a>', e(s, False))
+    lier = lambda s: re.sub(r" (?=[?!:;»])|(?<=«) ", "\u00a0", s) if c == "fr" else s       # pas de ponctuation seule en début de ligne
+    pli = lambda t, P, ouvert=False: f'<details{" open" if ouvert else ""}><summary>{e(lier(t))}</summary>' + "".join(f"<p>{ref(lier(x))}</p>" for x in P) + "</details>"
+    depot = f'<a href="{next(s["url"] for s in SRC if s["id"] == "S14")}">{e(u["projet_taciclei"])}</a>'
     menu = f'<details class="langues"><summary data-code="{c}" aria-label="{e(u["langue"])} : {l["nom"]}">{l["nom"]}</summary><div>' + (f'<input type="search" placeholder="{e(u["chercher_langue"])}" aria-label="{e(u["chercher_langue"])}">' if len(L) > 6 else "") + "".join(f'<a href="../{o["code"]}/" hreflang="{o["code"]}" lang="{o["code"]}" dir="{o.get("sens", "ltr")}" data-nom="{o["fr"]}"{" aria-current=page" if o is l else ""}>{o["nom"]}</a>' for o in L) + "</div></details>"
     B = {"code": c, "sens": l.get("sens", "ltr"), "V": V, "SITE": SITE, "TITRE": e(re.split("[,،:]", X["meta"]["titre"])[0]), "OGLOC": OG.get(c, c.replace("-", "_")), "LANGUES": menu,
          "ROBOTS": "" if ouverte(l) else '<meta name="robots" content="noindex">',
          "HREFLANG": "".join(f'<link rel="alternate" hreflang="{o["code"]}" href="{SITE}/{o["code"]}/">' for o in L if ouverte(o)) + (f'<link rel="alternate" hreflang="x-default" href="{SITE}/">' if PUBLIC else "") if ouverte(l) else "",
          "STATUT": f'<p class="avis">{e(u["statut_ia"])}</p>' if l["statut"] == "ia" else "",
-         "VERSIONS": "".join(f'<li id="{v}"><img src="../app/images/{v}.jpg" alt="{e(X["versions"][v]["nom"])}" width="960" height="720" loading="lazy"><div><h3><b>{e(X["versions"][v]["nom"])}</b> {e(X["versions"][v]["titre"])}</h3><dl><dt>{e(m["e_p"])}</dt><dd>{e(X["versions"][v]["p"])}</dd><dt>{e(m["e_c"])}</dt><dd>{e(X["versions"][v]["c"])}</dd><dt>{e(m["e_r"])}</dt><dd>{e(X["versions"][v]["r"])}</dd></dl><a href="#explorer-{v}">{e(m["e_voir"].replace("{v}", X["versions"][v]["nom"]))}</a></div></li>' for v in ORDRE),
+         "VERSIONS": "".join(f'<li id="{v}"><img src="../app/images/{v}.jpg" alt="{e(X["versions"][v]["nom"])}" width="960" height="720" loading="lazy"><div><h3><b>{e(X["versions"][v]["nom"])}</b> {e(X["versions"][v]["titre"])}</h3><dl><dt>{e(m["e_p"])}</dt><dd>{e(X["versions"][v]["p"])}</dd><dt>{e(m["e_c"])}</dt><dd>{e(X["versions"][v]["c"])}</dd><dt>{e(m["e_r"])}</dt><dd>{e(X["versions"][v]["r"])}</dd></dl><a href="#explorer-{v}">{e(m["e_voir"].replace("{v}", X["versions"][v]["nom"]))}</a>{depot if v == "original" else ""}</div></li>' for v in ORDRE),
+         "ENCYCLOPEDIE": "".join(f'<div class="theme"><h3>{e(m[g])}</h3><div class="plis">' + "".join(pli(*X["ency"][i], ouvert=i == 0) for i in r) + "</div></div>" for g, r in (("n_g1", range(4)), ("n_g2", range(4, 6)), ("n_g3", range(6, 9)), ("n_g4", range(9, 10)))),
+         "QUESTIONS": "".join(pli(*x) for x in X["faq"]),
          "PLATEAUX": "".join(f'<tr{"" if p["numerique"] == "accepte" else " class=non"}><th scope="row">{p["id"]}</th><td>{dec(p["buse_mm"])} mm</td><td class="p" dir="ltr">{", ".join(p["pieces"])}</td><td>{dec(p["duree_h"])} h</td><td>{dec(p["masse_g"])} g</td><td>{e(m["ok"] if p["numerique"] == "accepte" else m["non"])}</td><td>{e(m["jamais"])}</td></tr>' for p in PL["plateaux"]),
          "REFS": "".join(f'<li id="{s["id"]}"><span lang="en" dir="ltr">{e(s["texte"])}</span> <a href="{s["url"]}" dir="ltr">{s["url"].split("//")[1]}</a></li>' for s in SRC),
          "PREPARATION": f'<details><summary>{e(u["en_preparation"])} ({len(TOUTES) - len(L)})</summary><p>' + ", ".join(f'<bdi lang="{o["code"]}">{o["nom"]}</bdi>' for o in TOUTES if o["statut"] == "preparation") + "</p></details>" if len(TOUTES) > len(L) else ""}
-    B["TEXTES"] = json.dumps({"code": c, "virgule": l["virgule"], **{k: X[k] for k in ("ui", "groupes", "astres", "indicateurs", "cadrans", "pieces", "versions", "film")}}, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
+    B["TEXTES"] = json.dumps({"code": c, "virgule": l["virgule"], **{k: X[k] for k in ("ui", "groupes", "astres", "indicateurs", "cadrans", "pieces", "versions", "film")}, **({"narration": VOIX[c]} if c in VOIX else {})}, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
     h = re.sub(r"\{\{([\w.]+)\}\}", lambda k: B[k[1]] if k[1] in B else (ref if k[1].startswith("musee.") else e)(X[k[1].split(".")[0]][k[1].split(".")[1]]), tpl)
     (P / c).mkdir(exist_ok=True); (P / c / "index.html").write_text(h)
 codes = json.dumps([l["code"] for l in L]); rob = "" if PUBLIC else '<meta name="robots" content="noindex">'

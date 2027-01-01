@@ -10,7 +10,7 @@ Projet éducatif gratuit et non commercial. **Il n'y a pas de licence unique** :
 | Gravures de la R3 : zodiaque, mois égyptiens, parapegme | CC BY-SA 4.0 |
 | Gravures de la R4 et de la R5 corrigées d'après *Almagest* | CC BY-NC 4.0, **pas d'usage commercial** |
 | Autres gravures | CC BY 4.0, d'après Jones 2020, Freeth 2014, Freeth et al. 2021 |
-| Code et textes du site, décor | CC BY 4.0, ATSETOP |
+| Code et textes du site, décor, narration | CC BY 4.0, ATSETOP |
 | Lois de mouvement, three.js | MIT |
 | Polices | SIL OFL 1.1 |
 
@@ -52,6 +52,7 @@ Modifications par rapport aux éditions : texte en capitales sans accents ni sig
 | Lois de mouvement, `src/moteur.js` | taciclei, réécrites par ATSETOP | `build/am/kinematics.py` | MIT | Oui |
 | Texte sur les papyrus du décor | extrait du couvercle arrière | voir plus haut | comme la gravure | Oui |
 | Décor, paysage, ciel, textures et sons | ATSETOP | calculés par `src/decor-antique.js`, `exterieur.js`, `surface.js`, `son.js` ; aucun fichier extérieur | CC BY 4.0 | |
+| Narration de la visite | ATSETOP | voix de synthèse, [Qwen3-TTS 1.7B](https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign) (Apache 2.0), dessinée d'après une description écrite ; aucune personne réelle imitée ; fichiers `src/voix/` | CC BY 4.0 | |
 | `src/three.min.js` | auteurs de three.js | 0.180.0 | MIT | Assemblé |
 | `src/polices/texte.woff2` | The Commissioner Project Authors | [Google Fonts](https://github.com/google/fonts/tree/main/ofl/commissioner) | SIL OFL 1.1 | Réduite |
 | `src/polices/titre.woff2` | Greek Font Society | [Google Fonts](https://github.com/google/fonts/tree/main/ofl/gfsdidot) | SIL OFL 1.1 | Réduite et renommée « Anticythere Titre », car le nom d'origine est réservé |

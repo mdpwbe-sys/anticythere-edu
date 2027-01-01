@@ -20,6 +20,8 @@ export async function servir(dossier, reglages = {}) {
       let f = join(dossier, normalize(p));
       if ((await stat(f)).isDirectory()) f = join(f, "index.html");
       const b = await readFile(f);
+      const m = /^bytes=(\d+)-(\d*)$/.exec(q.headers.range || "");       // l'audio se lit par morceaux, comme sur GitHub Pages
+      if (m) { const a = +m[1], z = Math.min(b.length - 1, m[2] ? +m[2] : b.length - 1); r.writeHead(206, { "content-type": TYPES[extname(f)] || (f.endsWith(".m4a") ? "audio/mp4" : "application/octet-stream"), "content-range": `bytes ${a}-${z}/${b.length}`, "accept-ranges": "bytes" }); return r.end(b.subarray(a, z + 1)); }
       r.writeHead(200, { "content-type": TYPES[extname(f)] || "application/octet-stream" });
       r.end(b);
     } catch { r.writeHead(404); r.end("404"); }

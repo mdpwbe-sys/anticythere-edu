@@ -18,6 +18,9 @@ Projet indépendant du Studio : versions, calendrier et publication séparés.
 - [x] Licence propre à chaque contribution (voir `LICENCES/LISEZ-MOI.md`).
 - [ ] Accord écrit des éditeurs d'*Almagest*.
 - [ ] Essai sur un vrai iPhone et un vrai téléphone Android.
+- [x] Narration de la visite en voix de synthèse : français, anglais, allemand, espagnol.
+- [ ] Narration en grec et en néerlandais, quand une voix libre y sera assez bonne.
+- [x] Encyclopédie et questions fréquentes.
 - [x] Page française ouverte aux moteurs de recherche. Les autres le seront après relecture.
 
 ## Ensuite
