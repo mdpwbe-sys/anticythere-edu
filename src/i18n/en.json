@@ -1,6 +1,7 @@
 {
 "meta":{"titre":"The Antikythera Mechanism, explored in 3D","desc":"Explore a digital reconstruction of the Antikythera Mechanism: gears in motion, a guided tour, six versions compared, and scientific sources.","image":"Digital reconstruction of the Antikythera Mechanism on a workbench, in an imaginary workshop"},
 "ui":{
+"apropos":"About","contact":"Contact",
 "encyclopedie":"Encyclopedia","faq":"Questions","voix":"Voice","projet_taciclei":"The taciclei project on GitHub",
 "aller":"Skip to content","decouvrir":"Discover","explorer":"Explore","evolution":"Evolution","fabrication":"Making","sources":"Sources","langue":"Language","chercher_langue":"Find a language","en_preparation":"In preparation","statut_ia":"Translated with AI assistance, not yet reviewed by a person.",
 "visite":"Guided tour","explorer_machine":"Explore the machine","retour":"Back to the museum","version":"Version","comparer":"Compare with","aucune":"None",
@@ -67,6 +68,7 @@
 ["Is the project really open?", ["The code and geometry are open and reusable, with credit to their authors. Some of the inscriptions come from scholarly editions that forbid commercial use. Details are in \"Sources and credits\"."]],
 ["Who speaks during the tour?", ["A synthetic voice, in the languages where it is good enough. It does not imitate anyone. The \"Voice\" button turns it off, and all the text stays on screen."]]],
 "musee":{
+"z_titre":"About and contact","z1":"This museum is a project by ATSETOP: free, independent and non-commercial. It aims to make the Antikythera Mechanism understandable to everyone, and to prepare a version that anyone may one day print.","z2":"A question, an error to report, an idea, a class to guide? Write to us.","z3":"Your address is used only to reply to you.",
 "n_titre":"Encyclopedia of the machine","n_intro":"Its history, its gears, its dials, and what we still do not know. Open whatever interests you.","n_g1":"History","n_g2":"Mechanics","n_g3":"Dials","n_g4":"Debates","a_titre":"Frequently asked questions","g3":"The site's code, the models on display and the texts are already public. Anyone can report an error, review a translation or suggest an improvement.","g4":"Take part on GitHub","q_voix":"Narration: synthetic voice created with Qwen3-TTS (Apache 2.0) from a written description. It does not imitate any real person.",
 "chapeau":"More than two thousand years ago, Greek craftspeople assembled gears to represent the cycles of the sky. Explore a modern digital reconstruction, compare its versions, and see how it was adapted for 3D printing.",
 "poids":"The 3D scene loads when you ask for it: about 9 MB.",

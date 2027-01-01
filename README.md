@@ -47,3 +47,6 @@ Français, anglais, grec, néerlandais, allemand, espagnol. Sauf le français, c
 *Antikythera Mechanism reconstruction by taciclei*, CC BY 4.0, modifié par ATSETOP (R1 à R5).
 
 **Il n'y a pas de licence unique.** La géométrie est sous CC BY 4.0. Une partie des gravures de la R4 et de la R5 suit *Almagest* 7(1), sous CC BY-NC 4.0 : pas d'usage commercial. Détail : `LICENCES/LISEZ-MOI.md`.
+
+## Contact
+ATSETOP, contact@atsetop.be

@@ -1,6 +1,7 @@
 {
 "meta":{"titre":"Het mechanisme van Antikythera, te ontdekken in 3D","desc":"Ontdek een digitale reconstructie van het mechanisme van Antikythera: draaiende tandwielen, een rondleiding, zes versies naast elkaar en wetenschappelijke bronnen.","image":"Digitale reconstructie van het mechanisme van Antikythera op een werkbank, in een denkbeeldig atelier"},
 "ui":{
+"apropos":"Over ons","contact":"Contact",
 "encyclopedie":"Encyclopedie","faq":"Vragen","voix":"Stem","projet_taciclei":"Het project van taciclei op GitHub",
 "aller":"Naar de inhoud","decouvrir":"Ontdekken","explorer":"Verkennen","evolution":"Evolutie","fabrication":"Maken","sources":"Bronnen","langue":"Taal","chercher_langue":"Zoek een taal","en_preparation":"In voorbereiding","statut_ia":"Vertaald met hulp van AI, nog niet door een mens nagelezen.",
 "visite":"Rondleiding","explorer_machine":"Verken de machine","retour":"Terug naar het museum","version":"Versie","comparer":"Vergelijk met","aucune":"Geen",
@@ -67,6 +68,7 @@
 ["Is het project echt vrij?", ["De code en de geometrie zijn open en herbruikbaar, met vermelding van de auteurs. Een deel van de inscripties komt uit wetenschappelijke uitgaven die commercieel gebruik verbieden. De details staan bij de bronnen."]],
 ["Wie spreekt er tijdens de rondleiding?", ["Een synthetische stem, in de talen waar ze goed genoeg is. Ze bootst niemand na. De knop 'Stem' zet haar uit, en alle tekst blijft op het scherm."]]],
 "musee":{
+"z_titre":"Over ons en contact","z1":"Dit museum is een project van ATSETOP: gratis, onafhankelijk en niet commercieel. Het wil het mechanisme van Antikythera voor iedereen begrijpelijk maken, en een versie voorbereiden die iedereen ooit kan printen.","z2":"Een vraag, een fout te melden, een idee, een klas te begeleiden? Schrijf ons.","z3":"Uw adres dient alleen om u te antwoorden.",
 "n_titre":"Encyclopedie van de machine","n_intro":"Haar geschiedenis, haar tandwielen, haar wijzerplaten, en wat we nog niet weten. Open wat u interesseert.","n_g1":"Geschiedenis","n_g2":"Mechaniek","n_g3":"Wijzerplaten","n_g4":"Discussie","a_titre":"Veelgestelde vragen","g3":"De code van de site, de getoonde modellen en de teksten zijn al openbaar. Iedereen kan een fout melden, een vertaling nalezen of een verbetering voorstellen.","g4":"Doe mee op GitHub","q_voix":"Vertelling: synthetische stem, gemaakt met Qwen3-TTS (Apache 2.0) op basis van een geschreven beschrijving. Ze bootst geen echte persoon na.",
 "chapeau":"Meer dan tweeduizend jaar geleden bouwden Griekse ambachtslieden een raderwerk om de cycli van de hemel weer te geven. Verken een moderne digitale reconstructie, vergelijk de versies en zie hoe ze werd aangepast voor 3D-printen.",
 "poids":"De 3D-scène laadt pas als u erom vraagt: ongeveer 9 MB.",

@@ -1,6 +1,7 @@
 {
 "meta":{"titre":"La machine d'Anticythère, à explorer en 3D","desc":"Explorez une reconstruction numérique de la machine d'Anticythère : engrenages en mouvement, visite guidée, six versions comparées et sources scientifiques.","image":"Reconstruction numérique de la machine d'Anticythère sur un établi, dans un atelier imaginaire"},
 "ui":{
+"apropos":"À propos","contact":"Contact",
 "encyclopedie":"Encyclopédie","faq":"Questions","voix":"Voix","projet_taciclei":"Le projet de taciclei sur GitHub",
 "aller":"Aller au contenu","decouvrir":"Découvrir","explorer":"Explorer","evolution":"Évolution","fabrication":"Fabrication","sources":"Sources","langue":"Langue","chercher_langue":"Chercher une langue","en_preparation":"En préparation","statut_ia":"Traduction assistée par IA, pas encore relue par une personne.",
 "visite":"Visite guidée","explorer_machine":"Explorer la machine","retour":"Retour au musée","version":"Version","comparer":"Comparer à","aucune":"Aucune",
@@ -67,6 +68,7 @@
 ["Le projet est-il vraiment libre ?", ["Le code et la géométrie sont ouverts et réutilisables, en citant les auteurs. Une partie des inscriptions vient d'éditions savantes qui interdisent l'usage commercial. Le détail est dans « Sources et crédits »."]],
 ["Qui parle pendant la visite ?", ["Une voix de synthèse, dans les langues où elle est assez bonne. Elle n'imite personne. Le bouton « Voix » la coupe, et tout le texte reste à l'écran."]]],
 "musee":{
+"z_titre":"À propos et contact","z1":"Ce musée est un projet d'ATSETOP, gratuit, indépendant et non commercial. Il veut rendre la machine d'Anticythère compréhensible par tous, et préparer une version que chacun pourra un jour imprimer.","z2":"Une question, une erreur à signaler, une idée, une classe à accompagner ? Écrivez-nous.","z3":"Votre adresse sert seulement à vous répondre.",
 "n_titre":"Encyclopédie de la machine","n_intro":"Son histoire, ses engrenages, ses cadrans, et ce que l'on ignore encore. Ouvrez ce qui vous intéresse.","n_g1":"Histoire","n_g2":"Mécanique","n_g3":"Cadrans","n_g4":"Débats","a_titre":"Questions fréquentes","g3":"Le code du site, les modèles affichés et les textes sont déjà publics. Chacun peut signaler une erreur, relire une traduction ou proposer une amélioration.","g4":"Participer sur GitHub","q_voix":"Narration : voix de synthèse créée avec Qwen3-TTS (Apache 2.0), d'après une description écrite. Elle n'imite aucune personne réelle.",
 "chapeau":"Il y a plus de deux millénaires, des artisans grecs ont assemblé des engrenages pour représenter les cycles du ciel. Explorez une reconstruction numérique contemporaine, comparez ses versions et voyez comment elle a été adaptée à l'impression 3D.",
 "poids":"La 3D se charge à votre demande : environ 9 Mo.",

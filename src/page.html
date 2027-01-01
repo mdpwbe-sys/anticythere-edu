@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#10201d"><link rel="icon" href="../app/icone.svg" type="image/svg+xml"><link rel="preload" href="../app/polices/titre.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="../app/style.css?{{V}}"></head>
 <body><a class="saut" href="#decouvrir">{{ui.aller}}</a>
 <div id="musee">
-<header id="entete"><a class="roue" href="#accueil" aria-label="{{TITRE}}"></a><nav aria-label="{{ui.panneaux}}"><a href="#decouvrir">{{ui.decouvrir}}</a><a href="#encyclopedie">{{ui.encyclopedie}}</a><a href="#evolution">{{ui.evolution}}</a><a href="#fabrication">{{ui.fabrication}}</a><a href="#questions">{{ui.faq}}</a><a href="#sources">{{ui.sources}}</a></nav><a class="bouton plein" href="#visite">{{ui.visite}}</a>{{LANGUES}}</header>
+<header id="entete"><a class="roue" href="#accueil" aria-label="{{TITRE}}"></a><nav aria-label="{{ui.panneaux}}"><a href="#decouvrir">{{ui.decouvrir}}</a><a href="#encyclopedie">{{ui.encyclopedie}}</a><a href="#evolution">{{ui.evolution}}</a><a href="#fabrication">{{ui.fabrication}}</a><a href="#questions">{{ui.faq}}</a><a href="#sources">{{ui.sources}}</a><a href="#apropos">{{ui.apropos}}</a></nav><a class="bouton plein" href="#visite">{{ui.visite}}</a>{{LANGUES}}</header>
 <main>
 <section id="accueil"><picture><source media="(max-width:700px)" srcset="../app/images/accueil-mobile.jpg"><img src="../app/images/accueil.jpg" alt="{{meta.image}}" width="1920" height="1080" fetchpriority="high"></picture>
 <div><h1>{{TITRE}}</h1><p>{{musee.chapeau}}</p><p class="actions"><a class="bouton plein" href="#visite">{{ui.visite}}</a><a class="bouton" href="#explorer">{{ui.explorer_machine}}</a></p><p class="menu">{{musee.poids}}</p></div></section>
@@ -21,8 +21,9 @@
 <div class="texte"><h3>{{musee.g_titre}}</h3><p>{{musee.g1}}</p><p>{{musee.g2}}</p><p>{{musee.g3}}</p><p class="actions"><a class="bouton" href="https://github.com/mdpwbe-sys/anticythere-edu">{{musee.g4}}</a></p></div></section>
 <section id="questions" class="bloc"><h2>{{musee.a_titre}}</h2><div class="plis">{{QUESTIONS}}</div></section>
 <section id="sources" class="bloc"><h2>{{musee.q_titre}}</h2><div class="texte"><p>{{musee.q_intro}}</p></div><ol class="refs">{{REFS}}</ol><div class="credits"><div><h3>{{musee.q_modele}}</h3><p>{{musee.q_modele1}}</p></div><div><h3>{{musee.q_textes}}</h3><p>{{musee.q_textes1}}</p></div><div><h3>{{musee.q_reste}}</h3><p>{{musee.q_reste1}}</p><p>{{musee.q_voix}}</p></div></div></section>
+<section id="apropos" class="bloc"><h2>{{musee.z_titre}}</h2><div class="texte grand"><p>{{musee.z1}}</p><p>{{musee.z2}}</p><p class="courriel"><a href="mailto:contact@atsetop.be">contact@atsetop.be</a></p><p>{{musee.z3}}</p></div></section>
 </main>
-<footer><p>{{musee.q_indep}} {{musee.q_vie}}</p><p><a href="https://github.com/mdpwbe-sys/anticythere-edu">{{musee.q_code}}</a></p>{{PREPARATION}}</footer>
+<footer><p>{{musee.q_indep}} {{musee.q_vie}}</p><p><a href="https://github.com/mdpwbe-sys/anticythere-edu">{{musee.q_code}}</a></p><p>{{ui.contact}} : <a href="mailto:contact@atsetop.be">contact@atsetop.be</a></p>{{PREPARATION}}</footer>
 </div>
 <div id="atelier" hidden role="region" aria-label="{{ui.explorer_machine}}" data-ta="explorer_machine">
 <div id="scene"></div>

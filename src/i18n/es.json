@@ -1,6 +1,7 @@
 {
 "meta":{"titre":"El mecanismo de Anticitera, para explorar en 3D","desc":"Explore una reconstrucción digital del mecanismo de Anticitera: engranajes en movimiento, visita guiada, seis versiones comparadas y fuentes científicas.","image":"Reconstrucción digital del mecanismo de Anticitera sobre un banco de trabajo, en un taller imaginario"},
 "ui":{
+"apropos":"Acerca de","contact":"Contacto",
 "encyclopedie":"Enciclopedia","faq":"Preguntas","voix":"Voz","projet_taciclei":"El proyecto de taciclei en GitHub",
 "aller":"Ir al contenido","decouvrir":"Descubrir","explorer":"Explorar","evolution":"Evolución","fabrication":"Fabricación","sources":"Fuentes","langue":"Idioma","chercher_langue":"Buscar un idioma","en_preparation":"En preparación","statut_ia":"Traducción asistida por IA, aún no revisada por una persona.",
 "visite":"Visita guiada","explorer_machine":"Explorar la máquina","retour":"Volver al museo","version":"Versión","comparer":"Comparar con","aucune":"Ninguna",
@@ -67,6 +68,7 @@
 ["¿El proyecto es realmente libre?", ["El código y la geometría son abiertos y reutilizables, citando a los autores. Parte de las inscripciones procede de ediciones académicas que prohíben el uso comercial. Los detalles están en las fuentes."]],
 ["¿Quién habla durante la visita?", ["Una voz sintética, en los idiomas en los que es bastante buena. No imita a nadie. El botón «Voz» la apaga, y todo el texto sigue en pantalla."]]],
 "musee":{
+"z_titre":"Acerca de y contacto","z1":"Este museo es un proyecto de ATSETOP: gratuito, independiente y no comercial. Quiere hacer comprensible para todos la máquina de Anticitera y preparar una versión que cualquiera pueda imprimir algún día.","z2":"¿Una pregunta, un error que señalar, una idea, una clase que acompañar? Escríbanos.","z3":"Su dirección solo sirve para responderle.",
 "n_titre":"Enciclopedia de la máquina","n_intro":"Su historia, sus engranajes, sus esferas y lo que aún se ignora. Abra lo que le interese.","n_g1":"Historia","n_g2":"Mecánica","n_g3":"Esferas","n_g4":"Debates","a_titre":"Preguntas frecuentes","g3":"El código del sitio, los modelos mostrados y los textos ya son públicos. Cualquiera puede señalar un error, revisar una traducción o proponer una mejora.","g4":"Participar en GitHub","q_voix":"Narración: voz sintética creada con Qwen3-TTS (Apache 2.0) a partir de una descripción escrita. No imita a ninguna persona real.",
 "chapeau":"Hace más de dos mil años, artesanos griegos ensamblaron engranajes para representar los ciclos del cielo. Explore una reconstrucción digital contemporánea, compare sus versiones y vea cómo se adaptó a la impresión 3D.",
 "poids":"La escena 3D se carga cuando usted lo pide: unos 9 MB.",

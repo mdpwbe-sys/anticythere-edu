@@ -15,6 +15,7 @@
 .avis{margin:0;padding:.8rem clamp(1rem,6vw,6rem);background:var(--pierre2);color:var(--pale)}
 .bloc{padding:clamp(3.2rem,7vw,6rem) clamp(1rem,6vw,6rem) 0;max-width:96rem;margin-inline:auto}.bloc>h2{font-size:clamp(2rem,4vw,3.4rem);margin-block-end:1.6rem;color:var(--or)}.texte{max-width:44rem}.grand p:first-child{font-size:1.3rem;line-height:1.5}.texte h3{font-size:1.7rem;margin-block:2.6rem .8rem;color:var(--or)}
 @media(min-width:1000px){.bloc{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);column-gap:clamp(2rem,5vw,5rem)}.bloc>*{grid-column:2}.bloc>h2{grid-column:1;grid-row:1/span 9;align-self:start}#encyclopedie h2,#questions>h2{position:sticky;top:6.5rem}.bloc>.faces,.bloc>.versions,.bloc>.credits{grid-column:1/-1}}
+.courriel{font-family:var(--titre);font-size:1.6rem}.courriel a{display:inline-block;padding-block:.2rem}
 .faces{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:2rem clamp(1.5rem,4vw,4rem)}.faces h3,.credits h3{font-size:1.45rem;margin-block-end:.6rem;color:var(--or)}.faces article{border-block-start:1px solid var(--bronze);padding-block-start:1rem}@media(min-width:1000px){.bloc:has(>.faces){display:block}}
 .part{display:flex;gap:3px;height:1.5rem;margin-block:1.6rem 1rem}.statuts,#legende{list-style:none;padding:0;margin:0 0 1.6rem}.statuts i,#legende i,#roues i{display:inline-block;width:.85em;height:.85em;margin-inline-end:.6em;flex:none}.note{background:var(--pierre2);padding:1.1rem 1.3rem}
 /* encyclopédie : une feuille de papyrus, pour lire longtemps */

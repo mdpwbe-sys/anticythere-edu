@@ -1,6 +1,7 @@
 {
 "meta":{"titre":"Der Mechanismus von Antikythera, in 3D erkunden","desc":"Erkunden Sie eine digitale Rekonstruktion des Mechanismus von Antikythera: Zahnräder in Bewegung, Führung, sechs Versionen im Vergleich und wissenschaftliche Quellen.","image":"Digitale Rekonstruktion des Mechanismus von Antikythera auf einer Werkbank in einer erfundenen Werkstatt"},
 "ui":{
+"apropos":"Über uns","contact":"Kontakt",
 "encyclopedie":"Enzyklopädie","faq":"Fragen","voix":"Stimme","projet_taciclei":"Das Projekt von taciclei auf GitHub",
 "aller":"Zum Inhalt","decouvrir":"Entdecken","explorer":"Erkunden","evolution":"Entwicklung","fabrication":"Herstellung","sources":"Quellen","langue":"Sprache","chercher_langue":"Sprache suchen","en_preparation":"In Vorbereitung","statut_ia":"Mit KI-Unterstützung übersetzt, noch nicht von einem Menschen geprüft.",
 "visite":"Führung","explorer_machine":"Maschine erkunden","retour":"Zurück zum Museum","version":"Version","comparer":"Vergleichen mit","aucune":"Keine",
@@ -67,6 +68,7 @@
 ["Ist das Projekt wirklich frei?", ["Code und Geometrie sind offen und dürfen mit Nennung der Urheber weiterverwendet werden. Ein Teil der Inschriften stammt aus wissenschaftlichen Ausgaben, die eine kommerzielle Nutzung verbieten. Einzelheiten stehen bei den Quellen."]],
 ["Wer spricht während der Führung?", ["Eine synthetische Stimme, in den Sprachen, in denen sie gut genug ist. Sie ahmt niemanden nach. Die Schaltfläche „Stimme“ schaltet sie aus, und der ganze Text bleibt auf dem Bildschirm."]]],
 "musee":{
+"z_titre":"Über uns und Kontakt","z1":"Dieses Museum ist ein Projekt von ATSETOP: kostenlos, unabhängig und nicht kommerziell. Es will den Mechanismus von Antikythera für alle verständlich machen und eine Version vorbereiten, die eines Tages alle drucken können.","z2":"Eine Frage, ein Fehler, eine Idee, eine Schulklasse? Schreiben Sie uns.","z3":"Ihre Adresse dient nur dazu, Ihnen zu antworten.",
 "n_titre":"Enzyklopädie der Maschine","n_intro":"Ihre Geschichte, ihre Zahnräder, ihre Skalen und was wir noch nicht wissen. Öffnen Sie, was Sie interessiert.","n_g1":"Geschichte","n_g2":"Mechanik","n_g3":"Skalen","n_g4":"Offene Fragen","a_titre":"Häufige Fragen","g3":"Der Code der Website, die gezeigten Modelle und die Texte sind bereits öffentlich. Alle können einen Fehler melden, eine Übersetzung prüfen oder eine Verbesserung vorschlagen.","g4":"Auf GitHub mitmachen","q_voix":"Erzählung: synthetische Stimme, erzeugt mit Qwen3-TTS (Apache 2.0) nach einer schriftlichen Beschreibung. Sie ahmt keine reale Person nach.",
 "chapeau":"Vor mehr als zweitausend Jahren fügten griechische Handwerker Zahnräder zusammen, um die Zyklen des Himmels darzustellen. Erkunden Sie eine moderne digitale Rekonstruktion, vergleichen Sie ihre Versionen und sehen Sie, wie sie an den 3D-Druck angepasst wurde.",
 "poids":"Die 3D-Szene lädt erst auf Ihren Wunsch: rund 9 MB.",
