@@ -1,8 +1,9 @@
 // Pilote minimal de Chromium par son protocole de débogage, et serveur de fichiers local. Aucune dépendance.
-import { spawn } from "node:child_process";
+import { spawn, spawnSync } from "node:child_process";
 import { createServer } from "node:http";
 import { readFile, stat, mkdtemp, rm } from "node:fs/promises";
 import { extname, join, normalize } from "node:path";
+import { fileURLToPath } from "node:url";
 import { tmpdir } from "node:os";
 
 const TYPES = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css", ".json": "application/json", ".jpg": "image/jpeg", ".woff2": "font/woff2", ".xml": "application/xml", ".txt": "text/plain; charset=utf-8", ".svg": "image/svg+xml" };
@@ -32,16 +33,72 @@ export async function servir(dossier, reglages = {}) {
 
 export async function ouvrir({ gpu = true, args = [] } = {}) {
   const profil = await mkdtemp(join(tmpdir(), "anti-"));
-  const p = spawn("chromium", ["--headless=new", "--remote-debugging-port=0", `--user-data-dir=${profil}`, "--no-first-run", "--mute-audio", "--hide-scrollbars", "--disable-background-timer-throttling",
-    ...(gpu ? ["--use-angle=gl", "--ignore-gpu-blocklist", "--enable-gpu"] : ["--use-angle=swiftshader", "--enable-unsafe-swiftshader"]), ...args, "about:blank"], { stdio: ["ignore", "ignore", "pipe"] });
-  const ws = await new Promise((ok, ko) => { let t = ""; p.stderr.on("data", d => { t += d; const m = t.match(/ws:\/\/\S+/); if (m) ok(m[0]); }); p.on("exit", () => ko(Error(t))); setTimeout(() => ko(Error("chromium muet\n" + t)), 20000); });
-  const W = new WebSocket(ws); await new Promise(ok => W.onopen = ok);
-  let n = 0; const att = new Map, ecoutes = new Set;
-  W.onmessage = e => { const m = JSON.parse(e.data); if (m.id) { const [ok, ko] = att.get(m.id); att.delete(m.id); m.error ? ko(Error(m.error.message)) : ok(m.result); } else for (const f of ecoutes) f(m); };
-  const envoyer = (method, params = {}, sessionId) => new Promise((ok, ko) => { att.set(++n, [ok, ko]); W.send(JSON.stringify({ id: n, method, params, sessionId })); });
+  // Le groupe de contrôle du service contient aussi les processus GPU et de rendu.
+  // Aucun repli sur le wrapper du bureau si le service ne peut pas démarrer.
+  const unite = "anti-recette-" + profil.split("/").pop() + ".service";
+  const p = spawn("systemd-run", ["--user", "--quiet", "--wait", "--pipe", "--collect", "--unit=" + unite,
+    "-p", "KillMode=control-group", "-p", "TimeoutStopSec=5s", "-p", "MemoryMax=3G",
+    "-p", "CPUQuota=200%", "-p", "RuntimeMaxSec=30min", process.execPath, fileURLToPath(new URL("./garde-chromium.mjs", import.meta.url)),
+    "--disable-extensions", "--disable-background-networking","--headless=new", "--remote-debugging-port=0", `--user-data-dir=${profil}`, "--no-first-run", "--mute-audio", "--hide-scrollbars", "--disable-background-timer-throttling",
+    ...(gpu ? ["--use-angle=gl", "--ignore-gpu-blocklist", "--enable-gpu"] : ["--use-angle=swiftshader", "--enable-unsafe-swiftshader"]), ...args, "about:blank"], { stdio: ["pipe", "ignore", "pipe"] });
+  let W, contexte, n = 0, fini = false;
+  const att = new Map, ecoutes = new Set;
+  const stop = () => {
+    if (!fini) spawnSync("systemctl", ["--user", "stop", unite], {timeout: 10000, stdio: "ignore"});
+  };
+  const sortie = new Promise(resolve => p.once("close", () => { fini = true; resolve(); }));
+  const signal = () => process.exit(130);
+  process.once("exit", stop);
+  for (const nom of ["SIGINT", "SIGTERM", "SIGHUP"]) process.once(nom, signal);
+  async function fermer() {
+    try {
+      if (W?.readyState === WebSocket.OPEN) {
+        W.send(JSON.stringify({id: ++n, method: "Browser.close"}));
+        await Promise.race([sortie, dors(2500)]);
+      }
+    } finally {
+      stop(); W?.close();
+      await Promise.race([sortie, dors(1000)]);
+      if (!fini) throw Error("Fermeture de Chromium non confirmée : " + unite);
+      process.off("exit", stop);
+      for (const nom of ["SIGINT", "SIGTERM", "SIGHUP"]) process.off(nom, signal);
+      await rm(profil, {recursive: true, force: true});
+    }
+  }
+  try {
+    await new Promise((ok, ko) => {
+      let t = "";
+      const timer = setTimeout(() => ko(Error("Chromium muet " + t)), 20000);
+      timer.unref();
+      p.once("error", ko);
+      p.once("exit", () => ko(Error(t)));
+      p.stderr.on("data", d => {
+        if (W) return;
+        t = (t + d).slice(-4096);
+        const m = t.match(/ws:\/\/[^\s]+/);
+        if (!m) return;
+        W = new WebSocket(m[0]);
+        W.onopen = () => {clearTimeout(timer); ok()};
+        W.onerror = () => ko(Error("Connexion Chromium impossible"));
+      });
+    });
+  } catch (e) { await fermer(); throw e; }
+  W.onclose = () => {
+    for (const [,ko] of att.values()) ko(Error("Chromium fermé"));
+    att.clear();
+  };
+  async function fermerPage(id = contexte) {
+    if (!id || id !== contexte) return;
+    await envoyer("Target.disposeBrowserContext", {browserContextId: id});
+    contexte = null; ecoutes.clear();
+  }
+  W.onmessage = e => { const m = JSON.parse(e.data); if (m.id && att.has(m.id)) { const [ok, ko] = att.get(m.id); att.delete(m.id); m.error ? ko(Error(m.error.message)) : ok(m.result); } else for (const f of ecoutes) f(m); };
+  const envoyer = (method, params = {}, sessionId) => new Promise((ok, ko) => { if (W.readyState !== WebSocket.OPEN) return ko(Error("Chromium fermé")); att.set(++n, [ok, ko]); W.send(JSON.stringify({ id: n, method, params, sessionId })); });
   return {
     async page({ l = 1440, h = 900, mobile = false, dpr = 1, calme = false, langue = "fr", sombre = false } = {}) {
-      const { browserContextId } = await envoyer("Target.createBrowserContext");
+      await fermerPage();
+      const { browserContextId } = await envoyer("Target.createBrowserContext", {disposeOnDetach: true});
+      contexte = browserContextId;
       const { targetId } = await envoyer("Target.createTarget", { url: "about:blank", browserContextId });
       const { sessionId } = await envoyer("Target.attachToTarget", { targetId, flatten: true });
       const c = (m, q) => envoyer(m, q, sessionId), erreurs = [], echecs = []; let octets = 0;
@@ -58,8 +115,8 @@ export async function ouvrir({ gpu = true, args = [] } = {}) {
         photo: async (f, q = 82) => { const { data } = await c("Page.captureScreenshot", { format: f.endsWith("png") ? "png" : "jpeg", ...(f.endsWith("png") ? {} : { quality: q }) }); await (await import("node:fs/promises")).writeFile(f, Buffer.from(data, "base64")); },
         touche: async (key, code = key, k = 0, mods = 0) => { for (const type of ["keyDown", "keyUp"]) await c("Input.dispatchKeyEvent", { type, key, code, windowsVirtualKeyCode: k, modifiers: mods, ...(type === "keyDown" && key === "Enter" ? { text: "\r" } : {}) }); },
         clic: async (x, y) => { for (const type of ["mousePressed", "mouseReleased"]) await c("Input.dispatchMouseEvent", { type, x, y, button: "left", clickCount: 1 }); },
-        fermer: () => envoyer("Target.closeTarget", { targetId }) };
+        fermer: () => fermerPage(browserContextId) };
     },
-    async fermer() { W.close(); p.kill(); await dors(400); await rm(profil, { recursive: true, force: true }).catch(() => {}); }
+    fermerPage, fermer
   };
 }

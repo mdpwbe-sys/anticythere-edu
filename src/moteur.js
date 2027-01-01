@@ -59,7 +59,7 @@ let vueC="",choix={},suivi=null,histo=false,diff=false,choisi=null;const montre=
 const BOIS=new Set(["boitier","couvercles"]),FANTOME=["boitier","couvercles","avant","arriere","chassis"];
 function matiere(q,p,I){const a=deco&&!histo,b=BOIS.has(p.groupe);q.metalness=!a?(deco?.1:.15):q.role===5?0:q.role>0?.1:b?0:I?.45:p.groupe==="avant"||p.groupe==="arriere"?.5:.78;q.roughness=!a?.62:q.role===5?.16:b?.55:p.groupe==="chassis"?.5:p.groupe==="avant"||p.groupe==="arriere"?.58:.38;q.envMapIntensity=deco?1.1:0;
  // matière visible seulement dans le décor réaliste ; les vues colorées restent lisibles
- SURFACE.regler(q,q.role===5||p.nom.startsWith("phase_sphere")?{}:!a?{ech:30,relief:.06,teinte:.05}:q.role>0?{ech:20,relief:.04,teinte:.05}:b?{ech:60,relief:.07,brille:.14,teinte:.05,raies:.06,fil:.30,use:.4}:p.groupe==="avant"||p.groupe==="arriere"?{ech:9,relief:.012,brille:.07,teinte:.025,raies:.055}:{ech:7,relief:.015,brille:.07,teinte:.03,raies:.06})}
+ SURFACE.regler(q,q.role===5||p.nom.startsWith("phase_sphere")?{}:!a?{ech:30,relief:.06,teinte:.05}:q.role>0?{ech:20,relief:.04,teinte:.05}:b?{ech:68,relief:.085,brille:.16,teinte:.065,raies:.055,fil:.38,use:.4}:p.groupe==="avant"||p.groupe==="arriere"?{ech:16,relief:.018,brille:.10,teinte:.043,raies:.075,vert:.052,use:.11}:{ech:12,relief:.023,brille:.12,teinte:.05,raies:.085,vert:.07,use:.16})}
 function peindre(){for(const m of ACT){avec(m);peindre1(m)}if(ACT[0])avec(ACT[0]);legende();cocher();sale=true}
 function peindre1(mac){const I=suivi!==null&&Object.values(D.ind)[suivi],roues=I&&new Set(I.roues.map(r=>r.piece)),autres=I&&new Set(I.pieces),CH=diff&&!I&&new Set(CHANGE[mac.cle]||[]),clair=vueC==="transparente";
  for(const m of M){const p=m.userData,fort=I&&(roues.has(p.nom)||p.nom===I.piece),moyen=I&&!fort&&autres.has(p.nom),fantome=I?!fort&&!moyen:clair&&FANTOME.includes(p.groupe),neuf=CH&&CH.has(p.nom);
@@ -103,7 +103,7 @@ let profil="auto",leger=false,econome=false,finesse=1,cranVif=0,cranNet=0,sansOm
 const VIF=[1,.8,.62,.5],NET=[1,.82,.68],ombres=()=>!!deco&&!econome&&!sansOmbre;
 function ratio(){const d=devicePixelRatio,h=profil==="haute";if(econome)return(poche?Math.min(d,1.5):Math.min(d,1)*.65)*finesse;
  const max=TACTILE?Math.min(h?3:2.5,Math.sqrt((h?3.6e6:2.4e6)/(innerWidth*innerHeight))):2;return Math.min(d,max)*NET[cranNet]*(vif?VIF[cranVif]:1)}
-function materiaux(){R.shadowMap.enabled=ombres();R.shadowMap.needsUpdate=true;S.traverse(o=>{for(const q of[o.material].flat())if(q)q.needsUpdate=true});if(actif)taille();sale=true}
+function materiaux(){ant?.qualite();R.shadowMap.enabled=ombres();R.shadowMap.needsUpdate=true;S.traverse(o=>{for(const q of[o.material].flat())if(q)q.needsUpdate=true});if(actif)taille();sale=true}
 function alleger(x){if(x===econome)return;econome=SURFACE.simple=x;finesse=1;materiaux()}
 function profiler(p){profil=p;cranVif=cranNet=0;sansOmbre=false;lente=[0,0];nbl=[0,0];econome=SURFACE.simple=p==="eco"||p==="auto"&&logiciel();finesse=1;$("#q-"+p).checked=true;majFiltre();materiaux()}
 // un cran de moins : d'abord la finesse, puis les ombres, puis le profil économie. 30 images/s n'est pas « lent » : c'est aussi la limite du mode économie d'énergie d'iOS

@@ -1,30 +1,91 @@
 // Décor imaginaire : atelier-bibliothèque grec. La lumière suit J (jour, crep, nuit, astre : 0 à 1 ; p : heure, 0 = minuit), calculé par le moteur depuis le temps simulé. Une unité = 1 mm de la machine d'origine, tout est à sa vraie taille.
-// Le dessus de l'établi est à y = 0 ; la machine est debout dessus. Rien n'est téléchargé, tout est calculé ici.
+// Le dessus de l'établi est à y = 0 ; la machine est debout dessus. Les cartes photographiques sont servies localement.
 function decorAntique(D,leger){
  let g0=7;const al=()=>(g0=(g0*16807)%2147483647)/2147483647,en=(a,b)=>a+(b-a)*al(),T=THREE,racine=new T.Group,V3=(x,y,z)=>new T.Vector3(x,y,z);
  const toile=(w,h,f,srgb=true)=>{const c=document.createElement("canvas");c.width=w;c.height=h;f(c.getContext("2d"),w,h);const t=new T.CanvasTexture(c);t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=8;if(srgb)t.colorSpace=T.SRGBColorSpace;return t};
  const grain=(c,w,h,n,a,t=1.6)=>{for(let i=0;i<n;i++){const s=en(.3,t);c.fillStyle=al()<.5?`rgba(0,0,0,${a*al()})`:`rgba(255,240,210,${a*al()})`;c.fillRect(al()*w,al()*h,s,s)}};
  const taches=(c,w,h,n,a,r)=>{for(let i=0;i<n;i++){const x=al()*w,y=al()*h,R=en(r/4,r),q=c.createRadialGradient(x,y,0,x,y,R),k=al()<.6?"40,24,10":"255,230,190";q.addColorStop(0,`rgba(${k},${a})`);q.addColorStop(1,`rgba(${k},0)`);c.fillStyle=q;c.fillRect(x-R,y-R,2*R,2*R)}};
- const bois=(base,nb=7)=>toile(1024,1024,(c,w,h)=>{const H=h/nb;for(let k=0;k<nb;k++){const l=en(-7,7);c.fillStyle=`hsl(${base[0]+en(-3,3)},${base[1]}%,${base[2]+l*.5}%)`;c.fillRect(0,k*H,w,H);for(let i=0;i<70;i++){const y=k*H+al()*H,a=en(1,5),f=en(.5,2),p=al()*9;c.strokeStyle=al()<.72?`rgba(22,10,3,${en(.08,.34)})`:`rgba(255,205,140,${en(.03,.12)})`;c.lineWidth=en(.5,2.2);c.beginPath();for(let x=0;x<=w;x+=32){const v=y+Math.sin(x/w*TAU*Math.round(f)+p)*a;x?c.lineTo(x,v):c.moveTo(x,v)}c.stroke()}c.fillStyle="rgba(8,4,1,.75)";c.fillRect(0,k*H-1.5,w,3)}taches(c,w,h,26,.13,170);grain(c,w,h,9000,.16)});
- const mur=toile(1024,1024,(c,w,h)=>{c.fillStyle="#a98a5c";c.fillRect(0,0,w,h);for(let r=0;r<4;r++)for(let k=-1;k<3;k++){const x=k*512+(r%2?256:0),y=r*256;c.fillStyle=`hsl(${en(33,39)},${en(26,36)}%,${en(45,54)}%)`;c.fillRect(x+4,y+4,504,248);c.fillStyle="rgba(255,236,200,.2)";c.fillRect(x+4,y+4,504,5);c.fillStyle="rgba(30,16,5,.4)";c.fillRect(x+4,y+246,504,6)}taches(c,w,h,90,.12,210);grain(c,w,h,26000,.16,2.4)});
+ // Scans CC0 (voir LICENCES). Une carte par usage, partagée entre tous les objets.
+ // On ne charge les images qu'à l'entrée dans la salle. Lors d'un changement
+ // de profil, conserver la carte précédente jusqu'au décodage de sa remplaçante.
+ const cartes=new Map,habillages=[];
+ const texture=(nom,type,taille)=>{
+  const cle=nom+type;
+  let t=cartes.get(cle);
+  if(!t){
+   const c=document.createElement("canvas");c.width=c.height=1;
+   const ctx=c.getContext("2d");ctx.fillStyle=type==="n"?"#8080ff":type==="r"?(nom==="gres"?"#dddddd":"#777777"):nom==="gres"?"#b69c81":"#a07150";ctx.fillRect(0,0,1,1);
+   t=new T.Texture(c);t.wrapS=t.wrapT=T.RepeatWrapping;
+   if(!type)t.colorSpace=T.SRGBColorSpace;
+   t.needsUpdate=true;cartes.set(cle,t)
+  }
+  if(t.userData.taille!==taille){
+   t.userData.taille=taille;t.anisotropy=taille>=1024?8:4;
+   const url=window.ANTI.base+"app/images/matieres/"+nom+"-"+type+taille+".jpg";
+   new T.ImageLoader().load(url,image=>{
+    if(cartes.get(cle)!==t||t.userData.taille!==taille)return;
+    t.dispose();t.image=image;t.needsUpdate=true;sale=true
+   },undefined,()=>{if(t.userData.taille===taille)t.userData.taille=0})
+  }
+  return t
+ };
+ const habiller=(m,nom)=>{
+  // La matrice de la pierre conserve un fond clair même au creux des joints.
+  // Une huile mate sur le chêne limite le poli aux fibres les plus lisses.
+  m.customProgramCacheKey=()=>"atelier-"+nom;
+  m.onBeforeCompile=shader=>{
+   if(nom==="gres")shader.fragmentShader=shader.fragmentShader.replace("#include <map_fragment>",
+    "#include <map_fragment>\n diffuseColor.rgb=mix(vec3(.39,.30,.21),diffuseColor.rgb,.52);");
+   else shader.fragmentShader=shader.fragmentShader.replace("#include <roughnessmap_fragment>",
+    "#include <roughnessmap_fragment>\n roughnessFactor=clamp(.39+.43*roughnessFactor,.5,.87);")
+  };
+  habillages.push([m,nom]);return m
+ };
+ const qualite=()=>{
+  const n=econome?512:profil==="haute"?2048:1024;
+  for(const [m,nom] of habillages){
+   m.map=texture(nom,"",n);
+   m.normalMap=econome?null:texture(nom,"n",n/2);
+   m.roughnessMap=econome?null:texture(nom,"r",256);
+   m.needsUpdate=true
+  }
+  if(econome)for(const [cle,t] of cartes)if(cle.endsWith("n")||cle.endsWith("r")){t.dispose();cartes.delete(cle)}
+ };
+ // Les trois graines conservent la disposition d'origine des rouleaux et des objets.
+ g0=725736190;
  const sol=toile(1024,1024,(c,w,h)=>{c.fillStyle="#2b1c12";c.fillRect(0,0,w,h);const n=4,q=w/n;for(let i=0;i<n;i++)for(let j=0;j<n;j++){c.fillStyle=(i+j)%2?`hsl(${en(14,20)},${en(38,46)}%,${en(25,31)}%)`:`hsl(${en(32,38)},${en(22,30)}%,${en(40,47)}%)`;c.fillRect(i*q+3,j*q+3,q-6,q-6)}taches(c,w,h,70,.16,190);grain(c,w,h,22000,.18,2.2)});
- const fibre=(c,w,h)=>{c.fillStyle="#d2b178";c.fillRect(0,0,w,h);for(let i=0;i<w*.5;i++){c.fillStyle=`rgba(${al()<.5?"112,72,26":"250,226,172"},${en(.04,.16)})`;c.fillRect(al()*w,0,en(.5,2.5),h)}for(let i=0;i<h*.6;i++){c.fillStyle=`rgba(${al()<.5?"112,72,26":"250,226,172"},${en(.04,.17)})`;c.fillRect(0,al()*h,w,en(.5,2))}taches(c,w,h,24,.12,w/5)};
- const TYPES={bois:{ech:70,relief:.22,brille:.30,teinte:.16,raies:.30,use:.9},pierre:{ech:310,relief:.55,brille:.30,teinte:.15},dalle:{ech:260,relief:.34,brille:.50,teinte:.22,raies:.25,use:1},marbre:{ech:150,relief:.30,brille:.45,teinte:.17,use:.6},bronze:{ech:26,relief:.20,brille:.42,teinte:.30,raies:.40,vert:.45,use:.5},terre:{ech:34,relief:.36,brille:.30,teinte:.30,tour:.45},terreG:{ech:150,relief:.42,brille:.30,teinte:.24,tour:.5},vernis:{ech:42,relief:.10,brille:.32,teinte:.22,raies:.12,tour:.40},argent:{ech:11,relief:.24,brille:.42,teinte:.30,raies:.35},cuir:{ech:95,relief:.60,brille:.35,teinte:.30},cire:{ech:30,relief:.28,brille:.30,teinte:.20,raies:.35},papier:{ech:30,relief:.30,brille:.10,teinte:.14,raies:.30}};
+ const fibre=(c,w,h)=>{c.fillStyle="#d2b178";c.fillRect(0,0,w,h);for(let i=0;i<w*.5;i++){c.fillStyle=`rgba(${al()<.5?"112,72,26":"250,226,172"},${en(.04,.16)})`;c.fillRect(al()*w,0,en(.5,2.5),h)}for(let i=0;i<h*.6;i++){c.fillStyle=`rgba(${al()<.5?"112,72,26":"250,226,172"},${en(.04,.17)})`;c.fillRect(0,al()*h,w,en(.5,2))}taches(c,w,h,24,.12,w/5);
+  // Deux nappes de fibres brisées, indépendantes du tirage des objets et de l'encre.
+  let graine=13+w;
+  const hasard=()=>(graine=graine*16807%2147483647)/2147483647;
+  for(let k=0;k<2;k++){
+   c.save();if(k){c.translate(w,0);c.rotate(Math.PI/2)}
+   const a=k?h:w,b=k?w:h;
+   for(let i=0;i<w*h/185;i++){
+    const x=hasard()*a,y=hasard()*b,l=(10+hasard()*94)*(w/1600);
+    c.strokeStyle=hasard()<.5?"#633b1814":"#fff7d91a";c.lineWidth=.4+hasard()*1.25;
+    c.beginPath();c.moveTo(x,y);c.quadraticCurveTo(x+l*.5,y+hasard()*3-1.5,x+l,y+hasard()-.5);c.stroke()
+   }
+   c.restore()
+  }};
+ const TYPES={pierre:{ech:310,relief:.55,brille:.30,teinte:.15},dalle:{ech:260,relief:.34,brille:.50,teinte:.22,raies:.25,use:1},marbre:{ech:156,relief:.12,brille:.24,teinte:.13,use:.6,marbre:1},bronze:{ech:31,relief:.14,brille:.29,teinte:.18,raies:.23,vert:.28,use:.52},terre:{ech:34,relief:.36,brille:.30,teinte:.30,tour:.45},terreG:{ech:150,relief:.42,brille:.30,teinte:.24,tour:.5},vernis:{ech:42,relief:.10,brille:.32,teinte:.22,raies:.12,tour:.40},argent:{ech:11,relief:.24,brille:.42,teinte:.30,raies:.35},cuir:{ech:95,relief:.60,brille:.35,teinte:.30},cire:{ech:30,relief:.28,brille:.30,teinte:.20,raies:.35},papier:{ech:42,relief:.16,brille:.09,teinte:.1,raies:.12}};
  const std=({s,...o})=>{const m=new T.MeshStandardMaterial({roughness:.85,metalness:0,...o});return s?SURFACE.poser(m,TYPES[s]):m},rep=(t,x,y)=>{const u=t.clone();u.repeat.set(x,y);u.needsUpdate=true;return u};
- const tb=bois([26,46,25]),tn=bois([22,38,15]),M={table:std({s:'bois',map:rep(tb,1,1),bumpMap:rep(tb,1,1),bumpScale:2.2,roughness:.6}),casier:std({s:'bois',map:tn,bumpMap:tn,bumpScale:1.8,roughness:.72}),bronze:std({s:'bronze',color:0xa9763a,metalness:.92,roughness:.36}),bronzeS:std({s:'bronze',color:0x5c3d20,metalness:.85,roughness:.5}),terre:std({s:'terre',color:0xa9532c,roughness:.72}),terreG:std({s:'terreG',color:0xa9532c,roughness:.72}),noir:std({s:'vernis',color:0x17110e,roughness:.32}),marbre:std({s:'marbre',color:0xd8cdb6,roughness:.55}),argent:std({s:'argent',color:0xcfcdc6,metalness:.95,roughness:.34}),cire:std({s:'cire',color:0x2c1a12,roughness:.45}),cuir:std({s:'cuir',color:0x6d1f16,roughness:.7})};
+ g0=1148874864;
+ const menuiserie=(color,roughness)=>habiller(std({color,roughness,normalScale:new T.Vector2(.65,.65)}),"chene");
+ const M={table:menuiserie(0xa69b90,1.25),casier:menuiserie(0x766353,1.53),bronze:std({s:'bronze',color:0xa9763a,metalness:.92,roughness:.36}),bronzeS:std({s:'bronze',color:0x5c3d20,metalness:.85,roughness:.5}),terre:std({s:'terre',color:0xa9532c,roughness:.72}),terreG:std({s:'terreG',color:0xa9532c,roughness:.72}),noir:std({s:'vernis',color:0x17110e,roughness:.32}),marbre:std({s:'marbre',color:0xd8cdb6,roughness:.55}),argent:std({s:'argent',color:0xcfcdc6,metalness:.95,roughness:.34}),cire:std({s:'cire',color:0x2c1a12,roughness:.45}),cuir:std({s:'cuir',color:0x6d1f16,roughness:.7})};
  const aj=(g,m,x=0,y=0,z=0,p=racine,om=true)=>{const q=new T.Mesh(g,m);q.position.set(x,y,z);q.castShadow=om;q.receiveShadow=true;p.add(q);return q};
  const boite=(w,h,d,m,x,y,z,p,om)=>aj(new T.BoxGeometry(w,h,d),m,x,y,z,p,om),tour=(pts,n=48)=>new T.LatheGeometry(pts.map(p=>new T.Vector2(p[0],p[1])),n);
  const plan=(w,h,m,mm)=>{const g=new T.PlaneGeometry(w,h),u=g.attributes.uv;for(let i=0;i<u.count;i++)u.setXY(i,u.getX(i)*w/mm,u.getY(i)*h/mm);return new T.Mesh(g,m)};
  // chaque objet posé est inscrit ici : essais/essais.mjs vérifie qu'aucun n'en traverse un autre
  const OB=[],ob=(n,...o)=>{OB.push([n,o]);return o[0]};
  // salle : 5,2 × 3,4 × 4,4 m ; le sol est 78 cm sous l'établi
- const SOL=-780,HT=2620,LX=2600,ZF=-2000,ZA=2400,mm=std({s:'pierre',map:mur,bumpMap:mur,bumpScale:5,roughness:.95});
+ const SOL=-780,HT=2620,LX=2600,ZF=-2000,ZA=2400,mm=habiller(std({color:0xfff9ea,roughness:1,normalScale:new T.Vector2(.18,.18)}),"gres");
  const pose=(m,x,y,z,ry=0,rx=0)=>{m.position.set(x,y,z);m.rotation.set(rx,ry,0);m.receiveShadow=true;racine.add(m);return m};
  pose(plan(2*LX,ZA-ZF,std({s:'dalle',map:sol,bumpMap:sol,bumpScale:3,roughness:.52}),1300),0,SOL,(ZA+ZF)/2,0,-Math.PI/2);
  const OU=620,OH=1500,y0=-80;                                // baie ouverte sur la nuit
  for(const s of[-1,1])pose(plan(LX-OU,HT-SOL,mm,1500),s*(LX+OU)/2,(HT+SOL)/2,ZF);pose(plan(2*OU,HT-OH,mm,1500),0,(HT+OH)/2,ZF);pose(plan(2*OU,y0-SOL,mm,1500),0,(y0+SOL)/2,ZF);
  pose(plan(ZA-ZF,HT-SOL,mm,1500),-LX,(HT+SOL)/2,(ZA+ZF)/2,Math.PI/2);pose(plan(ZA-ZF,HT-SOL,mm,1500),LX,(HT+SOL)/2,(ZA+ZF)/2,-Math.PI/2);const PO=490,PT=SOL+2140;for(const s of[-1,1])pose(plan(LX-PO,HT-SOL,mm,1500),s*(LX+PO)/2,(HT+SOL)/2,ZA,Math.PI);pose(plan(2*PO,HT-PT,mm,1500),0,(HT+PT)/2,ZA,Math.PI); // baie de porte
- pose(plan(2*LX,ZA-ZF,std({s:'bois',map:tn,roughness:.9}),1400),0,HT,(ZA+ZF)/2,0,Math.PI/2);for(let z=ZF+250;z<ZA;z+=620)boite(2*LX,190,150,M.casier,0,HT-95,z,racine,false);
+ pose(plan(2*LX,ZA-ZF,menuiserie(0x766353,1.8),1400),0,HT,(ZA+ZF)/2,0,Math.PI/2);for(let z=ZF+250;z<ZA;z+=620)boite(2*LX,190,150,M.casier,0,HT-95,z,racine,false);
  boite(2*OU+160,60,260,M.marbre,0,y0-30,ZF+40,racine,false);
  const uni={t:{value:0},j:{value:new T.Vector4(0,0,1,1)},p0:{value:0},el:{value:.5}},dehors=exterieur(racine,leger,uni);
  for(const s of[-1,1]){boite(70,OH-y0+40,250,mm,s*(OU+36),(OH+y0)/2-20,ZF-105,racine,false);pose(plan(250,OH-y0,mm,1500),s*OU,(OH+y0)/2,ZF-105,-s*Math.PI/2)}boite(2*OU+300,110,300,M.casier,0,OH+55,ZF-70,racine,false);
@@ -32,9 +93,8 @@ function decorAntique(D,leger){
  const gre=toile(256,128,(c,w,h)=>{c.fillStyle="#b99a63";c.fillRect(0,0,w,h);c.fillStyle="#7c2f1c";c.fillRect(0,0,w,10);c.fillRect(0,h-10,w,10);c.strokeStyle="#7c2f1c";c.lineWidth=9;for(let x=0;x<w;x+=64){c.beginPath();c.moveTo(x,100);c.lineTo(x,30);c.lineTo(x+48,30);c.lineTo(x+48,78);c.lineTo(x+24,78);c.lineTo(x+24,54);c.moveTo(x,100);c.lineTo(x+64,100);c.stroke()}taches(c,w,h,8,.1,60);grain(c,w,h,1500,.16)}),fr=(l,x,z,ry)=>{const m=plan(l,130,std({s:'pierre',map:rep(gre,1,1),roughness:.95}),1),u=m.geometry.attributes.uv;for(let i=0;i<4;i++)u.setXY(i,u.getX(i)/260,u.getY(i)/130);pose(m,x,2060,z,ry)};
  fr(2*LX,0,ZF+3,0);fr(2*LX,0,ZA-3,Math.PI);fr(ZA-ZF,-LX+3,(ZA+ZF)/2,Math.PI/2);fr(ZA-ZF,LX-3,(ZA+ZF)/2,-Math.PI/2);
  // porte à deux vantaux, au fond d'une embrasure de pierre de 30 cm : 90 cm × 2,05 m, panneaux, clous, anneaux et pivots de bronze
- {const g=new T.Group;g.position.set(0,SOL,ZA);g.rotation.y=Math.PI;racine.add(g);ob("porte",g);const tp=bois([27,46,37]),vp=std({s:'bois',map:tp,bumpMap:tp,bumpScale:2.4,roughness:.62}),vs=std({s:'bois',map:tp,color:0x9a8a7c,roughness:.75}),LP=445,HP=2040,E=-262,X0=490,HB=2140;
-  // pièce de bois : le fil suit la longueur, chaque pièce est prise dans une seule planche de la texture
-  const bo=(w,h,d,x,y,z,m=vp)=>{const q=new T.BoxGeometry(w,h,d),u=q.attributes.uv,k=(al()*7|0)/7,c=al();for(let i=0;i<u.count;i++){const a=u.getX(i),b=u.getY(i);h>=w?u.setXY(i,c+b*h/1500,k+.012+a*.118):u.setXY(i,c+a*w/1500,k+.012+b*.118)}return aj(q,m,x,y,z,g,false)};
+ {const g=new T.Group;g.position.set(0,SOL,ZA);g.rotation.y=Math.PI;racine.add(g);ob("porte",g);g0=70629105;const vp=menuiserie(0xd0b89b,1.3),vs=menuiserie(0xaa907c,1.5),LP=445,HP=2040,E=-262,X0=490,HB=2140;
+  const bo=(w,h,d,x,y,z,m=vp)=>{al();al();return boite(w,h,d,m,x,y,z,g,false)};
   for(const s of[-1,1]){const j=plan(300,HB,mm,1500);j.position.set(s*X0,HB/2,-150);j.rotation.y=-s*Math.PI/2;g.add(j);boite(150,HB+26,34,M.marbre,s*(X0+71),HB/2+13,15,g,false);boite(34,HB,22,M.marbre,s*(X0+11),HB/2,40,g,false)}
   const pl=plan(2*X0,300,mm,1500);pl.position.set(0,HB,-150);pl.rotation.x=Math.PI/2;g.add(pl);boite(2*X0,24,420,M.marbre,0,12,-70,g,false);
   boite(2*X0+292,150,40,M.marbre,0,HB+101,18,g,false);boite(2*X0+340,26,72,M.marbre,0,HB+189,34,g,false);boite(2*X0+400,34,112,M.marbre,0,HB+219,54,g,false);for(const s of[-1,1])boite(52,120,62,M.marbre,s*(X0+108),HB+115,62,g,false);
@@ -51,13 +111,83 @@ function decorAntique(D,leger){
  // casiers à rouleaux : rouleau de 24 cm de haut, 4 à 6 cm de diamètre
  const bout=toile(128,128,(c)=>{c.fillStyle="#b08c55";c.fillRect(0,0,128,128);c.strokeStyle="rgba(58,32,10,.75)";c.lineWidth=1.7;c.beginPath();for(let a=0;a<TAU*9;a+=.1){const r=7+a*.98;c.lineTo(64+r*Math.cos(a),64+r*Math.sin(a))}c.stroke();c.fillStyle="#3b2210";c.beginPath();c.arc(64,64,7,0,7);c.fill()}),pap=toile(256,256,fibre);
  const gr=new T.CylinderGeometry(.5,.5,1,leger?10:16,1);gr.rotateX(Math.PI/2);const mr=[std({s:'papier',map:pap}),std({s:'papier',map:bout}),std({s:'papier',map:bout})],L=[],ET=[];
- const casier=(x,z,ry,nx=9,ny=13)=>{const g=new T.Group;g.position.set(x,SOL,z);g.rotation.y=ry;racine.add(g);ob('casier '+x+' '+z,g);const cw=150,ch=150,W=nx*cw,H=ny*ch,p=290;boite(W+40,H+20,14,M.casier,0,H/2+90,-p/2,g,false);for(let i=0;i<=nx;i++)boite(14,H,p,M.casier,-W/2+i*cw,H/2+90,0,g,false);for(let j=0;j<=ny;j++)boite(W+40,16,p+14,M.casier,0,90+j*ch,0,g,false);boite(W+90,46,p+60,M.casier,0,H+120,0,g,false);boite(W+50,82,p+20,M.casier,0,41,0,g,false);g.updateMatrixWorld(true);
+ // Arrondir seulement la menuiserie, sans déplacer
+ // le plan d'appui. La courbure se concentre sur les derniers mm de chaque face.
+ const chants=new Map;
+ const madrier=(w,h,d,x,y,z,plateau=false,parent=racine)=>{
+  const taille=[w,h,d],r=parent===racine?5:Math.min(4,Math.min(w,h,d)*.19),rayon=plateau?[19,9,19]:[r,r,r];
+  const pas=plateau?[36,1,12]:[1,1,1],bord=plateau?2:1;
+  const g=new T.BoxGeometry(w,h,d,...pas.map(n=>n+2*bord));
+  const {position:p,normal}=g.attributes,arrondi=normal.clone(),forme=p.clone();
+  for(let i=0;i<p.count;i++){
+   const centre=V3(),direction=V3();
+   for(let a=0;a<3;a++){
+    const L=taille[a],n=pas[a],k=Math.round((p.getComponent(i,a)/L+.5)*(n+2*bord))-bord;
+    const t=Math.max(0,Math.min(n,k));
+    centre.setComponent(a,(t/n-.5)*(L-2*rayon[a]));
+    direction.setComponent(a,(k-t)/bord)
+   }
+   // Les coordonnées de la planche avant arrondi restent communes aux
+   // faces voisines : le fil se poursuit sur la lèvre du plateau.
+   p.setXYZ(i,centre.x+direction.x*rayon[0],centre.y+direction.y*rayon[1],centre.z+direction.z*rayon[2]);
+   direction.normalize();
+   const pos=centre.clone(),N=V3();
+   for(let a=0;a<3;a++){
+    pos.setComponent(a,centre.getComponent(a)+direction.getComponent(a)*rayon[a]);
+    N.setComponent(a,direction.getComponent(a)/rayon[a])
+   }
+   if(plateau){
+    // Le haut reste plan. Les deux rives ont des profils indépendants,
+    // les bouts sont légèrement hors d'équerre et la sous-face est dressée à la main.
+    const X=pos.x,Z=pos.z,avant=Z>0;
+    const rive=avant?6+3.4*Math.sin(X*.008)+1.85*Math.sin(X*.021+.6)+.7*Math.sin(X*.043)
+                    :5+2.7*Math.sin(X*.010+1)+1.6*Math.sin(X*.024);
+    const bout=4+2.8*Z/450+1.15*Math.sin(Z*.017+X*.002);
+    pos.z-=direction.z*rive;
+    pos.x-=direction.x*bout;
+    const epaisseur=2.8*Math.sin(X*.005+Z*.003)+1.5*Math.sin(X*.012-.8)+.8*Math.sin(X*.037);
+    pos.y+=epaisseur*(32-pos.y)/64
+   }
+   forme.setXYZ(i,pos.x,pos.y,pos.z);N.normalize();arrondi.setXYZ(i,N.x,N.y,N.z)
+  }
+  // Conserver les normales des faces pour le dépliage, puis lisser les arêtes.
+  chants.set(g,{forme,arrondi});
+  return aj(g,plateau?M.table:M.casier,x,y,z,parent,parent===racine)
+ };
+ const casier=(x,z,ry,nx=9,ny=13)=>{
+  const g=new T.Group;g.position.set(x,SOL,z);g.rotation.y=ry;racine.add(g);ob('casier '+x+' '+z,g);
+  const cw=150,ch=150,W=nx*cw,H=ny*ch,p=290;
+  const planche=(w,h,d,x,y,z)=>madrier(w,h,d,x,y,z,false,g);
+  boite(W+40,H+20,14,M.casier,0,H/2+90,-p/2,g,false);
+  // Montants extérieurs plus larges. Les fonds restent alignés, les nez
+  // des tablettes varient de quelques mm sans déplacer les manuscrits.
+  for(let i=0;i<=nx;i++){
+   const rive=i===0||i===nx,jeu=2*Math.sin(i*17+x+z);
+   planche(rive?25:14+jeu*.32,H,p+jeu,-W/2+i*cw+(rive?(i?5:-5):0),H/2+90,jeu/2)
+  }
+  for(let j=0;j<=ny;j++){
+   const debord=13+3*Math.sin(j*4.64+x*.1+z*.3);
+   planche(W+40,16,p+debord,0,90+j*ch,debord/2)
+  }
+  // Corniche en deux lits et socle légèrement en retrait.
+  planche(W+62,29,p+34,0,H+111.5,0);
+  planche(W+90,17,p+60,0,H+134.5,0);
+  planche(W+50,68,p+20,0,48,0);
+  planche(W+30,14,p+6,0,7,0);
+  g.updateMatrixWorld(true);
   for(let i=0;i<nx;i++)for(let j=0;j<ny;j++){if(al()<.07)continue;const X=-W/2+(i+.5)*cw,Y=90+j*ch+8,A=[[-44,0],[0,0],[44,0],[-22,1],[22,1],[0,2]],k=2+Math.floor(al()*4.9);for(let n=0;n<k;n++){const d=en(36,43),o=new T.Object3D;o.position.set(X+A[n][0]+en(-1,1),Y+d/2+A[n][1]*37,en(-4,34));o.rotation.set(0,en(-.03,.03),en(0,6.3),"ZYX");o.rotation.set(0,en(-.04,.04),0);o.scale.set(d,d,240);o.updateMatrix();L.push([g.matrixWorld.clone().multiply(o.matrix),en(.66,1.08)]);if(al()<.28){o.position.z+=121;o.position.y-=12;o.scale.set(13,en(28,42),1);o.updateMatrix();ET.push([g.matrixWorld.clone().multiply(o.matrix),al()])}}}};
  for(const s of[-1,1]){casier(s*1690,ZF+190,0);casier(s*(LX-190),-600,-s*Math.PI/2,11);if(!leger){casier(s*1860,ZA-190,Math.PI,9);casier(s*(LX-190),1150,-s*Math.PI/2,11)}}
  const inst=new T.InstancedMesh(gr,mr,L.length),c0=new T.Color;L.forEach(([m,v],i)=>{inst.setMatrixAt(i,m);inst.setColorAt(i,c0.setRGB(v,v*.97,v*.9))});inst.receiveShadow=true;inst.frustumCulled=false;racine.add(inst);
  const ie=new T.InstancedMesh(new T.PlaneGeometry(1,1),std({side:T.DoubleSide}),ET.length);ET.forEach(([m,v],i)=>{ie.setMatrixAt(i,m);ie.setColorAt(i,c0.set(v<.5?0x8d2a1b:v<.75?0xd8c08c:0x31504f))});ie.frustumCulled=false;racine.add(ie);
- // établi de 2 m × 90 cm
- {const g=new T.BoxGeometry(2000,64,900);const e=aj(g,M.table,0,-32,40),q=[e];for(const x of[-1,1]){for(const z of[-1,1])q.push(boite(96,SOL*-1-64,96,M.casier,x*880,(SOL-64)/2,40+z*370));q.push(boite(60,90,680,M.casier,x*880,-560,40))}q.push(boite(1720,70,50,M.casier,0,-560,40));ob('établi',...q)}
+ // Établi de 2 m × 90 cm.
+ {
+  const q=[madrier(2000,64,900,0,-32,40,true)];
+  for(const x of[-1,1]){
+   for(const z of[-1,1])q.push(madrier(96,-SOL-64,96,x*880,(SOL-64)/2,40+z*370));
+   q.push(madrier(60,90,680,x*880,-560,40))
+  }
+  q.push(madrier(1720,70,50,0,-560,40));ob('établi',...q)
+ }
  // berceau de bois sous la machine, machine posée à y = 14
  const cale=new T.Group;racine.add(cale);boite(236,14,150,M.casier,0,7,19,cale);ob('berceau',cale);
  // papyrus : texte du couvercle arrière, et figure d'un épicycle
@@ -103,5 +233,44 @@ function decorAntique(D,leger){
  const pp=[grains(leger?40:110,i=>(i%2?p1:p2).clone().add(V3(en(-40,40),-90,en(-40,40))),"vec3(3.,1.1,.25)","5200.","float k=fract(t*(.12+.16*s)+s*7.);p.y+=k*620.;p.x+=sin(k*9.+s*40.)*50.*k+k*40.*(s-.5)*4.;p.z+=cos(k*7.+s*60.)*50.*k;a=(1.-k)*smoothstep(0.,.05,k)*(.5+.5*sin(t*20.*s+s*99.));"),
   grains(leger?90:340,()=>V3(en(-900,900),en(10,800),en(-700,700)),"vec3(1.,.72,.42)","3400.","p.x+=sin(t*.11+s*50.)*60.;p.y+=sin(t*.09+s*80.)*50.;p.z+=cos(t*.1+s*30.)*60.;a=.2*(.5+.5*sin(t*.5+s*60.));")];
  const vac=(t,f)=>1+.07*Math.sin(t*7.3+f*9)+.05*Math.sin(t*13.7+f*5)+.045*Math.sin(t*23.1+f*3)+.05*Math.sin(t*2.1+f);
- return{racine,cale,objets:OB,limites:{x:LX-450,bas:22,haut:HT-240,zf:ZF+120,za:ZA-450,casiers:{x:820,zf:ZF+450}},ombre:cle.shadow,
+ // Dépliage en millimètres dans le repère de la salle (avant l'échelle de réplique).
+ // Le périmètre de 19,2 m fait six largeurs de grès. L'embrasure prolonge le mur.
+ const uvPierre=(o)=>{
+  const {position:p,uv,normal}=o.geometry.attributes,v=V3(),n=V3();
+  for(let i=0;i<p.count;i++){
+   v.fromBufferAttribute(p,i).applyMatrix4(o.matrixWorld);
+   n.fromBufferAttribute(normal,i).transformDirection(o.matrixWorld);
+   const {x,y,z}=v;
+   let u=z<0?x+LX:3*LX+ZA-ZF-x;
+   if(Math.abs(n.x)>.5){
+    if(Math.abs(x)>LX-1)u=x>0?2*LX+z-ZF:ZF-z;
+    else u+=Math.sign(x)*(z<0?ZF+20-z:z-ZA)
+   }
+   uv.setXY(i,u/3200+.216,(Math.abs(n.y)>.5?z:y-SOL)/3200+.07)
+  }
+ };
+ // Le fil suit la plus longue dimension. Déplier les chants autour des
+ // grandes faces plutôt que comprimer une planche entière sur leur épaisseur.
+ const uvChene=(o)=>{
+  const g=o.geometry,{position:p,uv,normal}=g.attributes,{width:w,height:h,depth:d,radiusTop:r}=g.parameters;
+  const {x,y,z}=o.position,a=(x*.27+y*.36+z*.44)/1200,b=(x*.13+y*.37-z*.16)/1200;
+  if(g.type==="CylinderGeometry"){
+   for(let i=0;i<uv.count;i++)uv.setXY(i,a+p.getY(i)/1200,b+uv.getX(i)*TAU*r/1200);
+   return
+  }
+  if(g.type!=="BoxGeometry")return;
+  const dim=[w,h,d],axes=[0,1,2].sort((a,b)=>dim[b]-dim[a]),[l,k,j]=axes;
+  for(let i=0;i<p.count;i++){
+   const pos=[p.getX(i),p.getY(i),p.getZ(i)],n=[normal.getX(i),normal.getY(i),normal.getZ(i)];
+   const u=n[l]?n[l]*(dim[l]/2+dim[j]/2-pos[j]):pos[l];
+   const v=n[k]?n[k]*(dim[k]/2+dim[j]/2-pos[j]):pos[k];
+   uv.setXY(i,a+u/1400,b+v/1400)
+  }
+ };
+ racine.updateMatrixWorld(true);
+ const chene=new Set(habillages.filter(([,nom])=>nom==="chene").map(([m])=>m));
+ racine.traverse(o=>{if(o.material===mm)uvPierre(o);else if(chene.has(o.material))uvChene(o)});
+ for(const [g,{forme,arrondi}] of chants)g.setAttribute("position",forme).setAttribute("normal",arrondi);
+ qualite();
+ return{racine,cale,qualite,objets:OB,limites:{x:LX-450,bas:22,haut:HT-240,zf:ZF+120,za:ZA-450,casiers:{x:820,zf:ZF+450}},ombre:cle.shadow,
   maj(t,k,calme,J,lune){uni.el.value=lune??.5;uni.t.value=t;uni.j.value.set(J.jour,J.crep,J.nuit,J.astre);uni.p0.value=J.p;dehors(t,J,lune??.5);const q=(J.p-.25)*TAU;so.position.set(-900*Math.cos(q),900+1500*Math.max(0,Math.sin(q)),ZF-2300);so.color.copy(SOH).lerp(SOB,J.crep);so.intensity=k*k*(7.5e7*J.jour+2.2e7*J.crep*(1-J.nuit));am.intensity=.5+1.5*J.jour+.25*J.crep;am.color.copy(NU).lerp(JO,J.jour).lerp(CR,J.crep*.45);cle.color.copy(CLN).lerp(CLJ,J.jour);const lampe=1-.55*J.jour;for(const m of F)m.uniforms.t.value=t;for(const p of pp)p.uniforms.px.value=innerHeight/900*Math.min(2,devicePixelRatio);for(const[l,cd,f]of LU)l.intensity=cd*k*k*(l===cle?1-.15*J.jour:lampe)*(calme?1:vac(t,f))}}}

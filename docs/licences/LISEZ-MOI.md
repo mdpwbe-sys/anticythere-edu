@@ -10,7 +10,8 @@ Projet éducatif gratuit et non commercial. **Il n'y a pas de licence unique** :
 | Gravures de la R3 : zodiaque, mois égyptiens, parapegme | CC BY-SA 4.0 |
 | Gravures de la R4 et de la R5 corrigées d'après *Almagest* | CC BY-NC 4.0, **pas d'usage commercial** |
 | Autres gravures | CC BY 4.0, d'après Jones 2020, Freeth 2014, Freeth et al. 2021 |
-| Code et textes du site, décor, narration | CC BY 4.0, ATSETOP |
+| Cartes de chêne et de grès du décor | CC0 1.0, Poly Haven |
+| Code et textes du site, reste du décor, narration | CC BY 4.0, ATSETOP |
 | Lois de mouvement, three.js | MIT |
 | Polices | SIL OFL 1.1 |
 
@@ -58,3 +59,12 @@ Modifications par rapport aux éditions : texte en capitales sans accents ni sig
 | `src/polices/titre.woff2` | Greek Font Society | [Google Fonts](https://github.com/google/fonts/tree/main/ofl/gfsdidot) | SIL OFL 1.1 | Réduite et renommée « Anticythere Titre », car le nom d'origine est réservé |
 
 Aucune photo de musée, aucun scan moderne, aucun fichier d'impression n'est inclus. Les couleurs de certitude viennent du modèle de taciclei.
+
+## Textures photographiques de l’atelier
+
+Les fichiers de `src/images/matieres/` proviennent des jeux de textures de [Poly Haven sous CC0](https://polyhaven.com/license).
+
+- `chene-*` reprend [Oak Wood Planks](https://polyhaven.com/a/oak_wood_planks) de Dimitrios Savva.
+- `gres-*` reprend [Sandstone Blocks 05](https://polyhaven.com/a/sandstone_blocks_05) de Rob Tuytel.
+
+Les originaux JPEG ont été redimensionnés et recompressés. Les suffixes numériques indiquent la résolution de l’albédo, `n` désigne la normale OpenGL et `r` la rugosité. Les cartes sont distribuées avec le site. Les autres détails de surface sont calculés localement.

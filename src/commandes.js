@@ -31,7 +31,7 @@ if(calme)lumiere="nuit";
 $("#vit").min=LOGLENT;$("#vit").max=.7;$("#ecl").max=ECART_MAX;
 // appelée par la page du musée : mode "explorer" ou "visite", version facultative
 async function ouvrirAtelier(mode,v){if(!actif){actif=true;SON.ouvrir();avant=0;charge=performance.now();boucleId=requestAnimationFrame(boucle)}taille();if(mode==="visite")return debutVisite();if(visite)await finVisite();if(!ACT.length||v&&ACT[0].cle!==v)await demander(v||DEFAUT,"")}
-function fermerAtelier(){if(visite){const v=visite;visite=null;v.jeton++;document.body.classList.remove("visite");$("#film").hidden=true;const g=v.garde;lumiere=g?.lumiere??(calme?"nuit":"cycle");logV=g?.logV??LOG_DEFAUT;diff=false;choix=g?.choix||{};vueC=vueC&&"complete";ecart=ecartC=0;reglages()}demande++;voulus=new Set(ACT.map(m=>m.cle));etat("");actif=false;SON.basculer(false);cancelAnimationFrame(boucleId)}
+function fermerAtelier(){NARR.taire();if(visite){const v=visite;visite=null;v.jeton++;document.body.classList.remove("visite");$("#film").hidden=true;const g=v.garde;lumiere=g?.lumiere??(calme?"nuit":"cycle");logV=g?.logV??LOG_DEFAUT;diff=false;choix=g?.choix||{};vueC=vueC&&"complete";ecart=ecartC=0;reglages()}demande++;voulus=new Set(ACT.map(m=>m.cle));etat("");actif=false;SON.basculer(false);cancelAnimationFrame(boucleId)}
 retraduire();reglages();
 window.ATELIER={ouvrir:ouvrirAtelier,fermer:fermerAtelier,retraduire};
 // accès pour les essais automatiques

@@ -14,7 +14,7 @@ const SURFACE=(()=>{let tex=null;
  #ifdef USE_INSTANCING
  vTx=position*vec3(length(instanceMatrix[0].xyz),length(instanceMatrix[1].xyz),length(instanceMatrix[2].xyz))+instanceMatrix[3].xyz*1.37;
  #endif
-`,F=`varying vec3 vTx;uniform mat3 normalMatrix;uniform sampler2D tGr,tRa;uniform vec4 uA,uB;uniform float uS;
+`,F=`varying vec3 vTx;uniform mat3 normalMatrix;uniform sampler2D tGr,tRa;uniform vec4 uA,uB;uniform float uS,uMarbre;
  void trois(sampler2D s,vec3 q,vec3 w,out vec3 g,out vec2 v){vec4 a=texture2D(s,q.yz+.13),b=texture2D(s,q.yx+.41),c=texture2D(s,q.xz+.77);g=w.x*vec3(0.,a.r-.5,a.g-.5)+w.z*vec3(b.g-.5,b.r-.5,0.)+w.y*vec3(c.r-.5,0.,c.g-.5);v=w.x*a.ba+w.z*b.ba+w.y*c.ba-.5;}
  void main(){`;
  const MAP=`#include <map_fragment>
@@ -22,8 +22,15 @@ const SURFACE=(()=>{let tex=null;
  vec3 gF=vec3(0.);float fil=0.;if(uB.x>0.){vec2 hF;trois(tRa,vTx/vec3(34.,420.,34.)+.05*hC.y,wT,gF,hF);vec2 hG;vec3 gG;trois(tGr,vTx/vec3(60.,1500.,60.)+.2,wT,gG,hG);gF*=vec3(1.,.1,1.);fil=hF.x*1.1+hG.y*.9;}
  float st=uB.y>0.?texture2D(tRa,vec2(.3,vTx.y/46.)).b-.5+.5*(texture2D(tRa,vec2(.7,vTx.y/130.)).b-.5):0.;
  float creux=clamp(hA.x*.8+hC.x*1.1,-1.,1.);diffuseColor.rgb*=max(.25,1.+uA.z*(1.5*hC.y+.9*hA.x+.5*hA.y)+uA.w*.35*hB.x+uB.x*fil*1.25+uB.y*st*.6);
+ // Veines minérales déformées par deux échelles de bruit, continues autour du fût.
+ if(uMarbre>0.){
+  float lit=dot(vTx,vec3(.0032,.0014,-.0021))+.48*hC.y+.13*hC.x+.038*hA.y;
+  float ecart=abs(fract(lit)-.5);
+  float veine=(1.-smoothstep(.002,.019+fwidth(lit),ecart))*(.5+.5*smoothstep(-.2,.2,hA.y));
+  diffuseColor.rgb*=1.-vec3(.16,.18,.19)*veine-.064*(1.-smoothstep(.0,.13,ecart));
+ }
  float vg=uB.z*smoothstep(.02,.34,hC.y*.9-hA.x*.55+.05);diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*vec3(.42,.40,.34)+vec3(.012,.040,.030),vg);
- diffuseColor.rgb*=mix(1.,1.-.55*smoothstep(.0,-.45,creux),min(.6,uA.x*1.3));
+ diffuseColor.rgb*=mix(1.,1.-.55*(1.-smoothstep(-.45,.0,creux)),min(.6,uA.x*1.3));
 `;
  const RO=`#include <roughnessmap_fragment>
  roughnessFactor=clamp(roughnessFactor+uA.y*(1.25*hC.y-.9*hA.x+.5*hA.y)-uA.w*.5*hB.x+uB.x*.35*fil+vg*.45-uB.w*smoothstep(.0,.35,hC.x+.1)*.22,.07,1.);
@@ -33,5 +40,5 @@ const SURFACE=(()=>{let tex=null;
  {vec3 gT=gA*uA.x*1.9+gC*uA.x*1.5+gB*uA.w*1.5+gF*uB.x*1.5;gT.y+=uB.y*(texture2D(tRa,vec2(.3,vTx.y/46.)).r-.5+texture2D(tRa,vec2(.3,vTx.y/46.)).g-.5)*1.2;normal=normalize(normal+normalMatrix*gT*faceDirection);}
 `;
  const E={value:1};
- const regler=(m,P)=>{const u=m.userData.surface;if(!u)return;u.uA.value.set(P.relief||0,P.brille||0,P.teinte||0,P.raies||0);u.uB.value.set(P.fil||0,P.tour||0,P.vert||0,P.use||0);u.uS.value=P.ech||40};
- return{E,regler,simple:false,poser(m,P){tex??=faire();const u=m.userData.surface={uA:{value:new THREE.Vector4},uB:{value:new THREE.Vector4},uS:{value:40},uE:E,tGr:{value:tex[0]},tRa:{value:tex[1]}};regler(m,P);m.customProgramCacheKey=()=>"surface"+SURFACE.simple;m.onBeforeCompile=s=>{if(SURFACE.simple)return;Object.assign(s.uniforms,u);s.vertexShader=s.vertexShader.replace("void main() {","uniform float uE;"+V).replace("#include <begin_vertex>",VB);s.fragmentShader=s.fragmentShader.replace("void main() {",F).replace("#include <map_fragment>",MAP).replace("#include <roughnessmap_fragment>",RO).replace("#include <metalnessmap_fragment>",ME).replace("#include <normal_fragment_maps>",NO)};m.customProgramCacheKey=()=>"surface";return m}}})();
+ const regler=(m,P)=>{const u=m.userData.surface;if(!u)return;u.uA.value.set(P.relief||0,P.brille||0,P.teinte||0,P.raies||0);u.uB.value.set(P.fil||0,P.tour||0,P.vert||0,P.use||0);u.uS.value=P.ech||40;u.uMarbre.value=P.marbre||0};
+ return{E,regler,simple:false,poser(m,P){tex??=faire();const u=m.userData.surface={uA:{value:new THREE.Vector4},uB:{value:new THREE.Vector4},uS:{value:40},uMarbre:{value:0},uE:E,tGr:{value:tex[0]},tRa:{value:tex[1]}};regler(m,P);m.customProgramCacheKey=()=>"surface"+SURFACE.simple;m.onBeforeCompile=s=>{if(SURFACE.simple)return;Object.assign(s.uniforms,u);s.vertexShader=s.vertexShader.replace("void main() {","uniform float uE;"+V).replace("#include <begin_vertex>",VB);s.fragmentShader=s.fragmentShader.replace("void main() {",F).replace("#include <map_fragment>",MAP).replace("#include <roughnessmap_fragment>",RO).replace("#include <metalnessmap_fragment>",ME).replace("#include <normal_fragment_maps>",NO)};return m}}})();
