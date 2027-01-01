@@ -16,7 +16,7 @@ def pieces(c):
 E_ = {c: pieces(c) for c in ORDRE}; assert [len(E_[c]) for c in ORDRE] == [228, 122, 124, 134, 134, 134]; assert sum(E_["r4"][n] == E_["r5"][n] for n in E_["r5"]) == 122
 change = {b: [n for n in E_[b] if E_[a].get(n) != E_[b][n]] for a, b in zip(ORDRE, ORDRE[1:]) if b != "r1"}      # R1 : presque tout est refait, rien à mettre en évidence
 app = P / "app"; shutil.rmtree(app, ignore_errors=True); (app / "polices").mkdir(parents=True)
-js = "/* Anticythère Edu, ATSETOP, CC BY 4.0. Moteur et lois de mouvement d'après taciclei (MIT). Voir LICENCES. */\nwindow.ANTI.change=" + json.dumps(change, separators=(",", ":")) + ";\n" + "\n".join((S / f).read_text() for f in ("decor-antique.js", "moteur.js", "visite.js", "commandes.js"))
+js = "/* Anticythère Edu, ATSETOP, CC BY 4.0. Moteur et lois de mouvement d'après taciclei (MIT). Voir LICENCES. */\nwindow.ANTI.change=" + json.dumps(change, separators=(",", ":")) + ";\n" + "\n".join((S / f).read_text() for f in ("surface.js", "exterieur.js", "decor-antique.js", "son.js", "moteur.js", "visite.js", "commandes.js"))
 assert "http://" not in js and "https://" not in js, "aucun appel extérieur dans le moteur"
 (app / "atelier.js").write_text(js)
 for f in ("three.min.js", "style.css", "accueil.js", "icone.svg"): shutil.copy(S / f, app)

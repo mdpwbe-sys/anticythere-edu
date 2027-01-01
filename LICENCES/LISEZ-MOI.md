@@ -51,6 +51,7 @@ Modifications par rapport aux éditions : texte en capitales sans accents ni sig
 | Géométrie de `r1.js` à `r5.js` | taciclei, puis ATSETOP | même source | CC BY 4.0 | Oui : montage, curseurs, cadrans, boîtier, impression |
 | Lois de mouvement, `src/moteur.js` | taciclei, réécrites par ATSETOP | `build/am/kinematics.py` | MIT | Oui |
 | Texte sur les papyrus du décor | extrait du couvercle arrière | voir plus haut | comme la gravure | Oui |
+| Décor, paysage, ciel, textures et sons | ATSETOP | calculés par `src/decor-antique.js`, `exterieur.js`, `surface.js`, `son.js` ; aucun fichier extérieur | CC BY 4.0 | |
 | `src/three.min.js` | auteurs de three.js | 0.180.0 | MIT | Assemblé |
 | `src/polices/texte.woff2` | The Commissioner Project Authors | [Google Fonts](https://github.com/google/fonts/tree/main/ofl/commissioner) | SIL OFL 1.1 | Réduite |
 | `src/polices/titre.woff2` | Greek Font Society | [Google Fonts](https://github.com/google/fonts/tree/main/ofl/gfsdidot) | SIL OFL 1.1 | Réduite et renommée « Anticythere Titre », car le nom d'origine est réservé |
