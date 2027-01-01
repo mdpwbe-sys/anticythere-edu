@@ -9,7 +9,7 @@ La machine d'Anticythère en 3D, dans un petit musée numérique gratuit et non 
 Ce modèle est une reconstruction moderne, pas l'objet antique. **Rien n'est encore imprimé.** Les fichiers de `docs/modeles/` servent à l'affichage : ils ne sont pas imprimables.
 
 ## Le projet
-Le but est de construire ensemble une machine qui fonctionne, à partir de la reconstruction libre de [taciclei](https://github.com/taciclei/antikythera-mechanism). ATSETOP l'adapte à l'impression 3D, version après version. Chacun pourra un jour imprimer un plateau, le mesurer et partager son résultat.
+Le but est de construire ensemble une machine qui fonctionne, à partir de la reconstruction libre de [taciclei](https://github.com/taciclei/antikythera-mechanism). ATSETOP l'adapte à l'impression 3D, version après version. Notre [fork](https://github.com/mdpwbe-sys/antikythera-mechanism) de son dépôt garde le lien avec l'original et servira à lui proposer des corrections. Chacun pourra un jour imprimer un plateau, le mesurer et partager son résultat.
 
 **Où en est-on ?** 37 plateaux sur 39 passent le contrôle numérique. La fabrication à plusieurs n'est pas ouverte, et les fichiers à imprimer ne sont pas encore publiés.
 
