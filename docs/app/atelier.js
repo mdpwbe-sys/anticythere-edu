@@ -306,7 +306,7 @@ function decorAntique(D,leger){
  const pp=[grains(leger?40:110,i=>(i%2?p1:p2).clone().add(V3(en(-40,40),-90,en(-40,40))),"vec3(3.,1.1,.25)","5200.","float k=fract(t*(.12+.16*s)+s*7.);p.y+=k*620.;p.x+=sin(k*9.+s*40.)*50.*k+k*40.*(s-.5)*4.;p.z+=cos(k*7.+s*60.)*50.*k;a=(1.-k)*smoothstep(0.,.05,k)*(.5+.5*sin(t*20.*s+s*99.));"),
   grains(leger?90:340,()=>V3(en(-900,900),en(10,800),en(-700,700)),"vec3(1.,.72,.42)","3400.","p.x+=sin(t*.11+s*50.)*60.;p.y+=sin(t*.09+s*80.)*50.;p.z+=cos(t*.1+s*30.)*60.;a=.2*(.5+.5*sin(t*.5+s*60.));")];
  const vac=(t,f)=>1+.07*Math.sin(t*7.3+f*9)+.05*Math.sin(t*13.7+f*5)+.045*Math.sin(t*23.1+f*3)+.05*Math.sin(t*2.1+f);
- return{racine,cale,objets:OB,limites:{x:LX-90,bas:22,haut:HT-240,zf:ZF+120,za:ZA-120},ombre:cle.shadow,
+ return{racine,cale,objets:OB,limites:{x:LX-450,bas:22,haut:HT-240,zf:ZF+120,za:ZA-450,casiers:{x:820,zf:ZF+450}},ombre:cle.shadow,
   maj(t,k,calme,J,lune){uni.el.value=lune??.5;uni.t.value=t;uni.j.value.set(J.jour,J.crep,J.nuit,J.astre);uni.p0.value=J.p;dehors(t,J,lune??.5);const q=(J.p-.25)*TAU;so.position.set(-900*Math.cos(q),900+1500*Math.max(0,Math.sin(q)),ZF-2300);so.color.copy(SOH).lerp(SOB,J.crep);so.intensity=k*k*(7.5e7*J.jour+2.2e7*J.crep*(1-J.nuit));am.intensity=.5+1.5*J.jour+.25*J.crep;am.color.copy(NU).lerp(JO,J.jour).lerp(CR,J.crep*.45);cle.color.copy(CLN).lerp(CLJ,J.jour);const lampe=1-.55*J.jour;for(const m of F)m.uniforms.t.value=t;for(const p of pp)p.uniforms.px.value=innerHeight/900*Math.min(2,devicePixelRatio);for(const[l,cd,f]of LU)l.intensity=cd*k*k*(l===cle?1-.15*J.jour:lampe)*(calme?1:vac(t,f))}}}
 
 // Ambiance sonore, entièrement calculée : vent, ressac, mouettes le jour, grillons la nuit, feu, et un tic de bronze par jour simulé.
@@ -411,7 +411,7 @@ function cocher(){for(const g of GROUPES){const i=$("#g-"+g),la=ACT.some(m=>m.gr
 const C={az:-.42,el:.2,d:1080,x:0,y:0,z:19,f:32},cible={...C};let deco=null,ant=null,comp=null,eMin=1,yHaut=0,calme=matchMedia("(prefers-reduced-motion:reduce)").matches;
 const axes=(az,el)=>{const k=Math.cos(el),s=Math.sin(el),v=(...a)=>new THREE.Vector3(...a);return deco?[v(k*Math.sin(az),s,k*Math.cos(az)),v(Math.cos(az),0,-Math.sin(az)),v(-s*Math.sin(az),k,-s*Math.cos(az))]:[v(k*Math.cos(az),k*Math.sin(az),s),v(-Math.sin(az),Math.cos(az),0),v(-s*Math.cos(az),-s*Math.sin(az),k)]};
 const limites=()=>{const L=ant.limites,e=eMin;return[[-L.x*e,L.x*e],[yHaut+L.bas*e,yHaut+L.haut*e],[L.zf*e,L.za*e]]};
-function caler(){cam.fov=C.f;const c=C,[u]=axes(c.az,c.el),p=[c.x+c.d*u.x,c.y+c.d*u.y,c.z+c.d*u.z];if(deco){const L=limites();p.forEach((v,i)=>p[i]=borne(v,...L[i]))}cam.up.set(0,deco?1:0,deco?0:1);cam.position.set(...p);cam.lookAt(c.x,c.y,c.z);l1.position.copy(cam.position);if(!deco)l1.position.add(new THREE.Vector3(-150,120,220*Math.sign(c.el||1)));l1.target.position.set(c.x,c.y,c.z);cam.updateProjectionMatrix()}
+function caler(){cam.fov=C.f;const c=C,[u]=axes(c.az,c.el),p=[c.x+c.d*u.x,c.y+c.d*u.y,c.z+c.d*u.z];if(deco){const L=limites();p.forEach((v,i)=>p[i]=borne(v,...L[i]));const k=ant.limites.casiers;if(Math.abs(p[0])>k.x*eMin)p[2]=Math.max(p[2],k.zf*eMin)}cam.up.set(0,deco?1:0,deco?0:1);cam.position.set(...p);cam.lookAt(c.x,c.y,c.z);l1.position.copy(cam.position);if(!deco)l1.position.add(new THREE.Vector3(-150,120,220*Math.sign(c.el||1)));l1.target.position.set(c.x,c.y,c.z);cam.updateProjectionMatrix()}
 // points : les coins de chaque pièce visible
 const coins=(b,P=[])=>{for(let i=0;i<8;i++)P.push(new THREE.Vector3(i&1?b.max.x:b.min.x,i&2?b.max.y:b.min.y,i&4?b.max.z:b.min.z));return P};
 function enveloppe(e){const B=[],b=new THREE.Box3,garde=ecart;ecart=e;for(const a of ACT){avec(a);poser(t);a.racine.updateMatrixWorld(true);for(const m of M)if(m.visible)coins(b.copy(m.geometry.boundingBox).applyMatrix4(m.matrixWorld),B)}ecart=garde;if(ACT[0])avec(ACT[0]);return B}
@@ -433,7 +433,7 @@ function taille(){const W=innerWidth,H=innerHeight,ti=$("#tiroir"),ouvert=!ti.hi
  ZONES=ACT.length<2?[{x:0,y:0,w:W,h:H}]:w>h?[0,1].map(i=>({x:x+i*(w/2),y:haut,w:w/2-1,h})):[0,1].map(i=>({x,y:haut+i*(h/2),w,h:h/2-1}));if(comp){comp.setPixelRatio(R.getPixelRatio());comp.setSize(ZONES[0].w,ZONES[0].h)}
  document.querySelectorAll(".nomv").forEach(e=>e.remove());if(ACT.length>1)ACT.forEach((a,i)=>{const e=document.createElement("div");e.className="nomv";e.textContent=nomV(a.cle);e.style.left=ZONES[i].x+ZONES[i].w/2+"px";e.style.top=ZONES[i].y+10+"px";scene.append(e)});sale=true}
 function cadrer(z){cam.aspect=z.w/z.h;if(ACT.length>1)cam.clearViewOffset();else cam.setViewOffset(z.w,z.h,z.w/2-LIBRE.x-LIBRE.w/2,z.h/2-LIBRE.y-LIBRE.h/2,z.w,z.h)}
-addEventListener("resize",()=>{if(!actif)return;taille();if(!visite)viser()});
+addEventListener("resize",()=>{if(!actif)return;taille();if(visite)recadrerVisite();else viser()});
 
 // ---- étiquettes et cotes
 function noms(){const TG=[];for(const k of[...Object.keys(D.bille),"q"]){const e=document.createElement("div");e.className="t";e.dataset.a=k==="q"?"moon":AST[k][0];e.textContent=X.astres[e.dataset.a];scene.append(e);const o=new THREE.Object3D;if(k==="q"){o.position.set(13,0,53);N.moon.add(o)}else{const[r,a,z]=D.bille[k];o.position.set(r*Math.cos(a),r*Math.sin(a),z);N[k].add(o)}TG.push([e,o,k])}return TG}
@@ -504,9 +504,15 @@ function boucle(n){boucleId=requestAnimationFrame(boucle);const brut=avant?Math.
  const bougeait=sale,c=ciel(dt);if(moyenne>0&&moyenne<1)sale=true;
  if(deco){if(!calme)hor+=dt;const k=calme?1:Math.min(1,dt*5);for(const m of ACT){const v=$("#replique").checked?1/m.D.E:1;if(Math.abs(v-m.e)>1e-4){m.e+=(v-m.e)*k;sale=true}}if(!sale&&!calme&&++imp%2===0)sale=true;
   if(brut>.045&&brut<1&&document.hasFocus())lent++;else lent=Math.max(0,lent-1);if(lent>45&&qual>0){qual--;lent=0;taille()}}
- if(sale){sale=false;const deux=ACT.length>1;R.setScissorTest(deux);for(const m of MACH.values())m.racine.visible=false;
+ if(sale)dessiner(n,c,bougeait);window.images=nb}
+function dessiner(n,c,bougeait){sale=false;const deux=ACT.length>1;R.setScissorTest(deux);for(const m of MACH.values())m.racine.visible=false;
   ACT.forEach((m,i)=>{avec(m);const z=ZONES[i],h=ecart*ETABLI;m.racine.visible=true;poser(t);if(deco){eMin=Math.min(...ACT.map(a=>a.e));ant.racine.scale.setScalar(SURFACE.E.value=m.e);ant.racine.position.y=D.cote[0][1]-14*m.e-h;yHaut=Math.max(...ACT.map(a=>a.D.cote[0][1]-14*a.e-h));ant.maj(hor,m.e,calme,c,lune=elongation(t));S.environmentIntensity=.95+.5*c.jour;if(!leger&&(deux?qual>0||bougeait:bougeait&&nb%3===0||nb<4))R.shadowMap.needsUpdate=true}
-   cadrer(z);caler();R.setViewport(z.x,innerHeight-z.y-z.h,z.w,z.h);R.setScissor(z.x,innerHeight-z.y-z.h,z.w,z.h);deco?comp.render():R.render(S,cam);const pris=[];coter(m,z,pris);etiquettes(z,pris);m.racine.visible=false});avec(ACT[0]);SON.suivre(cam,deco&&ant.racine,c,t*365);if(n-tl>140||!marche){tl=n;horloge();if($("#p-cadrans").offsetParent)lire(t)}nb++}window.images=nb}
+   cadrer(z);caler();R.setViewport(z.x,innerHeight-z.y-z.h,z.w,z.h);R.setScissor(z.x,innerHeight-z.y-z.h,z.w,z.h);deco?comp.render():R.render(S,cam);const pris=[];coter(m,z,pris);etiquettes(z,pris);m.racine.visible=false});avec(ACT[0]);SON.suivre(cam,deco&&ant.racine,c,t*365);if(n-tl>140||!marche){tl=n;horloge();if($("#p-cadrans").offsetParent)lire(t)}nb++}
+// Fondu enchaîné : une copie de l'image reste devant pendant que la scène change dessous, puis s'efface.
+// Le navigateur anime l'opacité à part : le fondu reste fluide même si le modèle suivant occupe le processeur.
+let voile=null;
+function figer(){if(!ACT.length||document.hidden)return;dessiner(performance.now(),ciel(0),false);const s=R.domElement,c=document.createElement("canvas");c.className="voile";c.setAttribute("aria-hidden","true");c.width=s.width;c.height=s.height;c.getContext("2d").drawImage(s,0,0);voile?.remove();voile=c;s.after(c);scene.classList.add("fondu")}
+function fondre(ms=1400){const v=voile;scene.classList.remove("fondu");if(!v)return;voile=null;requestAnimationFrame(()=>requestAnimationFrame(()=>{const a=v.animate([{opacity:1},{opacity:0}],{duration:calme?400:ms,easing:"ease-in-out",fill:"forwards"}),f=()=>v.remove();a.onfinish=a.oncancel=f;setTimeout(f,ms+1500)}))}
 document.addEventListener("visibilitychange",()=>{avant=0;SON.dormir(document.hidden)});
 
 // Visite guidée. Chaque chapitre attend que sa version soit vraiment à l'écran ; texte et modèle changent ensemble.
@@ -515,29 +521,32 @@ const BOITE=()=>coins(new THREE.Box3(new THREE.Vector3(-97,-169,-29),new THREE.V
 const FACE={az:-.5,el:.2,m:1.5},DOS={az:2.72,el:.14,m:1.25},CADRAN={az:-.16,el:.07,m:1.06},OUVERT={az:-1.02,el:.24,m:1.08,e:1},LOIN={az:-.78,el:.3,m:2.6};
 // tenu : part du chapitre où la caméra ne bouge pas, pour comparer avec le plan précédent
 const CHAP=[{v:"original",s:14,c:[LOIN,FACE],tenu:0},{v:"original",s:12,c:[FACE,FACE],tenu:1},{v:"r1",s:12,c:[FACE,DOS],tenu:.5},{v:"r2",s:11,c:[DOS,DOS],tenu:1,diff:1},{v:"r3",s:12,c:[DOS,CADRAN],tenu:.25,diff:1},{v:"r4",s:11,c:[CADRAN,CADRAN],tenu:1,diff:1},{v:"r5",s:13,c:[CADRAN,FACE],tenu:.5,diff:1},{v:"r5",s:13,c:[FACE,OUVERT],tenu:0,vue:"eclatee",e:[0,1.35]},{v:"r5",s:7,c:[OUVERT,FACE],tenu:0,vue:"eclatee",e:[1.35,0]}];
-const pose=p=>({...cadrage(p.az,p.el,p.e?enveloppe(1.35):BOITE(),p.m)});
+// fenêtre basse : moins de marge autour de la machine, pour qu'elle reste lisible
+const pose=p=>({...cadrage(p.az,p.el,p.e?enveloppe(1.35):BOITE(),Math.max(Math.min(p.m,1.06),p.m*Math.min(1,LIBRE.h/480)))});
+function recadrerVisite(){const v=visite;if(v?.poses){v.poses=CHAP[v.i].c.map(pose);if(v.pause){const q=v.poses[calme||CHAP[v.i].tenu<1&&v.tt/CHAP[v.i].s>.5?1:0];Object.assign(C,q);Object.assign(cible,q)}sale=true}}
 function debutVisite(i=0){if(visite)return;const neuf=!vueC;visite={i:-1,tt:0,etat:"charge",pause:false,lent:visiteLente,jeton:0,poses:null,dec:null,garde:neuf?null:{a:ACT[0]?.cle||DEFAUT,b:ACT[1]?.cle||"",vueC,choix:{...choix},suivi,histo,diff,ecartC,cible:{...cible},lumiere,deco:!!deco,marche,logV,t}};
  tiroir(null);choisi=null;fiche();document.body.classList.add("visite");$("#film").hidden=false;lumiere="nuit";logV=Math.log10(8/AN);suivi=null;histo=false;choix={};if(!neuf&&!deco)entrer(true);pauser(true);textesFilm();return chapitre(i)}
 let visiteLente=false;
-async function chapitre(i){const v=visite;if(!v)return;if(i>=CHAP.length)return finVisite();i=Math.max(0,i);const j=++v.jeton,c=CHAP[i];v.vise=i;v.etat="charge";puces();
- try{const ok=await montrer(c.v);if(!ok||visite!==v||j!==v.jeton)return}catch{if(visite===v&&j===v.jeton){v.etat="erreur";etat(ui("echec",{v:nomV(c.v)}),()=>chapitre(i))}return}
- const avant_={...C};v.i=i;v.tt=0;v.etat="joue";vueC=c.vue||"complete";choix={};diff=!!c.diff;ecartC=0;textesFilm();taille();peindre();v.poses=c.c.map(pose);const p0=v.poses[calme?1:0],dec={};avant_.az-=Math.round((avant_.az-p0.az)/TAU)*TAU;for(const k in C)dec[k]=v.vu?avant_[k]-p0[k]:0;v.dec=calme?null:dec;v.vu=true;avancerVisite(0);puces();prechauffer(CHAP[i+1]?.v)}
+async function chapitre(i){const v=visite;if(!v)return;if(i>=CHAP.length)return finVisite();i=Math.max(0,i);const j=++v.jeton,c=CHAP[i];v.vise=i;v.etat="charge";puces();figer();
+ try{const ok=await montrer(c.v);if(!ok||visite!==v||j!==v.jeton)return}catch{if(visite===v&&j===v.jeton){fondre();v.etat="erreur";etat(ui("echec",{v:nomV(c.v)}),()=>chapitre(i))}return}
+ const avant_={...C};v.i=i;v.tt=0;v.etat="joue";vueC=c.vue||"complete";choix={};diff=!!c.diff;ecartC=0;textesFilm();taille();peindre();v.poses=c.c.map(pose);const p0=v.poses[calme?1:0],dec={};avant_.az-=Math.round((avant_.az-p0.az)/TAU)*TAU;for(const k in C)dec[k]=v.vu?avant_[k]-p0[k]:0;v.dec=calme?null:dec;v.vu=true;avancerVisite(0);puces();fondre();for(const q of["#film-titre","#film-modele","#film-dit"])paraitre($(q));prechauffer(CHAP[i+1]?.v)}
 // la version suivante est seulement mise en cache réseau : jamais plus d'une version en mémoire graphique pendant la visite
 function prechauffer(v){if(!v||MACH.has(v)||leger||navigator.connection?.saveData||(navigator.deviceMemory||8)<4||document.querySelector(`link[data-v="${v}"]`))return;const l=document.createElement("link");l.rel="prefetch";l.as="script";l.href=window.ANTI.base+"modeles/"+v+".js";l.dataset.v=v;document.head.append(l)}
 function avancerVisite(dt){const v=visite;if(!v||v.etat!=="joue"||v.pause)return;const c=CHAP[v.i],n=X.film[v.i][1].length;v.tt+=dt*(v.lent?.6:1);const u=calme?1:Math.min(1,v.tt/c.s),s=c.tenu>=1?0:lisse(c.tenu,1,u),[a,b]=v.poses;
  if(v.dec){const k=Math.exp(-dt*3);let r=0;for(const q in v.dec){v.dec[q]*=k;r=Math.max(r,Math.abs(v.dec[q]))}if(r<.001)v.dec=null}
  for(const k in C)C[k]=cible[k]=a[k]+(b[k]-a[k])*s+(v.dec?.[k]||0);ecart=ecartC=c.e?c.e[0]+(c.e[1]-c.e[0])*lisse(.05,.85,u):0;const q=calme?-1:Math.min(n-1,Math.floor(u*n));if(q!==v.q)dire(q);$("#film").style.setProperty("--u",u);sale=true;if(u>=1&&!calme)chapitre(v.i+1)}
-function dire(q){visite.q=q;const L=X.film[visite.i][1];$("#film-dit").textContent=q<0?L.join(" "):L[q]}
+const paraitre=e=>e.animate([{opacity:0},{opacity:1}],{duration:calme?0:700,easing:"ease-out"});
+function dire(q){visite.q=q;const L=X.film[visite.i][1],e=$("#film-dit"),s=q<0?L.join(" "):L[q];if(e.textContent!==s){e.textContent=s;paraitre(e)}}
 function textesFilm(){const v=visite;if(!v)return;if(v.i>=0){$("#film-titre").textContent=X.film[v.i][0];$("#film-modele").textContent=ui("film_modele",{v:nomV(CHAP[v.i].v)});dire(calme?-1:v.q>=0?Math.min(v.q,X.film[v.i][1].length-1):0)}puces()}
 function puces(){const v=visite;if(!v)return;const o=$("#film-puces");if(o.children.length!==CHAP.length)o.replaceChildren(...CHAP.map((_,i)=>{const b=document.createElement("button");b.type="button";b.onclick=()=>chapitre(i);const l=document.createElement("li");l.append(b);return l}));
  [...o.children].forEach(({firstChild:b},i)=>{b.setAttribute("aria-label",ui("chapitre",{i:i+1,n:CHAP.length})+" : "+X.film[i][0]);b.title=X.film[i][0];i===v.i?b.setAttribute("aria-current","step"):b.removeAttribute("aria-current");b.classList.toggle("fait",i<v.i);b.classList.toggle("attend",v.etat==="charge"&&i===v.vise)});
  $("#film-pause").textContent=ui(v.pause?"lecture":"pause");$("#film-pause").hidden=calme;$("#film-lent").hidden=calme;$("#film-lent").setAttribute("aria-pressed",v.lent);$("#film-prec").disabled=v.vise<=0}
 function pauseVisite(){const v=visite;if(!v||v.etat!=="joue")return;v.pause=!v.pause;pauser(!v.pause);if(!v.pause&&v.poses){const[a,b]=v.poses,c=CHAP[v.i],s=c.tenu>=1?0:lisse(c.tenu,1,Math.min(1,v.tt/c.s));v.dec={};for(const k in C)v.dec[k]=C[k]-(a[k]+(b[k]-a[k])*s)}puces()}
 // Sortie : tout ce que la personne avait réglé revient. Une promesse en route ne peut plus rien ajouter (demande et voulus ont changé).
-async function finVisite(){const v=visite;if(!v)return;visite=null;v.jeton++;demande++;voulus=new Set;document.body.classList.remove("visite");$("#film").hidden=true;const g=v.garde;
+async function finVisite(){const v=visite;if(!v)return;figer();visite=null;v.jeton++;demande++;voulus=new Set;document.body.classList.remove("visite");$("#film").hidden=true;const g=v.garde;
  lumiere=g?g.lumiere:calme?"nuit":"cycle";logV=g?g.logV:LOGMIN;diff=g?g.diff:false;histo=g?g.histo:false;suivi=g?g.suivi:null;choix=g?g.choix:{};vueC=g?g.vueC:"complete";ecartC=g?g.ecartC:0;ecart=calme?ecartC:ecart;if(g)t=g.t;pauser(g?g.marche:true);reglages();etat("");
  if(ACT[0]){if(g&&!g.deco)entrer(false);taille();peindre();viser()}
- await demander(g?g.a:DEFAUT,g?g.b:"");if(visite)return;viser();if(g)Object.assign(cible,g.cible);document.dispatchEvent(new Event("fin-visite"))}
+ await demander(g?g.a:DEFAUT,g?g.b:"");if(visite)return;viser(true);if(g){Object.assign(cible,g.cible);Object.assign(C,cible)}fondre();document.dispatchEvent(new Event("fin-visite"))}
 
 // Liaison des commandes, changement de langue sans recharger de modèle, ouverture et fermeture de l'atelier.
 let onglet=null;

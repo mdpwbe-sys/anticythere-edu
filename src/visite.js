@@ -4,26 +4,29 @@ const BOITE=()=>coins(new THREE.Box3(new THREE.Vector3(-97,-169,-29),new THREE.V
 const FACE={az:-.5,el:.2,m:1.5},DOS={az:2.72,el:.14,m:1.25},CADRAN={az:-.16,el:.07,m:1.06},OUVERT={az:-1.02,el:.24,m:1.08,e:1},LOIN={az:-.78,el:.3,m:2.6};
 // tenu : part du chapitre où la caméra ne bouge pas, pour comparer avec le plan précédent
 const CHAP=[{v:"original",s:14,c:[LOIN,FACE],tenu:0},{v:"original",s:12,c:[FACE,FACE],tenu:1},{v:"r1",s:12,c:[FACE,DOS],tenu:.5},{v:"r2",s:11,c:[DOS,DOS],tenu:1,diff:1},{v:"r3",s:12,c:[DOS,CADRAN],tenu:.25,diff:1},{v:"r4",s:11,c:[CADRAN,CADRAN],tenu:1,diff:1},{v:"r5",s:13,c:[CADRAN,FACE],tenu:.5,diff:1},{v:"r5",s:13,c:[FACE,OUVERT],tenu:0,vue:"eclatee",e:[0,1.35]},{v:"r5",s:7,c:[OUVERT,FACE],tenu:0,vue:"eclatee",e:[1.35,0]}];
-const pose=p=>({...cadrage(p.az,p.el,p.e?enveloppe(1.35):BOITE(),p.m)});
+// fenêtre basse : moins de marge autour de la machine, pour qu'elle reste lisible
+const pose=p=>({...cadrage(p.az,p.el,p.e?enveloppe(1.35):BOITE(),Math.max(Math.min(p.m,1.06),p.m*Math.min(1,LIBRE.h/480)))});
+function recadrerVisite(){const v=visite;if(v?.poses){v.poses=CHAP[v.i].c.map(pose);if(v.pause){const q=v.poses[calme||CHAP[v.i].tenu<1&&v.tt/CHAP[v.i].s>.5?1:0];Object.assign(C,q);Object.assign(cible,q)}sale=true}}
 function debutVisite(i=0){if(visite)return;const neuf=!vueC;visite={i:-1,tt:0,etat:"charge",pause:false,lent:visiteLente,jeton:0,poses:null,dec:null,garde:neuf?null:{a:ACT[0]?.cle||DEFAUT,b:ACT[1]?.cle||"",vueC,choix:{...choix},suivi,histo,diff,ecartC,cible:{...cible},lumiere,deco:!!deco,marche,logV,t}};
  tiroir(null);choisi=null;fiche();document.body.classList.add("visite");$("#film").hidden=false;lumiere="nuit";logV=Math.log10(8/AN);suivi=null;histo=false;choix={};if(!neuf&&!deco)entrer(true);pauser(true);textesFilm();return chapitre(i)}
 let visiteLente=false;
-async function chapitre(i){const v=visite;if(!v)return;if(i>=CHAP.length)return finVisite();i=Math.max(0,i);const j=++v.jeton,c=CHAP[i];v.vise=i;v.etat="charge";puces();
- try{const ok=await montrer(c.v);if(!ok||visite!==v||j!==v.jeton)return}catch{if(visite===v&&j===v.jeton){v.etat="erreur";etat(ui("echec",{v:nomV(c.v)}),()=>chapitre(i))}return}
- const avant_={...C};v.i=i;v.tt=0;v.etat="joue";vueC=c.vue||"complete";choix={};diff=!!c.diff;ecartC=0;textesFilm();taille();peindre();v.poses=c.c.map(pose);const p0=v.poses[calme?1:0],dec={};avant_.az-=Math.round((avant_.az-p0.az)/TAU)*TAU;for(const k in C)dec[k]=v.vu?avant_[k]-p0[k]:0;v.dec=calme?null:dec;v.vu=true;avancerVisite(0);puces();prechauffer(CHAP[i+1]?.v)}
+async function chapitre(i){const v=visite;if(!v)return;if(i>=CHAP.length)return finVisite();i=Math.max(0,i);const j=++v.jeton,c=CHAP[i];v.vise=i;v.etat="charge";puces();figer();
+ try{const ok=await montrer(c.v);if(!ok||visite!==v||j!==v.jeton)return}catch{if(visite===v&&j===v.jeton){fondre();v.etat="erreur";etat(ui("echec",{v:nomV(c.v)}),()=>chapitre(i))}return}
+ const avant_={...C};v.i=i;v.tt=0;v.etat="joue";vueC=c.vue||"complete";choix={};diff=!!c.diff;ecartC=0;textesFilm();taille();peindre();v.poses=c.c.map(pose);const p0=v.poses[calme?1:0],dec={};avant_.az-=Math.round((avant_.az-p0.az)/TAU)*TAU;for(const k in C)dec[k]=v.vu?avant_[k]-p0[k]:0;v.dec=calme?null:dec;v.vu=true;avancerVisite(0);puces();fondre();for(const q of["#film-titre","#film-modele","#film-dit"])paraitre($(q));prechauffer(CHAP[i+1]?.v)}
 // la version suivante est seulement mise en cache réseau : jamais plus d'une version en mémoire graphique pendant la visite
 function prechauffer(v){if(!v||MACH.has(v)||leger||navigator.connection?.saveData||(navigator.deviceMemory||8)<4||document.querySelector(`link[data-v="${v}"]`))return;const l=document.createElement("link");l.rel="prefetch";l.as="script";l.href=window.ANTI.base+"modeles/"+v+".js";l.dataset.v=v;document.head.append(l)}
 function avancerVisite(dt){const v=visite;if(!v||v.etat!=="joue"||v.pause)return;const c=CHAP[v.i],n=X.film[v.i][1].length;v.tt+=dt*(v.lent?.6:1);const u=calme?1:Math.min(1,v.tt/c.s),s=c.tenu>=1?0:lisse(c.tenu,1,u),[a,b]=v.poses;
  if(v.dec){const k=Math.exp(-dt*3);let r=0;for(const q in v.dec){v.dec[q]*=k;r=Math.max(r,Math.abs(v.dec[q]))}if(r<.001)v.dec=null}
  for(const k in C)C[k]=cible[k]=a[k]+(b[k]-a[k])*s+(v.dec?.[k]||0);ecart=ecartC=c.e?c.e[0]+(c.e[1]-c.e[0])*lisse(.05,.85,u):0;const q=calme?-1:Math.min(n-1,Math.floor(u*n));if(q!==v.q)dire(q);$("#film").style.setProperty("--u",u);sale=true;if(u>=1&&!calme)chapitre(v.i+1)}
-function dire(q){visite.q=q;const L=X.film[visite.i][1];$("#film-dit").textContent=q<0?L.join(" "):L[q]}
+const paraitre=e=>e.animate([{opacity:0},{opacity:1}],{duration:calme?0:700,easing:"ease-out"});
+function dire(q){visite.q=q;const L=X.film[visite.i][1],e=$("#film-dit"),s=q<0?L.join(" "):L[q];if(e.textContent!==s){e.textContent=s;paraitre(e)}}
 function textesFilm(){const v=visite;if(!v)return;if(v.i>=0){$("#film-titre").textContent=X.film[v.i][0];$("#film-modele").textContent=ui("film_modele",{v:nomV(CHAP[v.i].v)});dire(calme?-1:v.q>=0?Math.min(v.q,X.film[v.i][1].length-1):0)}puces()}
 function puces(){const v=visite;if(!v)return;const o=$("#film-puces");if(o.children.length!==CHAP.length)o.replaceChildren(...CHAP.map((_,i)=>{const b=document.createElement("button");b.type="button";b.onclick=()=>chapitre(i);const l=document.createElement("li");l.append(b);return l}));
  [...o.children].forEach(({firstChild:b},i)=>{b.setAttribute("aria-label",ui("chapitre",{i:i+1,n:CHAP.length})+" : "+X.film[i][0]);b.title=X.film[i][0];i===v.i?b.setAttribute("aria-current","step"):b.removeAttribute("aria-current");b.classList.toggle("fait",i<v.i);b.classList.toggle("attend",v.etat==="charge"&&i===v.vise)});
  $("#film-pause").textContent=ui(v.pause?"lecture":"pause");$("#film-pause").hidden=calme;$("#film-lent").hidden=calme;$("#film-lent").setAttribute("aria-pressed",v.lent);$("#film-prec").disabled=v.vise<=0}
 function pauseVisite(){const v=visite;if(!v||v.etat!=="joue")return;v.pause=!v.pause;pauser(!v.pause);if(!v.pause&&v.poses){const[a,b]=v.poses,c=CHAP[v.i],s=c.tenu>=1?0:lisse(c.tenu,1,Math.min(1,v.tt/c.s));v.dec={};for(const k in C)v.dec[k]=C[k]-(a[k]+(b[k]-a[k])*s)}puces()}
 // Sortie : tout ce que la personne avait réglé revient. Une promesse en route ne peut plus rien ajouter (demande et voulus ont changé).
-async function finVisite(){const v=visite;if(!v)return;visite=null;v.jeton++;demande++;voulus=new Set;document.body.classList.remove("visite");$("#film").hidden=true;const g=v.garde;
+async function finVisite(){const v=visite;if(!v)return;figer();visite=null;v.jeton++;demande++;voulus=new Set;document.body.classList.remove("visite");$("#film").hidden=true;const g=v.garde;
  lumiere=g?g.lumiere:calme?"nuit":"cycle";logV=g?g.logV:LOGMIN;diff=g?g.diff:false;histo=g?g.histo:false;suivi=g?g.suivi:null;choix=g?g.choix:{};vueC=g?g.vueC:"complete";ecartC=g?g.ecartC:0;ecart=calme?ecartC:ecart;if(g)t=g.t;pauser(g?g.marche:true);reglages();etat("");
  if(ACT[0]){if(g&&!g.deco)entrer(false);taille();peindre();viser()}
- await demander(g?g.a:DEFAUT,g?g.b:"");if(visite)return;viser();if(g)Object.assign(cible,g.cible);document.dispatchEvent(new Event("fin-visite"))}
+ await demander(g?g.a:DEFAUT,g?g.b:"");if(visite)return;viser(true);if(g){Object.assign(cible,g.cible);Object.assign(C,cible)}fondre();document.dispatchEvent(new Event("fin-visite"))}
