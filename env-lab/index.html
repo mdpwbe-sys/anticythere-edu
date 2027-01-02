@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Anticythère — Laboratoire graphique Environment V2</title>
+<link rel="icon" href="../src/icone.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="scene"></div>
+<aside id="panneau">
+  <header>
+    <h1>Environment V2 · Labo</h1>
+    <p class="sous">Banc graphique isolé · même moteur que le musée · hors ligne</p>
+  </header>
+
+  <section>
+    <h2>Caméras &amp; angles</h2>
+    <div class="grille-btn" id="cams">
+      <button type="button" data-cam="baie">Baie</button>
+      <button type="button" data-cam="temple">Temple face</button>
+      <button type="button" data-cam="temple_droit">Mur droit</button>
+      <button type="button" data-cam="navire">Navire &amp; mer</button>
+      <button type="button" data-cam="survol">Survol</button>
+      <button type="button" data-cam="rivage">Rivage</button>
+    </div>
+  </section>
+
+  <section>
+    <h2>Temps solaire &amp; marée</h2>
+    <div class="grille-btn" id="heures">
+      <button type="button" data-p="0.54">Jour</button>
+      <button type="button" data-p="0.74">Coucher</button>
+      <button type="button" data-p="0.774">Crépuscule</button>
+      <button type="button" data-p="0.967">Nuit</button>
+    </div>
+    <label>Heure solaire <output id="o-p">13:00</output><input id="s-p" type="range" min="0" max="1" step="0.002" value="0.54"></label>
+    <label>Élongation lunaire (phase &amp; marée) <output id="o-el">0.50</output><input id="s-el" type="range" min="0" max="1" step="0.01" value="0.50"></label>
+    <label><input id="c-play" type="checkbox" checked> Animation houle / vent / navire</label>
+  </section>
+
+  <section>
+    <h2>Profil de qualité</h2>
+    <select id="s-qual">
+      <option value="eco">Discovery (eco · mobile / XR léger)</option>
+      <option value="auto">Immersive (auto · bureau standard)</option>
+      <option value="haute" selected>Ultra (haute · GPU dédié)</option>
+      <option value="cinematic">Cinematic (DPR max + HDR Bloom)</option>
+    </select>
+  </section>
+
+  <section>
+    <h2>Vues diagnostiques</h2>
+    <select id="s-debug">
+      <option value="0">0 · Beauté (rendu final)</option>
+      <option value="1">1 · Normales monde</option>
+      <option value="2">2 · Profondeur</option>
+      <option value="3">3 · Albédo pur</option>
+      <option value="4">4 · Rugosité</option>
+      <option value="5">5 · Occlusion ambiante (AO)</option>
+      <option value="6">6 · Éclairage seul</option>
+      <option value="7">7 · Déplacement d’ondes (Gerstner)</option>
+      <option value="8">8 · Bathymétrie côtière</option>
+      <option value="9">9 · Filaire (Wireframe)</option>
+    </select>
+  </section>
+
+  <section>
+    <h2>Sous-systèmes</h2>
+    <div class="cases" id="flags"></div>
+    <label><input id="c-post" type="checkbox" checked> Post-traitement (Bloom HDR)</label>
+    <label><input id="c-aces" type="checkbox" checked> Tone mapping ACES Filmic</label>
+  </section>
+
+  <section>
+    <h2>Paramètres physiques</h2>
+    <label>Vent <output id="o-vent">1.0</output><input id="s-vent" type="range" min="0" max="2" step="0.05" value="1"></label>
+    <label>Amplitude houle <output id="o-onde">1.0</output><input id="s-onde" type="range" min="0" max="2" step="0.05" value="1"></label>
+    <label>Brume côtière <output id="o-brume">1.0</output><input id="s-brume" type="range" min="0" max="2" step="0.05" value="1"></label>
+    <label>Exposition <output id="o-exp">1.02</output><input id="s-exp" type="range" min="0.5" max="1.6" step="0.02" value="1.02"></label>
+  </section>
+
+  <section>
+    <h2>Télémétrie temps réel</h2>
+    <dl id="hud"></dl>
+  </section>
+</aside>
+
+<script src="../src/three.min.js"></script>
+<script src="../src/env-monde.js"></script>
+<script src="../src/ocean-fft.js"></script>
+<script src="../src/exterieur.js"></script>
+<script src="lab.js"></script>
+</body>
+</html>

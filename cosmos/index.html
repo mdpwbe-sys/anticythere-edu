@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'none'">
+<title>Cosmos · Anticythère Edu</title><link rel="stylesheet" href="style.css">
+<main>
+<header><div><small>ANTICYTHÈRE EDU　/　LABORATOIRE</small><h1>La fenêtre du cosmos</h1></div>
+<div class="row"><select id="date" aria-label="Jour julien"></select><select id="lieu" aria-label="Site hypothétique"></select><select id="axe" aria-label="Orientation supposée"><option value="270">Ouest</option><option value="180">Sud</option><option value="90">Est</option></select></div></header>
+<div class="row"><button id="a">I　Machine</button><button id="b">II　Ciel de référence</button></div>
+<p id="legende"></p>
+<section>
+<div class="vue">
+<div id="baie">
+<svg viewBox="0 0 310 395" aria-hidden="true">
+<path id="crete" fill="#514454"/>
+<path fill="#352f3f" d="M0 279 Q80 270 123 278 T310 271 V395 H0"/>
+<path fill="#1e1e2b" d="M0 288L52 305 88 298 130 322 224 299 262 288 310 295V395H0"/>
+</svg><div id="points"></div><small id="orientation"></small></div>
+<div id="disque"><svg viewBox="-110 -110 220 220" aria-label="Longitude mécanique sur le cadran" role="img">
+<circle r="104"/><circle r="82"/><circle r="68"/><g id="graduations"></g>
+<path id="aiguille" d="M-23 0L0 -3 96 0 0 3Z"/><circle r="5"/>
+</svg><strong id="angle"></strong></div>
+</div>
+<article>
+<div class="row" id="astres"></div>
+<h2 id="titre"></h2><p id="description"></p>
+<div id="mesures"></div>
+<p id="champ"></p>
+<div class="phase"><svg viewBox="0 0 32 32" role="img" aria-label="Bille schématique du mode actif"><circle cx="16" cy="16" r="14" fill="#14121b" stroke="#997e50"/><path id="lumiere" fill="#efd5a1"/></svg><p id="phase"></p></div><p id="saros"></p>
+<div id="eclipse"></div>
+</article></section>
+<div class="row barre"><button id="jouer">Lire</button><strong id="heure"></strong><input id="temps" type="range" min="0" max="1440" step="1" aria-label="Minutes depuis minuit TT"><select id="vitesse" aria-label="Vitesse"><option value=".1">6 min/s</option><option value=".5" selected>30 min/s</option><option value="2">2 h/s</option></select></div>
+<div class="row"><label><input id="pause" type="checkbox"> Pauses sur événements</label><span id="liens"></span></div>
+<p role="status" id="avis"></p>
+<aside aria-labelledby="comparaison">
+<h2 id="comparaison">Que couvre le Saros ?</h2>
+<p>Sur 223 cases restituées, avec l’origine supposée de 205 av. J.-C., deux lectures sont possibles.</p>
+<table>
+<thead><tr><th scope="col">Éclipses</th><th scope="col">Signaux R5 confirmés au catalogue</th><th scope="col">Éclipses mondiales NASA signalées par R5</th></tr></thead>
+<tbody>
+<tr><th scope="row">Solaires</th><td>28/28 · 100 %</td><td>28/41 · 68,3 %</td></tr>
+<tr><th scope="row">Lunaires</th><td>37/38 · 97,4 %</td><td>37/42 · 88,1 %</td></tr>
+</tbody></table>
+<p>Les cases concordent à l’échelle mondiale. Cette comparaison ne teste ni l’heure ni la visibilité dans la baie. Les dix journées proposées ont été choisies pour l’étude.</p>
+<details><summary>Voir les désaccords</summary>
+<p>Le catalogue compte 13 éclipses solaires sans signal R5, aux cases 2, 14, 19, 49, 66, 96, 113, 143, 148, 155, 160, 190 et 195.</p>
+<p>R5 signale 27 éclipses lunaires sur 27 avec passage dans l’ombre et 10 sur 15 limitées à la pénombre. Les cinq absentes occupent les cases 38, 91, 126, 173 et 179.</p>
+<p>La case 125 porte un signal lunaire sans correspondance. Le 6 juin 195 av. J.-C., l’éclipse de cette case était solaire. L’éclipse lunaire pénombrale du 20 juin appartient à la case 126. Le signal reste à sa place.</p>
+</details></aside>
+<details><summary>Conventions et hypothèses</summary>
+<p id="detail"></p>
+<label>Origine de test <select id="origine"><option value="0">28 avril 205 av. J.-C.</option><option value="1">22 décembre 178 av. J.-C.</option></select></label>
+<p>Origines arbitraires à minuit TT, sans correction angulaire. La seconde ne s’applique qu’en décembre 178. Calendrier julien proleptique. Chaque journée s’arrête à 24 h. Le cadran conserve l’année de 365 jours.</p>
+<p>Les losanges situent les graduations du zodiaque sur l’écliptique. Les points indiquent des directions apparentes DE441, sans réfraction. Un cercle vide signale une magnitude inconnue. Les hauteurs et la lumière utilisent toujours le Soleil de référence. L’axe, le relief et le lieu sont hypothétiques. La météo reste inconnue.</p>
+<p>Les pauses signalent le maximum mondial, une égalité de longitude géocentrique Lune–planète ou un passage possible dans la baie au crépuscule ou de nuit. Aucune visibilité garantie. Les trois scénarios testent la valeur nominale de ΔT et des variations de ±330 s, soit environ 1,4° de rotation terrestre. L’incertitude réelle peut dépasser cette plage.</p>
+<small>Antikythera Mechanism reconstruction by taciclei · Extrait adapté · MIT et CC BY 4.0 · JPL Horizons / NASA GSFC</small></details>
+</main>
+<script src="r5.js"></script><script src="horizons.js"></script><script src="labo.js"></script><script src="vue.js"></script></html>

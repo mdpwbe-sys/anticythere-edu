@@ -1,8 +1,9 @@
 // Pilote minimal de Chromium par son protocole de débogage, et serveur de fichiers local. Aucune dépendance.
 import { spawn, spawnSync } from "node:child_process";
 import { createServer } from "node:http";
-import { readFile, stat, mkdtemp, rm } from "node:fs/promises";
-import { extname, join, normalize } from "node:path";
+import { readdirSync, readFileSync, rmSync } from "node:fs";
+import { readFile, stat, mkdtemp, mkdir, rm } from "node:fs/promises";
+import { basename, extname, join, normalize, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { tmpdir } from "node:os";
 
@@ -31,38 +32,72 @@ export async function servir(dossier, reglages = {}) {
   return { url: `http://127.0.0.1:${s.address().port}`, demandes, fermer: () => s.close(), reglages };
 }
 
-export async function ouvrir({ gpu = true, args = [] } = {}) {
-  const profil = await mkdtemp(join(tmpdir(), "anti-"));
-  // Le groupe de contrôle du service contient aussi les processus GPU et de rendu.
-  // Aucun repli sur le wrapper du bureau si le service ne peut pas démarrer.
-  const unite = "anti-recette-" + profil.split("/").pop() + ".service";
+export function verifierConfinement(profil, unite, ignorerPid = 0) {
+  const dedans = [], evades = [];
+  for (const nom of readdirSync("/proc")) {
+    if (!/^\d+$/.test(nom)) continue;
+    const pid = +nom;
+    if (pid === ignorerPid || pid === process.pid) continue;
+    try {
+      const cmd = readFileSync(`/proc/${nom}/cmdline`, "utf8");
+      if (!cmd.includes(profil)) continue;
+      const cg = readFileSync(`/proc/${nom}/cgroup`, "utf8").trim();
+      const entree = { pid, cgroup: cg, comm: readFileSync(`/proc/${nom}/comm`, "utf8").trim() };
+      if (cg.endsWith("/" + unite)) dedans.push(entree);
+      else evades.push(entree);
+    } catch {}
+  }
+  return { dedans, evades };
+}
+
+export async function ouvrir({ gpu = true, args = [], mem = "3G", cpu = "200%", duree = "30min" } = {}) {
+  const baseTmp = resolve(tmpdir());
+  const profil = resolve(await mkdtemp(join(baseTmp, "anti-")));
+  if (!profil.startsWith(baseTmp + "/") || !basename(profil).startsWith("anti-")) {
+    throw Error("Chemin de profil temporaire invalide : " + profil);
+  }
+  const xdg = join(profil, "xdg");
+  await mkdir(xdg, { mode: 0o700 });
+  // Le groupe de contrôle du service contient tous les processus Chromium (browser, GPU, rendu).
+  // Neutraliser D-Bus de session et XDG_RUNTIME_DIR empêche Chromium de migrer hors du cgroup
+  // vers un scope app-org.chromium.Chromium-*.scope. ExecStopPost garantit le nettoyage du profil
+  // temporaire même en cas de SIGKILL du pilote.
+  const unite = "anti-recette-" + basename(profil) + ".service";
   const p = spawn("systemd-run", ["--user", "--quiet", "--wait", "--pipe", "--collect", "--unit=" + unite,
-    "-p", "KillMode=control-group", "-p", "TimeoutStopSec=5s", "-p", "MemoryMax=3G",
-    "-p", "CPUQuota=200%", "-p", "RuntimeMaxSec=30min", process.execPath, fileURLToPath(new URL("./garde-chromium.mjs", import.meta.url)),
-    "--disable-extensions", "--disable-background-networking","--headless=new", "--remote-debugging-port=0", `--user-data-dir=${profil}`, "--no-first-run", "--mute-audio", "--hide-scrollbars", "--disable-background-timer-throttling",
+    "-p", "KillMode=control-group", "-p", "TimeoutStopSec=5s", "-p", `ExecStopPost=/usr/bin/rm -rf -- ${profil}`, "-p", `MemoryMax=${mem}`,
+    "-p", `CPUQuota=${cpu}`, "-p", `RuntimeMaxSec=${duree}`,
+    "-E", "DBUS_SESSION_BUS_ADDRESS=unix:path=/dev/null",
+    "-E", `XDG_RUNTIME_DIR=${xdg}`,
+    "-E", `ANTI_PROFIL=${profil}`,
+    process.execPath, fileURLToPath(new URL("./garde-chromium.mjs", import.meta.url)),
+    "--disable-extensions", "--disable-background-networking", "--headless=new", "--remote-debugging-port=0", `--user-data-dir=${profil}`, "--no-first-run", "--mute-audio", "--hide-scrollbars", "--disable-background-timer-throttling",
     ...(gpu ? ["--use-angle=gl", "--ignore-gpu-blocklist", "--enable-gpu"] : ["--use-angle=swiftshader", "--enable-unsafe-swiftshader"]), ...args, "about:blank"], { stdio: ["pipe", "ignore", "pipe"] });
   let W, contexte, n = 0, fini = false;
   const att = new Map, ecoutes = new Set;
   const stop = () => {
-    if (!fini) spawnSync("systemctl", ["--user", "stop", unite], {timeout: 10000, stdio: "ignore"});
+    if (!fini) spawnSync("systemctl", ["--user", "stop", unite], { timeout: 10000, stdio: "ignore" });
   };
   const sortie = new Promise(resolve => p.once("close", () => { fini = true; resolve(); }));
-  const signal = () => process.exit(130);
+  const signal = () => {
+    stop();
+    try { rmSync(profil, { recursive: true, force: true }); } catch {}
+    process.exit(130);
+  };
   process.once("exit", stop);
   for (const nom of ["SIGINT", "SIGTERM", "SIGHUP"]) process.once(nom, signal);
   async function fermer() {
     try {
       if (W?.readyState === WebSocket.OPEN) {
-        W.send(JSON.stringify({id: ++n, method: "Browser.close"}));
+        W.send(JSON.stringify({ id: ++n, method: "Browser.close" }));
         await Promise.race([sortie, dors(2500)]);
       }
     } finally {
       stop(); W?.close();
-      await Promise.race([sortie, dors(1000)]);
+      await Promise.race([sortie, dors(2000)]);
       if (!fini) throw Error("Fermeture de Chromium non confirmée : " + unite);
       process.off("exit", stop);
       for (const nom of ["SIGINT", "SIGTERM", "SIGHUP"]) process.off(nom, signal);
-      await rm(profil, {recursive: true, force: true});
+      await rm(profil, { recursive: true, force: true });
     }
   }
   try {
@@ -78,10 +113,14 @@ export async function ouvrir({ gpu = true, args = [] } = {}) {
         const m = t.match(/ws:\/\/[^\s]+/);
         if (!m) return;
         W = new WebSocket(m[0]);
-        W.onopen = () => {clearTimeout(timer); ok()};
+        W.onopen = () => { clearTimeout(timer); ok(); };
         W.onerror = () => ko(Error("Connexion Chromium impossible"));
       });
     });
+    const etatCg = verifierConfinement(profil, unite, p.pid);
+    if (!etatCg.dedans.length || etatCg.evades.length) {
+      throw Error(`Confinement Chromium non confirmé (${unite}) : dedans=${etatCg.dedans.length}, evades=${JSON.stringify(etatCg.evades)}`);
+    }
   } catch (e) { await fermer(); throw e; }
   W.onclose = () => {
     for (const [,ko] of att.values()) ko(Error("Chromium fermé"));
@@ -117,6 +156,6 @@ export async function ouvrir({ gpu = true, args = [] } = {}) {
         clic: async (x, y) => { for (const type of ["mousePressed", "mouseReleased"]) await c("Input.dispatchMouseEvent", { type, x, y, button: "left", clickCount: 1 }); },
         fermer: () => fermerPage(browserContextId) };
     },
-    fermerPage, fermer
+    fermerPage, fermer, unite, profil, pidLanceur: p.pid
   };
 }

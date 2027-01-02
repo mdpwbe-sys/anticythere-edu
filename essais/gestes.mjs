@@ -1,0 +1,14 @@
+import assert from 'node:assert/strict';
+import {ouvrir,servir,dors} from './nav.mjs';
+import {writeFileSync,mkdirSync} from 'node:fs';
+const ROOT=process.env.ANTI_DOCS||new URL('../docs',import.meta.url).pathname, sortie=new URL('./sortie/',import.meta.url).pathname;
+mkdirSync(sortie,{recursive:true});const b=await ouvrir({gpu:true,mem:'2G',cpu:'125%',duree:'3min'}),S=await servir(ROOT),R=[];
+const ok=(n,x)=>{assert.ok(x,n);R.push(n);console.log('PASS',n)};
+const click=async(p,id)=>{const a=await p.js(`(()=>{const e=document.querySelector(${JSON.stringify(id)}),r=e.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;return [x,y,e.contains(document.elementFromPoint(x,y)),r.width,r.height]})()`);console.log('cible',id,a);ok('cible réelle '+id,a[2]&&a[3]>=44&&a[4]>=44);await p.clic(a[0],a[1]);};
+try{
+ const p=await b.page({l:1280,h:800});await p.aller(S.url+'/fr/#explorer');await p.attendre('window.essai?.ACT?.length&&essai.vueC&&!document.querySelector("#gestes-manivelle").hidden');await p.js('essai.pauser(false)');await dors(400);
+ for(const [mode,dt] of [['tour',48/223],['lunaison',19/235],['an',1]]){const t=await p.js('essai.t');await click(p,`#gestes-manivelle [data-mode=${mode}]`);await p.attendre('essai.manivTour===0',20000);const q=await p.js('essai.t');ok(mode+' avance exacte',Math.abs((q-t+76)%76-dt)<1e-8)}
+ await p.js("essai.vue('eclatee',{sec:true});essai.poser(essai.t)");ok('éclaté axial',await p.js("essai.ACT[0].M.filter(m=>m.userData.groupe==='manivelle').every(m=>m.position.x>0&&m.position.y===0&&m.position.z===0)"));await p.js("essai.vue('complete',{sec:true});essai.poser(essai.t)");ok('assemblage intact',await p.js("essai.ACT[0].M.filter(m=>m.userData.groupe==='manivelle').every(m=>m.position.length()===0)"));
+ await p.touche('w','KeyW',87);await p.attendre('essai.balade&&!document.querySelector("#geste-assise").hidden');const t=await p.js('essai.t');await click(p,'#geste-assise');await p.attendre('!essai.balade&&document.querySelector("#geste-assise").hidden');ok('retour à table sans modification de date',await p.js('Math.abs(essai.t-'+t+')<1e-10'));await p.photo(sortie+'gestes-bureau.png');ok('console et réseau bureau',!p.erreurs.length&&!p.echecs.length);await p.fermer();
+ const m=await b.page({l:393,h:852,mobile:true,dpr:2});await m.aller(S.url+'/fr/#explorer');await m.attendre('window.essai?.ACT?.length&&essai.vueC&&!document.querySelector("#gestes-manivelle").hidden');await m.js('essai.pauser(false)');await dors(300);const x=await m.js('essai.t');await click(m,'#gestes-manivelle [data-mode=lunaison]');await m.attendre('essai.manivTour===0',20000);ok('mobile lunaison exacte',Math.abs((await m.js('essai.t')-x+76)%76-19/235)<1e-8);await m.photo(sortie+'gestes-mobile.png');ok('console et réseau mobile',!m.erreurs.length&&!m.echecs.length);await m.fermer();
+}finally{S.fermer();await b.fermer();writeFileSync(sortie+'gestes.json',JSON.stringify(R,null,2))}console.log(R.length+' contrôles');

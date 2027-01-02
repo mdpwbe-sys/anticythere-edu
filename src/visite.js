@@ -42,6 +42,6 @@ function puces(){const v=visite;if(!v)return;const o=$("#film-puces");if(o.child
 function pauseVisite(){const v=visite;if(!v||v.etat!=="joue")return;v.pause=!v.pause;NARR.pause(v.pause);pauser(!v.pause);if(!v.pause&&v.poses){const[a,b]=v.poses,s=trajet(v);v.dec={};for(const k in C)v.dec[k]=C[k]-(a[k]+(b[k]-a[k])*s)}puces()}
 // Sortie : tout ce que la personne avait réglé revient. Une promesse en route ne peut plus rien ajouter (demande et voulus ont changé).
 async function finVisite(){const v=visite;if(!v)return;figer();NARR.taire();visite=null;v.jeton++;demande++;voulus=new Set;document.body.classList.remove("visite");$("#film").hidden=true;const g=v.garde;
- lumiere=g?g.lumiere:calme?"nuit":"cycle";logV=g?g.logV:LOG_DEFAUT;diff=g?g.diff:false;histo=g?g.histo:false;suivi=g?g.suivi:null;choix=g?g.choix:{};vueC=g?g.vueC:"complete";ecartC=g?g.ecartC:0;ecart=calme?ecartC:ecart;if(g)t=g.t;pauser(g?g.marche:true);reglages();etat("");
+ lumiere=g?g.lumiere:calme?"nuit":"cycle";logV=g?g.logV:LOG_DEFAUT;diff=g?g.diff:false;histo=g?g.histo:false;suivi=g?g.suivi:null;choix=g?g.choix:{};vueC=g?g.vueC:"complete";ecartC=g?g.ecartC:0;ecart=calme?ecartC:ecart;if(g)placerTemps(g.t);pauser(g?g.marche:true);reglages();etat("");
  if(ACT[0]){if(g&&!g.deco)entrer(false);taille();peindre();viser()}
  await demander(g?g.a:DEFAUT,g?g.b:"");if(visite)return;viser(true);if(g){Object.assign(cible,g.cible);Object.assign(C,cible)}fondre();document.dispatchEvent(new Event("fin-visite"))}

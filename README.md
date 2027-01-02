@@ -1,4 +1,6 @@
-# ATSETOP Anticythère Edu
+# ATSETOP Anticythère Edu V3
+
+[Enquête scientifique et glossaire](https://anticythere.atsetop.be/science/) · [Journal scientifique](SCIENTIFIC-FINDINGS.md) · [Notes V3](RELEASE-V3.md). La version V3 concerne le musée ; la reconstruction mécanique reste R5.
 
 La machine d'Anticythère en 3D, dans un petit musée numérique gratuit et non commercial, https://anticythere.atsetop.be : une visite guidée et racontée, une encyclopédie, six versions à comparer, des réponses aux questions et des sources. Aucun serveur, aucun compte, aucune mesure d'audience.
 

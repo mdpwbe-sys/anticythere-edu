@@ -1,6 +1,8 @@
 {
 "meta":{"titre":"La machine d'Anticythère, à explorer en 3D","desc":"Explorez une reconstruction numérique de la machine d'Anticythère : engrenages en mouvement, visite guidée, six versions comparées et sources scientifiques.","image":"Reconstruction numérique de la machine d'Anticythère sur un établi, dans un atelier imaginaire"},
 "ui":{
+"science_link":"Enquête scientifique et glossaire V3",
+"geste_tour":"1 tour","geste_lune":"+1 lunaison","geste_an":"+1 an","geste_assise":"S’asseoir à l’établi",
 "commandes":"Commandes","qualite":"Qualité de l'image","p_auto":"Automatique","p_eco":"Économie","p_haute":"Haute qualité","qualite_note":"Automatique : la finesse suit ce que votre appareil sait faire, plus légère quand vous bougez, plus nette à l'arrêt. Économie : sans ombres ni halos, pour un appareil lent ou pour ménager la batterie. Haute qualité : finesse maximale.",
 "filtre":"Filtre","f_defaut":"Pièces par défaut","f_decor":"Atelier antique","f_taille":"Taille imprimée",
 "t_affichage":"Affichage","etiquettes":"Étiquettes",

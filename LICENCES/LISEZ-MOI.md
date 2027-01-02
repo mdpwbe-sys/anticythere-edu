@@ -53,6 +53,7 @@ Modifications par rapport aux éditions : texte en capitales sans accents ni sig
 | Lois de mouvement, `src/moteur.js` | taciclei, réécrites par ATSETOP | `build/am/kinematics.py` | MIT | Oui |
 | Texte sur les papyrus du décor | extrait du couvercle arrière | voir plus haut | comme la gravure | Oui |
 | Décor, paysage, ciel, textures et sons | ATSETOP | calculés par `src/decor-antique.js`, `exterieur.js`, `surface.js`, `son.js` ; aucun fichier extérieur | CC BY 4.0 | |
+| Océan spectral FFT et shaders adaptés | Humpalumps / IanCadle ; David Hoskins (fonctions de hachage) | [Ultra-Water](https://github.com/IanCadle/Ultra-Water), [Hash without Sine](https://www.shadertoy.com/view/4djSRW) | [MIT](ultra-water-MIT.txt) | Oui, adaptation locale ATSETOP |
 | Narration de la visite | ATSETOP | voix de synthèse, [Qwen3-TTS 1.7B](https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign) (Apache 2.0), dessinée d'après une description écrite ; aucune personne réelle imitée ; fichiers `src/voix/` | CC BY 4.0 | |
 | `src/three.min.js` | auteurs de three.js | 0.180.0 | MIT | Assemblé |
 | `src/polices/texte.woff2` | The Commissioner Project Authors | [Google Fonts](https://github.com/google/fonts/tree/main/ofl/commissioner) | SIL OFL 1.1 | Réduite |

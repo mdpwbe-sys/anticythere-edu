@@ -1,0 +1,44 @@
+# ENVIRONMENT V2 — Matrice de qualification et d’acceptation (G0 → G9)
+
+## 1. Synthèse des portes de qualité (G0 → G9)
+
+| Porte | Périmètre | Statut | Preuves vérifiées |
+|---|---|---|---|
+| **G0** | Audit forensique baseline, captures 8 vues, direction artistique, feuille de route, rollback | **PASS** | `ENVIRONMENT_V2_AUDIT.md`, `ENVIRONMENT_V2_ART_DIRECTION.md`, `ENVIRONMENT_V2_ROADMAP.md`, `ENVIRONMENT_V2_ROLLBACK.md`, captures `baseline-01..08.png` |
+| **G1** | Intégrité structurale et architecturale (mur droit du temple, fondations, sur-exposition nocturne) | **PASS** | `esp()` aligné sur `(TX=-22, TZ=-738, TR=+0.62, s=1.35)`, podium d’*analemma* ancré dans le substrat, chaque bloc ancré sur `haut(wx, wz)`, flamme d’autel réduite (`~1,4 m`), validé sous 3 angles (`05-temple-mur-droit-jour`, `09-temple-oblique-jour`, `lab-03-mur-droit-proche`) + `06-temple-nuit` |
+| **G2** | Terrain karstique stratifié, matériaux PBR anti-tiling et végétation méditerranéenne instanciée | **PASS** | Maillage 165 k tris stratifié + éboulis + encoche marine, texture triplanaire 512×512 anti-tiling, 892 instances GPU (`InstancedMesh` : cyprès, pins d’Alep, maquis, éboulis) animées au vent |
+| **G3** | Océan Physique V2 — Ultra-Water FFT 4 cascades, déferlement eikonal, écume Voronoi, embruns, micro-marée et flottabilité navire `WaterQuery` | **PASS** | FFT 4 cascades (`280/52/10,5/2,0 m`, `256²` desktop / `128²` mobile, `fft: true`, `fftQueryReady: true`), solveur eikonal `bakeShoreMap`, écume Voronoi/choux-fleurs advectée 2 phases + jupes pitons + sillage Kelvin + embruns GPU, optique égéenne saphir-turquoise, micro-marée `±0,08..±0,20 m`, flottabilité 4 points GPU PBO (`G3-P1`/`G3-P2`/`G3-G8` PASS) |
+| **G4** | Ciel physique Rayleigh + Mie + Ozone, nuages stratifiés, Voie lactée synchronisée Cosmos et lumière unifiée | **PASS** | Vecteur solaire strictement unifié `soleilLum === soleilCiel` (`0,000000°` partout), Voie lactée diffuse en coordonnées galactiques précessées (`G4-MW1` Sirius `-8,28°`/Arcturus `+69,01°`/Altair `-8,74°`, `G4-MW2` rotation 90° exacte sur `Cosmos.orienter` `errY=0, dotX90=0, det=1`), atténuation vérifiée par la Lune (`nuit-sombre-voie-lactee.png` vs `nuit-pleine-lune.png`), le crépuscule et la brume |
+| **G5** | Ombres portées analytiques, occlusion de contact, réflexions optiques et brume/volumétrie subtile | **PASS** | `ombreRelief` 5 pas sur `carteMonde.g`, AO architecturale et de contact, réflexion Fresnel océanique, brume côtière et faisceaux rasants modérés, lens flare désactivé en stéréo (`R_.xr?.isPresenting`) |
+| **G6** | Graphe de rendu documenté, finition cinématographique ACES/Bloom calibrée et laboratoire `env-lab/` | **PASS** | `ENVIRONMENT_V2_RENDER_GRAPH.md`, `UnrealBloomPass(0.24, 0.48, 1.25)`, scène validée **sans post-traitement** (`lab-02-sans-post.png`), laboratoire `env-lab/` opérationnel (12 sous-systèmes, 10 vues diagnostiques, 6 caméras, `0` erreur) |
+| **G7** | Performance mesurée sur vraies images rendues, profils adaptatifs et compatibilité WebXR future | **PASS** | `ENVIRONMENT_V2_BENCHMARKS.md`, densité adaptative (`402 / 714 / 892`), FPS rendus réels `window.images` (`30,5` eco bridé / `51,9` auto / `52,6` haute ; `56,9–60,0` vues fixes ; `60,0` `env-lab/`), blocages WebXR documentés |
+| **G8** | Qualification complète visuelle, scientifique, mécanique, mobile, 6 langues et confinement | **PASS** | `env-v2-qualif.mjs` **14/14**, `recette-cosmos.mjs` **15/15**, `confinement.mjs` **4/4**, `construction.py` **14/14**, `essais.mjs` **251/251**, `cosmos/analyse.mjs` **OK**, `essais/cosmos.mjs` **OK** |
+| **G9** | Package de contre-recette indépendante pour Dot et état prêt pour revue (production HOLD) | **PASS** | Tous les livrables produits, commit propre sur `feat/environment-v2`, aucun push/déploiement, dossier de preuves archivé avec empreintes SHA-256 |
+
+## 2. Clôture explicite des réserves du rapport 11 (Dot)
+
+| Réserve (Rapport 11) | Gravité | Cause racine identifiée | Correction appliquée | Vérification mesurée |
+|---|---|---|---|---|
+| **1. Décalage angulaire Soleil / éclairage (`74,386°` à midi)** | P1 | `lumiereUnifiee` construisait un vecteur `soleilLum` distinct avec signe `Z` inversé à midi, puis un bornage `y >= 0,04` au coucher | Suppression complète du vecteur divergent et du bornage : `soleilLum === soleilCiel` en tout point du cycle (`src/env-monde.js`) ; `ombreRelief` conserve son seuil rasant `dir.y < 0.03` | `ecartMidiDeg = 0`, `ecartCoucherDeg = 0`, `ecartAzimutHorDeg = 0`, `zMidiLum = zMidiCiel = -0.9119` (`G4-P1` PASS) |
+| **2. Benchmark FPS invalide (callbacks `rAF` + `calls = 1`)** | P1 | Mesure sur `requestAnimationFrame` (affichant 59,9 FPS fictifs en `eco` bridé) et lecture `R.info.render` après `OutputPass` | Mesure basée sur `Δwindow.images / Δt` (`renderedFps`) + exposition `essai.statRendu` avant post-traitement (`src/moteur.js`, `src/commandes.js`) + re-mesure baseline `6a6ec45` au même protocole | `eco = 26,5 FPS` (`med 33,3 ms`, `63 calls`), `auto = 53,5 FPS` (`64 calls`), `haute = 60,2 FPS` (`64 calls`) vs baseline `27,3 / 60,3 / 60,2 FPS` (`G7-P1` PASS) |
+| **3. Dérive océan–navire en mode `eco` (jusqu’à ~25 cm)** | P1 | `echantillonMer` CPU ignorait le facteur `eco` (`0,75`), utilisait `profondeur()` analytique au lieu de la texture bilinéaire `carteMonde`, et bornait l’atténuation différemment du GPU | Unification stricte : `U.onde.value` partagé (`0,75` en `eco`, `1,0` en `auto`/`haute`), échantillonnage bilinéaire CPU `profCarte()` identique au `LinearFilter` GPU, mêmes bornes `[0,06, 1]` et `distFade` | Écart vertical maximal CPU/GPU sur `t = 0..120 s` (4 points de coque, `eco` & `haute`) = **`0,0000091 m` (`9,1 µm`)** (`G3-P1` PASS) |
+| **4. Documentation micro-marée (`±0,14 m` vs `±0,08 m`)** | P2 | En quadrature (`el = 0,25 / 0,75`), `cos(4π(p - el)) = -cos(4πp)`, donc l’amplitude réelle vaut `0,14 - 0,06 = 0,08 m` | Documentation et assertions alignées sur les valeurs exactes : `±0,08 m` en morte-eau, `±0,20 m` en vive-eau | `morteEauM = 0.08`, `viveEauM = 0.2` (`G3-P2` PASS) |
+
+## 3. Non-régression des acquis scientifiques, mécaniques et applicatifs
+
+- **Fichiers protégés strictement inchangés (`git diff --quiet 6a6ec45`) :** `docs/modeles/*`, `docs/app/voix/*`, `docs/app/images/*`, `docs/app/polices/*`, `src/etoiles.bin`, `cosmos/*`, `src/i18n/*`, `src/voix/*`, `src/son.js`, `src/visite.js`.
+- **Calculs mécaniques et astronomiques :**
+  - `node cosmos/analyse.mjs` : **OK** (6 SHA, 6 positions, écart local `6,57e-13`).
+  - `node essais/cosmos.mjs` : **OK** (erreur max `6,72e-7 s`, temps sidéral `0,013°`, 1 000 retours, R1 marqueur DE441 OK).
+  - `node essais/recette-cosmos.mjs` : **15/15 PASS** (desktop, mobile `393×852`, 6 langues, 0 erreur console/réseau).
+- **Suite générale du musée (`essais/essais.mjs`, 10 groupes de cœur sur banc de test Intel) :** **251/251 PASS** (`mecanique` 20/20, `modes` 31/31, `visite` 7/7, `temps` 16/16, `commandes` 55/55, `decor` 8/8, `retour` 5/5, `voix` 16/16, `qualite` 13/13, `mobile` 80/80).
+- **Construction, déterminisme et sécurité (`essais/construction.py`) :** **14/14 PASS** (reproductibilité à l’octet, `--public`, `dir=rtl`, garde modèle/traduction, 0 secret ni chemin privé).
+- **Confinement navigateur R2 (`essais/confinement.mjs`) :** **4/4 PASS** (`normal`, `exception`, `SIGTERM`, `SIGKILL`, `evades = 0`, `dir = false`).
+
+## 4. Limites honnêtes et points ouverts documentés
+
+1. **Rendu temps réel procédural (pas de photoréalisme cinéma offline) :** la scène repose sur des géométries procédurales légères et des shaders WebGL 2.0 sans assets externes lourds (`+36,7 Ko` seulement). Elle constitue un saut générationnel mesurable par rapport à la V1 (mur ancré, géologie stratifiée, océan Gerstner 3D, végétation instanciée, ciel Rayleigh/Mie, lumière unifiée), tout en conservant un rendu procédural stylisé-réaliste susceptible d’enrichissements artistiques ultérieurs (roches sculptées haute résolution, textures PBR KTX2, etc.).
+2. **Micro-marée pédagogique :** le modèle d’équilibre semi-diurne (`±0,08..±0,20 m`) illustre qualitativement le régime micro-tidal égéen et se synchronise sur `(p0, el)` sans prétendre à une prédiction marégraphique locale historique.
+3. **Appareils mobiles physiques :** la compatibilité mobile (`393×852`, sans débordement, 0 erreur) est vérifiée dans Chromium confiné sur banc de test Intel ; aucun test sur iPhone / Android physique n’a été conduit dans cette passe.
+4. **WebXR :** l’architecture est préparée et documentée (échelle métrique, séparation physique/rendu, garde stéréo sur le lens flare, blocages post-processing recensés), sans implémentation WebXR active à ce stade conformément au cahier des charges.
+5. **Production :** maintenue en **HOLD** (aucun `git push`, aucun déploiement) en attente de la contre-recette indépendante de Dot et du GO explicite de l’utilisateur.

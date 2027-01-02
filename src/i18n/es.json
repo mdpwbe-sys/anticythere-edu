@@ -1,6 +1,8 @@
 {
 "meta":{"titre":"El mecanismo de Anticitera, para explorar en 3D","desc":"Explore una reconstrucción digital del mecanismo de Anticitera: engranajes en movimiento, visita guiada, seis versiones comparadas y fuentes científicas.","image":"Reconstrucción digital del mecanismo de Anticitera sobre un banco de trabajo, en un taller imaginario"},
 "ui":{
+"science_link":"Investigación científica y glosario (francés)",
+"geste_tour":"1 vuelta","geste_lune":"+1 lunación","geste_an":"+1 año","geste_assise":"Sentarse al banco",
 "commandes":"Controles","qualite":"Calidad de imagen","p_auto":"Automática","p_eco":"Ahorro","p_haute":"Alta calidad","qualite_note":"Automática: el detalle sigue lo que su dispositivo puede hacer, más ligero al mover, más nítido en reposo. Ahorro: sin sombras ni halos, para un dispositivo lento o para cuidar la batería. Alta calidad: detalle máximo.",
 "filtre":"Filtro","f_defaut":"Piezas por defecto","f_decor":"Taller antiguo","f_taille":"Tamaño impreso",
 "t_affichage":"Visualización","etiquettes":"Etiquetas",

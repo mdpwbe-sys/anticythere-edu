@@ -1,6 +1,8 @@
 {
 "meta":{"titre":"The Antikythera Mechanism, explored in 3D","desc":"Explore a digital reconstruction of the Antikythera Mechanism: gears in motion, a guided tour, six versions compared, and scientific sources.","image":"Digital reconstruction of the Antikythera Mechanism on a workbench, in an imaginary workshop"},
 "ui":{
+"science_link":"Scientific investigation and glossary (French)",
+"geste_tour":"1 turn","geste_lune":"+1 lunation","geste_an":"+1 year","geste_assise":"Sit at the workbench",
 "commandes":"Controls","qualite":"Image quality","p_auto":"Automatic","p_eco":"Saver","p_haute":"High quality","qualite_note":"Automatic: detail follows what your device can do, lighter while you move, sharper when still. Saver: no shadows or glow, for a slow device or to spare the battery. High quality: maximum detail.",
 "filtre":"Filter","f_defaut":"Default parts","f_decor":"Ancient workshop","f_taille":"Printed size",
 "t_affichage":"Display","etiquettes":"Labels",

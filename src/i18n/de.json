@@ -1,6 +1,8 @@
 {
 "meta":{"titre":"Der Mechanismus von Antikythera, in 3D erkunden","desc":"Erkunden Sie eine digitale Rekonstruktion des Mechanismus von Antikythera: Zahnräder in Bewegung, Führung, sechs Versionen im Vergleich und wissenschaftliche Quellen.","image":"Digitale Rekonstruktion des Mechanismus von Antikythera auf einer Werkbank in einer erfundenen Werkstatt"},
 "ui":{
+"science_link":"Wissenschaftliche Untersuchung und Glossar (Französisch)",
+"geste_tour":"1 Drehung","geste_lune":"+1 Lunation","geste_an":"+1 Jahr","geste_assise":"An die Werkbank setzen",
 "commandes":"Steuerung","qualite":"Bildqualität","p_auto":"Automatisch","p_eco":"Sparsam","p_haute":"Hohe Qualität","qualite_note":"Automatisch: Die Schärfe richtet sich nach Ihrem Gerät, geringer beim Bewegen, höher im Stillstand. Sparsam: ohne Schatten und Leuchten, für langsame Geräte oder um den Akku zu schonen. Hohe Qualität: maximale Schärfe.",
 "filtre":"Filter","f_defaut":"Standardteile","f_decor":"Antike Werkstatt","f_taille":"Druckgröße",
 "t_affichage":"Anzeige","etiquettes":"Beschriftungen",

@@ -1,6 +1,8 @@
 {
 "meta":{"titre":"Het mechanisme van Antikythera, te ontdekken in 3D","desc":"Ontdek een digitale reconstructie van het mechanisme van Antikythera: draaiende tandwielen, een rondleiding, zes versies naast elkaar en wetenschappelijke bronnen.","image":"Digitale reconstructie van het mechanisme van Antikythera op een werkbank, in een denkbeeldig atelier"},
 "ui":{
+"science_link":"Wetenschappelijk onderzoek en woordenlijst (Frans)",
+"geste_tour":"1 draai","geste_lune":"+1 lunatie","geste_an":"+1 jaar","geste_assise":"Aan de werkbank zitten",
 "commandes":"Bediening","qualite":"Beeldkwaliteit","p_auto":"Automatisch","p_eco":"Zuinig","p_haute":"Hoge kwaliteit","qualite_note":"Automatisch: de scherpte volgt wat uw toestel aankan, lichter tijdens bewegen, scherper bij stilstand. Zuinig: zonder schaduwen of gloed, voor een traag toestel of om de batterij te sparen. Hoge kwaliteit: maximale scherpte.",
 "filtre":"Filter","f_defaut":"Standaardonderdelen","f_decor":"Antieke werkplaats","f_taille":"Geprint formaat",
 "t_affichage":"Weergave","etiquettes":"Labels",

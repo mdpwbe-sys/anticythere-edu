@@ -1,0 +1,55 @@
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 30% 30%,#27232a,#100f15 80%);color:#ede2cb;font:16px/1.45 system-ui}
+main{width:min(1040px,94%);margin:auto;padding:3vh 0 7vh}
+header,section,.row,.vue,#mesures{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+header{justify-content:space-between;margin-bottom:18px}
+small,#orientation{font:11px system-ui;letter-spacing:.13em;color:#e4bb79}
+h1,h2{font:normal clamp(27px,4vw,44px) Georgia,serif;margin:5px 0}
+h2{font-size:30px}
+button,select{background:#24212a;border:1px solid #73604d;color:inherit;font:inherit;border-radius:5px;min-height:42px;padding:5px 11px;max-width:100%}
+button,select,input{cursor:pointer;accent-color:#e4bb79}
+button:hover,select:hover{border-color:#e4bb79}
+button[aria-pressed=true]{background:#e4bb79;color:#19151a}
+:focus-visible{outline:3px solid #9de3ff;outline-offset:3px}
+p{margin:8px 0;color:#d4cbbe;font-size:.93rem}
+section{padding:15px 0;gap:3%;border-block:1px solid #54483d;margin:12px 0}
+.vue{width:53%;flex-wrap:nowrap;justify-content:space-between}
+article{flex:1;min-width:0}
+#baie,#disque{position:relative;text-align:center}
+#baie{width:56%;aspect-ratio:1240/1580;box-shadow:0 0 0 3px #75553b,0 0 0 6px #37281f,inset 0 0 34px #18121d66;overflow:hidden}
+svg{display:block;width:100%}
+#orientation{position:absolute;bottom:5%;left:0;width:100%}
+#disque{width:41%}
+#disque svg{stroke:#ab8960;fill:#241e1b}
+#aiguille{fill:#ffdc94}
+#angle{font:19px Georgia;color:#e4bb79}
+.point{position:absolute;transform:translate(-50%,-50%);border:none;min-height:0;padding:0;width:20px;height:20px;background:none;border-radius:50%;display:grid;place-items:center}
+.point:before{content:'';width:5px;height:5px;border:1px solid white;background:#fcf1d0;box-shadow:0 0 5px #ffe4a3;border-radius:50%}
+.point.rep:before{transform:rotate(45deg);border-radius:0;background:#67411b}
+.point.vide:before{background:none}
+.point.choix{outline:1px solid #fff3bd;box-shadow:0 0 0 1px #593917;z-index:1}
+#astres{gap:4px}
+#astres button,#liens button{font-size:14px;padding:4px 8px}
+#mesures{justify-content:space-between;background:#ffffff09;padding:10px;font-size:13px}
+#mesures b{display:block;color:#ffda99;font:22px Georgia}
+#eclipse,#avis{font-size:.92rem;color:#ffda99}
+#temps{flex:1;min-width:65px;height:36px}
+#heure{font-variant-numeric:tabular-nums}
+.barre{margin-bottom:10px}
+#liens{display:flex;gap:5px;flex-wrap:wrap}
+summary{cursor:pointer}
+@media(max-width:780px){
+section{display:block}.vue{max-width:440px;margin:auto auto 18px;width:98%}
+main{padding-top:12px}button,select{font-size:14px;padding:5px 7px}
+.row{gap:4px}#astres button{padding:3px 6px}#heure{font-size:14px}
+}
+[hidden]{display:none!important}
+select{appearance:none;-webkit-appearance:none;background:#24212a no-repeat;padding-right:25px;background-image:linear-gradient(45deg,transparent 50%,#e4bb79 50%),linear-gradient(135deg,#e4bb79 50%,transparent 50%);background-size:5px 5px;background-position:right 14px center,right 9px center}
+@media(max-width:780px){.barre{position:sticky;bottom:0;background:#17151e;padding:5px 0;z-index:3}}
+.phase{display:flex;align-items:center;gap:8px}.phase svg{width:36px;flex:none}
+aside{border-block:1px solid #54483d;margin:18px 0;padding:12px 0}
+aside h2{font-size:23px}
+table{width:100%;border-collapse:collapse;font-size:.92rem}
+th,td{text-align:left;padding:7px;border-bottom:1px solid #54483d}
+td{color:#ffda99}
+@media(max-width:480px){th,td{font-size:13px;padding:4px}}

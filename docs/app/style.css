@@ -86,3 +86,41 @@ body:not(.visite) #haut::after{content:"";position:absolute;inset:auto 0 0;heigh
 @media(max-height:520px) and (max-width:899px),(max-height:520px) and (pointer:coarse){#tiroir,#filtres{position:fixed;inset-inline:auto 0;width:20rem;top:3.5rem;bottom:var(--bas,4rem);height:auto;max-height:none;padding-inline-end:max(.8rem,env(safe-area-inset-right))}#film-dit{min-height:3.2em;font-size:.95rem;margin-block-end:.2rem}#film{padding:.9rem .9rem .4rem}#film h2{font-size:1.1rem}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
 @media print{#atelier,#entete nav,.actions{display:none}}
+
+/* Cosmos reprend le tiroir et les contrôles du musée. */
+#p-cosmos p{margin:.65rem 0;line-height:1.45}
+#p-cosmos select,#cos-suivant{width:100%;margin-block:.22rem}
+#cos-position,#cos-saros{font-variant-numeric:tabular-nums;color:#ffda99}
+#cos-jour{display:grid;gap:.22rem}#cos-minute{width:100%}
+#p-cosmos details{border-top:1px solid #6d5233;padding-block:.7rem}
+#p-cosmos summary{cursor:pointer;color:var(--or)}
+#cos-stat,#cos-origine,#cos-mode{font-size:.88em;color:var(--pale);line-height:1.45}
+#cos-alerte:empty{display:none}
+#cos-vues{display:flex;flex-wrap:wrap;gap:.3rem;margin-block:.6rem}
+#atelier #cos-jour{display:grid;grid-template-columns:1fr}
+#p-cosmos small a{color:var(--pale)}
+#cos-lieu{display:grid;grid-template-columns:1fr 1fr;gap:.45rem}
+#cos-lieu select{min-width:0}
+#cos-legende{list-style:none;margin:.3rem 0 0;padding:.4rem .55rem .2rem;display:flex;flex-wrap:wrap;gap:.25rem .85rem;font-size:.86em;color:var(--pale);background:rgba(255,224,166,.06);border:1px solid rgba(201,162,102,.24);border-bottom:0;border-radius:.35rem .35rem 0 0}
+#cos-legende[hidden]{display:none}
+#cos-legende li{display:flex;align-items:center;gap:.38rem}
+#cos-legende i{flex:none;width:.68rem;height:.68rem;display:inline-block;box-sizing:border-box}
+#cos-legende .cos-mec{border:2px solid #ffbd59;border-radius:50%}
+#cos-legende .cos-ref{border:2px solid #57ebff;transform:rotate(45deg) scale(.82)}
+#cos-champ{font-size:.86em;color:#8eefff;font-weight:600;margin:0 0 .5rem;padding:.15rem .55rem .4rem;background:rgba(255,224,166,.06);border:1px solid rgba(201,162,102,.24);border-top:0;border-radius:0 0 .35rem .35rem}
+#cos-champ:empty{display:none}
+#cos-ecart,#cos-local{margin:.55rem 0;font-size:.9em;color:var(--pale)}
+#cos-ecart:empty,#cos-local:empty{display:none}
+.cos-fiche{display:grid;grid-template-columns:1fr auto;gap:.28rem .65rem;margin:0;padding:.5rem .6rem;background:rgba(255,224,166,.05);border:1px solid rgba(201,162,102,.22);border-radius:.35rem;font-size:.95em;line-height:1.35}
+.cos-fiche dt{color:var(--pale)}
+.cos-fiche dd{margin:0;text-align:right;color:#ffda99;font-variant-numeric:tabular-nums;font-weight:600}
+.cos-fiche .cos-plein{grid-column:1 / -1;text-align:left;color:#f5e6c8;font-weight:400;padding-top:.12rem;border-top:1px solid rgba(201,162,102,.15)}
+#pad-marche{display:none;position:absolute;left:14px;bottom:14px;width:82px;height:82px;border-radius:50%;border:1.5px solid rgba(214,174,112,.58);background:radial-gradient(circle,rgba(32,22,14,.32),rgba(20,13,8,.62));box-shadow:0 4px 16px rgba(0,0,0,.38);touch-action:none;z-index:12;align-items:center;justify-content:center;opacity:.76;transition:opacity .15s}
+#pad-marche[data-actif="1"]{display:flex}
+#pad-marche.actif{opacity:1;border-color:rgba(240,200,130,.92)}
+#pad-marche i{display:block;width:30px;height:30px;border-radius:50%;background:radial-gradient(circle at 35% 35%,rgba(245,212,150,.92),rgba(176,128,66,.82));box-shadow:0 2px 8px rgba(0,0,0,.45);pointer-events:none}
+
+/* Gestes contextuels : cibles tactiles et clavier, carrés translucides. */
+.geste-scene{position:absolute;inset:0 auto auto 0;z-index:1;pointer-events:auto;color:#fff4d8;background:#18150e90;border:1px solid #e6d9ba80;border-radius:4px;box-shadow:0 2px 9px #0005;transition:opacity .15s}
+#gestes-manivelle{display:flex;gap:2px;padding:2px;background:#1a160fa0;opacity:.78}#gestes-manivelle[hidden],#geste-assise[hidden]{display:none}#gestes-manivelle:hover,#gestes-manivelle:focus-within{opacity:1}#gestes-manivelle button{display:grid;place-items:center;min-width:44px;min-height:44px;padding:2px 5px;background:#211a12a0;border:1px solid #d6bc8a77;border-radius:2px;color:#fff1cf;font-size:1.15rem;line-height:1;cursor:pointer}#gestes-manivelle button span+span{font-size:.62rem;line-height:1.15;white-space:nowrap}#gestes-manivelle button:hover,#gestes-manivelle button:focus-visible,#geste-assise:hover,#geste-assise:focus-visible{background:#5e492bc9;outline:1px solid #ffe1a0;outline-offset:1px}#geste-assise{min-height:44px;padding:7px 12px;color:#fff1cf;cursor:pointer;font-size:.82rem;white-space:nowrap}
+#atelier #geste-assise{min-height:44px;background:#18150eaa;border:1px solid #e6d9ba80}#atelier #geste-assise:hover,#atelier #geste-assise:focus-visible{background:#5e492bc9}

@@ -1,0 +1,1514 @@
+[
+ {
+  "date": [
+   -204,
+   6,
+   11
+  ],
+  "numero": "04320",
+  "astre": 1,
+  "type": "P",
+  "serie": 46,
+  "lunaison": -27255,
+  "cellule": 2,
+  "heure": 8.488611,
+  "dt": 12775,
+  "durees": [
+   304.9,
+   96.4,
+   0
+  ]
+ },
+ {
+  "date": [
+   -204,
+   6,
+   25
+  ],
+  "numero": "04276",
+  "astre": 0,
+  "type": "T",
+  "serie": 72,
+  "lunaison": -27254,
+  "cellule": 2,
+  "heure": 17.550556,
+  "dt": 12775,
+  "durees": []
+ },
+ {
+  "date": [
+   -204,
+   12,
+   5
+  ],
+  "numero": "04321",
+  "astre": 1,
+  "type": "T",
+  "serie": 51,
+  "lunaison": -27249,
+  "cellule": 8,
+  "heure": 11.553611,
+  "dt": 12769,
+  "durees": [
+   307.6,
+   191.6,
+   45.0
+  ]
+ },
+ {
+  "date": [
+   -204,
+   12,
+   20
+  ],
+  "numero": "04277",
+  "astre": 0,
+  "type": "P",
+  "serie": 77,
+  "lunaison": -27248,
+  "cellule": 8,
+  "heure": 7.309722,
+  "dt": 12769,
+  "durees": []
+ },
+ {
+  "date": [
+   -203,
+   5,
+   17
+  ],
+  "numero": "04278",
+  "astre": 0,
+  "type": "P",
+  "serie": 44,
+  "lunaison": -27243,
+  "cellule": 13,
+  "heure": 3.828333,
+  "dt": 12764,
+  "durees": []
+ },
+ {
+  "date": [
+   -203,
+   5,
+   31
+  ],
+  "numero": "04322",
+  "astre": 1,
+  "type": "T-",
+  "serie": 56,
+  "lunaison": -27243,
+  "cellule": 14,
+  "heure": 9.165833,
+  "dt": 12763,
+  "durees": [
+   368.4,
+   231.9,
+   100.7
+  ]
+ },
+ {
+  "date": [
+   -203,
+   6,
+   15
+  ],
+  "numero": "04279",
+  "astre": 0,
+  "type": "P",
+  "serie": 82,
+  "lunaison": -27242,
+  "cellule": 14,
+  "heure": 10.779167,
+  "dt": 12763,
+  "durees": []
+ },
+ {
+  "date": [
+   -203,
+   11,
+   9
+  ],
+  "numero": "04280",
+  "astre": 0,
+  "type": "P",
+  "serie": 49,
+  "lunaison": -27237,
+  "cellule": 19,
+  "heure": 13.811944,
+  "dt": 12758,
+  "durees": []
+ },
+ {
+  "date": [
+   -203,
+   11,
+   25
+  ],
+  "numero": "04323",
+  "astre": 1,
+  "type": "T-",
+  "serie": 61,
+  "lunaison": -27237,
+  "cellule": 20,
+  "heure": 2.301111,
+  "dt": 12758,
+  "durees": [
+   327.3,
+   208.9,
+   84.2
+  ]
+ },
+ {
+  "date": [
+   -202,
+   5,
+   6
+  ],
+  "numero": "04281",
+  "astre": 0,
+  "type": "H",
+  "serie": 54,
+  "lunaison": -27231,
+  "cellule": 25,
+  "heure": 16.789444,
+  "dt": 12752,
+  "durees": []
+ },
+ {
+  "date": [
+   -202,
+   5,
+   20
+  ],
+  "numero": "04324",
+  "astre": 1,
+  "type": "P",
+  "serie": 66,
+  "lunaison": -27231,
+  "cellule": 26,
+  "heure": 14.3125,
+  "dt": 12752,
+  "durees": [
+   318.9,
+   176.4,
+   0
+  ]
+ },
+ {
+  "date": [
+   -202,
+   10,
+   29
+  ],
+  "numero": "04282",
+  "astre": 0,
+  "type": "H",
+  "serie": 59,
+  "lunaison": -27225,
+  "cellule": 31,
+  "heure": 23.129444,
+  "dt": 12746,
+  "durees": []
+ },
+ {
+  "date": [
+   -202,
+   11,
+   14
+  ],
+  "numero": "04325",
+  "astre": 1,
+  "type": "P",
+  "serie": 71,
+  "lunaison": -27225,
+  "cellule": 32,
+  "heure": 11.985278,
+  "dt": 12746,
+  "durees": [
+   278.6,
+   41.9,
+   0
+  ]
+ },
+ {
+  "date": [
+   -201,
+   4,
+   10
+  ],
+  "numero": "04326",
+  "astre": 1,
+  "type": "N",
+  "serie": 38,
+  "lunaison": -27220,
+  "cellule": 37,
+  "heure": 19.147778,
+  "dt": 12741,
+  "durees": [
+   202.8,
+   0,
+   0
+  ]
+ },
+ {
+  "date": [
+   -201,
+   4,
+   25
+  ],
+  "numero": "04283",
+  "astre": 0,
+  "type": "Am",
+  "serie": 64,
+  "lunaison": -27219,
+  "cellule": 37,
+  "heure": 22.573889,
+  "dt": 12740,
+  "durees": []
+ },
+ {
+  "date": [
+   -201,
+   5,
+   10
+  ],
+  "numero": "04327",
+  "astre": 1,
+  "type": "N",
+  "serie": 76,
+  "lunaison": -27219,
+  "cellule": 38,
+  "heure": 2.625,
+  "dt": 12740,
+  "durees": [
+   163.2,
+   0,
+   0
+  ]
+ },
+ {
+  "date": [
+   -201,
+   10,
+   4
+  ],
+  "numero": "04328",
+  "astre": 1,
+  "type": "N",
+  "serie": 43,
+  "lunaison": -27214,
+  "cellule": 43,
+  "heure": 19.603056,
+  "dt": 12735,
+  "durees": [
+   209.1,
+   0,
+   0
+  ]
+ },
+ {
+  "date": [
+   -201,
+   10,
+   19
+  ],
+  "numero": "04284",
+  "astre": 0,
+  "type": "T",
+  "serie": 69,
+  "lunaison": -27213,
+  "cellule": 43,
+  "heure": 13.869167,
+  "dt": 12735,
+  "durees": []
+ },
+ {
+  "date": [
+   -200,
+   3,
+   30
+  ],
+  "numero": "04329",
+  "astre": 1,
+  "type": "T",
+  "serie": 48,
+  "lunaison": -27208,
+  "cellule": 49,
+  "heure": 12.1125,
+  "dt": 12729,
+  "durees": [
+   304.4,
+   187.8,
+   6.6
+  ]
+ },
+ {
+  "date": [
+   -200,
+   4,
+   13
+  ],
+  "numero": "04285",
+  "astre": 0,
+  "type": "A",
+  "serie": 74,
+  "lunaison": -27207,
+  "cellule": 49,
+  "heure": 23.21,
+  "dt": 12729,
+  "durees": []
+ },
+ {
+  "date": [
+   -200,
+   9,
+   22
+  ],
+  "numero": "04330",
+  "astre": 1,
+  "type": "P",
+  "serie": 53,
+  "lunaison": -27202,
+  "cellule": 55,
+  "heure": 20.364444,
+  "dt": 12723,
+  "durees": [
+   336.7,
+   183.4,
+   0
+  ]
+ },
+ {
+  "date": [
+   -200,
+   10,
+   8
+  ],
+  "numero": "04286",
+  "astre": 0,
+  "type": "T",
+  "serie": 79,
+  "lunaison": -27201,
+  "cellule": 55,
+  "heure": 5.5675,
+  "dt": 12723,
+  "durees": []
+ },
+ {
+  "date": [
+   -199,
+   3,
+   4
+  ],
+  "numero": "04287",
+  "astre": 0,
+  "type": "P",
+  "serie": 46,
+  "lunaison": -27196,
+  "cellule": 60,
+  "heure": 13.351389,
+  "dt": 12718,
+  "durees": []
+ },
+ {
+  "date": [
+   -199,
+   3,
+   20
+  ],
+  "numero": "04331",
+  "astre": 1,
+  "type": "T+",
+  "serie": 58,
+  "lunaison": -27196,
+  "cellule": 61,
+  "heure": 2.524167,
+  "dt": 12717,
+  "durees": [
+   333.5,
+   212.8,
+   84.9
+  ]
+ },
+ {
+  "date": [
+   -199,
+   8,
+   29
+  ],
+  "numero": "04288",
+  "astre": 0,
+  "type": "P",
+  "serie": 51,
+  "lunaison": -27190,
+  "cellule": 66,
+  "heure": 3.891111,
+  "dt": 12712,
+  "durees": []
+ },
+ {
+  "date": [
+   -199,
+   9,
+   12
+  ],
+  "numero": "04332",
+  "astre": 1,
+  "type": "T-",
+  "serie": 63,
+  "lunaison": -27190,
+  "cellule": 67,
+  "heure": 3.926667,
+  "dt": 12712,
+  "durees": [
+   337.2,
+   217.3,
+   96.2
+  ]
+ },
+ {
+  "date": [
+   -198,
+   2,
+   22
+  ],
+  "numero": "04289",
+  "astre": 0,
+  "type": "T",
+  "serie": 56,
+  "lunaison": -27184,
+  "cellule": 72,
+  "heure": 1.844444,
+  "dt": 12706,
+  "durees": []
+ },
+ {
+  "date": [
+   -198,
+   3,
+   9
+  ],
+  "numero": "04333",
+  "astre": 1,
+  "type": "N",
+  "serie": 68,
+  "lunaison": -27184,
+  "cellule": 73,
+  "heure": 10.381667,
+  "dt": 12706,
+  "durees": [
+   272.2,
+   0,
+   0
+  ]
+ },
+ {
+  "date": [
+   -198,
+   8,
+   18
+  ],
+  "numero": "04290",
+  "astre": 0,
+  "type": "A",
+  "serie": 61,
+  "lunaison": -27178,
+  "cellule": 78,
+  "heure": 5.995,
+  "dt": 12700,
+  "durees": []
+ },
+ {
+  "date": [
+   -198,
+   9,
+   1
+  ],
+  "numero": "04334",
+  "astre": 1,
+  "type": "P",
+  "serie": 73,
+  "lunaison": -27178,
+  "cellule": 79,
+  "heure": 18.024167,
+  "dt": 12700,
+  "durees": [
+   268.9,
+   120.4,
+   0
+  ]
+ },
+ {
+  "date": [
+   -197,
+   1,
+   27
+  ],
+  "numero": "04335",
+  "astre": 1,
+  "type": "N",
+  "serie": 40,
+  "lunaison": -27173,
+  "cellule": 84,
+  "heure": 17.796944,
+  "dt": 12695,
+  "durees": [
+   246.7,
+   0,
+   0
+  ]
+ },
+ {
+  "date": [
+   -197,
+   2,
+   11
+  ],
+  "numero": "04291",
+  "astre": 0,
+  "type": "T",
+  "serie": 66,
+  "lunaison": -27172,
+  "cellule": 84,
+  "heure": 17.951389,
+  "dt": 12694,
+  "durees": []
+ },
+ {
+  "date": [
+   -197,
+   7,
+   24
+  ],
+  "numero": "04336",
+  "astre": 1,
+  "type": "N",
+  "serie": 45,
+  "lunaison": -27167,
+  "cellule": 90,
+  "heure": 2.28,
+  "dt": 12689,
+  "durees": [
+   243.5,
+   0,
+   0
+  ]
+ },
+ {
+  "date": [
+   -197,
+   8,
+   7
+  ],
+  "numero": "04292",
+  "astre": 0,
+  "type": "A",
+  "serie": 71,
+  "lunaison": -27166,
+  "cellule": 90,
+  "heure": 6.337778,
+  "dt": 12689,
+  "durees": []
+ },
+ {
+  "date": [
+   -197,
+   8,
+   22
+  ],
+  "numero": "04337",
+  "astre": 1,
+  "type": "Nb",
+  "serie": 83,
+  "lunaison": -27166,
+  "cellule": 91,
+  "heure": 10.597778,
+  "dt": 12688,
+  "durees": [
+   48.5,
+   0,
+   0
+  ]
+ },
+ {
+  "date": [
+   -196,
+   1,
+   16
+  ],
+  "numero": "04338",
+  "astre": 1,
+  "type": "P",
+  "serie": 50,
+  "lunaison": -27161,
+  "cellule": 96,
+  "heure": 20.500278,
+  "dt": 12683,
+  "durees": [
+   340.0,
+   200.6,
+   0
+  ]
+ },
+ {
+  "date": [
+   -196,
+   2,
+   1
+  ],
+  "numero": "04293",
+  "astre": 0,
+  "type": "P",
+  "serie": 76,
+  "lunaison": -27160,
+  "cellule": 96,
+  "heure": 9.021389,
+  "dt": 12683,
+  "durees": []
+ },
+ {
+  "date": [
+   -196,
+   7,
+   12
+  ],
+  "numero": "04339",
+  "astre": 1,
+  "type": "T",
+  "serie": 55,
+  "lunaison": -27155,
+  "cellule": 102,
+  "heure": 14.175833,
+  "dt": 12677,
+  "durees": [
+   342.6,
+   214.7,
+   77.6
+  ]
+ },
+ {
+  "date": [
+   -196,
+   7,
+   26
+  ],
+  "numero": "04294",
+  "astre": 0,
+  "type": "A",
+  "serie": 81,
+  "lunaison": -27154,
+  "cellule": 102,
+  "heure": 12.057222,
+  "dt": 12677,
+  "durees": []
+ },
+ {
+  "date": [
+   -196,
+   12,
+   22
+  ],
+  "numero": "04295",
+  "astre": 0,
+  "type": "P",
+  "serie": 48,
+  "lunaison": -27149,
+  "cellule": 107,
+  "heure": 2.038889,
+  "dt": 12672,
+  "durees": []
+ },
+ {
+  "date": [
+   -195,
+   1,
+   5
+  ],
+  "numero": "04340",
+  "astre": 1,
+  "type": "T+",
+  "serie": 60,
+  "lunaison": -27149,
+  "cellule": 108,
+  "heure": 6.390556,
+  "dt": 12672,
+  "durees": [
+   326.6,
+   208.5,
+   83.1
+  ]
+ },
+ {
+  "date": [
+   -195,
+   6,
+   16
+  ],
+  "numero": "04296",
+  "astre": 0,
+  "type": "T",
+  "serie": 53,
+  "lunaison": -27143,
+  "cellule": 113,
+  "heure": 17.827778,
+  "dt": 12666,
+  "durees": []
+ },
+ {
+  "date": [
+   -195,
+   7,
+   1
+  ],
+  "numero": "04341",
+  "astre": 1,
+  "type": "P",
+  "serie": 65,
+  "lunaison": -27143,
+  "cellule": 114,
+  "heure": 18.949167,
+  "dt": 12666,
+  "durees": [
+   353.7,
+   206.5,
+   0
+  ]
+ },
+ {
+  "date": [
+   -195,
+   12,
+   11
+  ],
+  "numero": "04297",
+  "astre": 0,
+  "type": "A",
+  "serie": 58,
+  "lunaison": -27137,
+  "cellule": 119,
+  "heure": 1.555278,
+  "dt": 12660,
+  "durees": []
+ },
+ {
+  "date": [
+   -195,
+   12,
+   25
+  ],
+  "numero": "04342",
+  "astre": 1,
+  "type": "P",
+  "serie": 70,
+  "lunaison": -27137,
+  "cellule": 120,
+  "heure": 21.259444,
+  "dt": 12660,
+  "durees": [
+   257.8,
+   93.0,
+   0
+  ]
+ },
+ {
+  "date": [
+   -194,
+   6,
+   6
+  ],
+  "numero": "04298",
+  "astre": 0,
+  "type": "T",
+  "serie": 63,
+  "lunaison": -27131,
+  "cellule": 125,
+  "heure": 11.068056,
+  "dt": 12655,
+  "durees": []
+ },
+ {
+  "date": [
+   -194,
+   6,
+   20
+  ],
+  "numero": "04343",
+  "astre": 1,
+  "type": "N",
+  "serie": 75,
+  "lunaison": -27131,
+  "cellule": 126,
+  "heure": 19.5375,
+  "dt": 12654,
+  "durees": [
+   233.6,
+   0,
+   0
+  ]
+ },
+ {
+  "date": [
+   -194,
+   11,
+   16
+  ],
+  "numero": "04344",
+  "astre": 1,
+  "type": "N",
+  "serie": 42,
+  "lunaison": -27126,
+  "cellule": 131,
+  "heure": 0.368611,
+  "dt": 12649,
+  "durees": [
+   228.2,
+   0,
+   0
+  ]
+ },
+ {
+  "date": [
+   -194,
+   11,
+   30
+  ],
+  "numero": "04299",
+  "astre": 0,
+  "type": "A",
+  "serie": 68,
+  "lunaison": -27125,
+  "cellule": 131,
+  "heure": 2.18,
+  "dt": 12649,
+  "durees": []
+ },
+ {
+  "date": [
+   -193,
+   5,
+   11
+  ],
+  "numero": "04345",
+  "astre": 1,
+  "type": "P",
+  "serie": 47,
+  "lunaison": -27120,
+  "cellule": 137,
+  "heure": 12.671667,
+  "dt": 12643,
+  "durees": [
+   298.9,
+   149.1,
+   0
+  ]
+ },
+ {
+  "date": [
+   -193,
+   5,
+   27
+  ],
+  "numero": "04300",
+  "astre": 0,
+  "type": "T",
+  "serie": 73,
+  "lunaison": -27119,
+  "cellule": 137,
+  "heure": 1.271389,
+  "dt": 12643,
+  "durees": []
+ },
+ {
+  "date": [
+   -193,
+   11,
+   5
+  ],
+  "numero": "04346",
+  "astre": 1,
+  "type": "P",
+  "serie": 52,
+  "lunaison": -27114,
+  "cellule": 143,
+  "heure": 8.030556,
+  "dt": 12638,
+  "durees": [
+   344.8,
+   198.1,
+   0
+  ]
+ },
+ {
+  "date": [
+   -193,
+   11,
+   19
+  ],
+  "numero": "04301",
+  "astre": 0,
+  "type": "A",
+  "serie": 78,
+  "lunaison": -27113,
+  "cellule": 143,
+  "heure": 9.6975,
+  "dt": 12637,
+  "durees": []
+ },
+ {
+  "date": [
+   -192,
+   4,
+   15
+  ],
+  "numero": "04302",
+  "astre": 0,
+  "type": "P",
+  "serie": 45,
+  "lunaison": -27108,
+  "cellule": 148,
+  "heure": 18.534444,
+  "dt": 12632,
+  "durees": []
+ },
+ {
+  "date": [
+   -192,
+   4,
+   30
+  ],
+  "numero": "04347",
+  "astre": 1,
+  "type": "T-",
+  "serie": 57,
+  "lunaison": -27108,
+  "cellule": 149,
+  "heure": 2.583611,
+  "dt": 12632,
+  "durees": [
+   321.5,
+   213.4,
+   99.8
+  ]
+ },
+ {
+  "date": [
+   -192,
+   5,
+   15
+  ],
+  "numero": "04303",
+  "astre": 0,
+  "type": "P",
+  "serie": 83,
+  "lunaison": -27107,
+  "cellule": 149,
+  "heure": 8.739444,
+  "dt": 12631,
+  "durees": []
+ },
+ {
+  "date": [
+   -192,
+   10,
+   9
+  ],
+  "numero": "04304",
+  "astre": 0,
+  "type": "P",
+  "serie": 50,
+  "lunaison": -27102,
+  "cellule": 154,
+  "heure": 13.211944,
+  "dt": 12626,
+  "durees": []
+ },
+ {
+  "date": [
+   -192,
+   10,
+   24
+  ],
+  "numero": "04348",
+  "astre": 1,
+  "type": "T+",
+  "serie": 62,
+  "lunaison": -27102,
+  "cellule": 155,
+  "heure": 8.850833,
+  "dt": 12626,
+  "durees": [
+   376.0,
+   230.8,
+   94.7
+  ]
+ },
+ {
+  "date": [
+   -192,
+   11,
+   7
+  ],
+  "numero": "04305",
+  "astre": 0,
+  "type": "P",
+  "serie": 88,
+  "lunaison": -27101,
+  "cellule": 155,
+  "heure": 23.441111,
+  "dt": 12626,
+  "durees": []
+ },
+ {
+  "date": [
+   -191,
+   4,
+   4
+  ],
+  "numero": "04306",
+  "astre": 0,
+  "type": "A",
+  "serie": 55,
+  "lunaison": -27096,
+  "cellule": 160,
+  "heure": 18.867222,
+  "dt": 12621,
+  "durees": []
+ },
+ {
+  "date": [
+   -191,
+   4,
+   19
+  ],
+  "numero": "04349",
+  "astre": 1,
+  "type": "P",
+  "serie": 67,
+  "lunaison": -27096,
+  "cellule": 161,
+  "heure": 19.635,
+  "dt": 12620,
+  "durees": [
+   276.7,
+   142.5,
+   0
+  ]
+ },
+ {
+  "date": [
+   -191,
+   9,
+   29
+  ],
+  "numero": "04307",
+  "astre": 0,
+  "type": "T",
+  "serie": 60,
+  "lunaison": -27090,
+  "cellule": 166,
+  "heure": 4.425,
+  "dt": 12615,
+  "durees": []
+ },
+ {
+  "date": [
+   -191,
+   10,
+   13
+  ],
+  "numero": "04350",
+  "astre": 1,
+  "type": "P",
+  "serie": 72,
+  "lunaison": -27090,
+  "cellule": 167,
+  "heure": 8.545,
+  "dt": 12614,
+  "durees": [
+   308.6,
+   110.4,
+   0
+  ]
+ },
+ {
+  "date": [
+   -190,
+   3,
+   11
+  ],
+  "numero": "04351",
+  "astre": 1,
+  "type": "N",
+  "serie": 39,
+  "lunaison": -27085,
+  "cellule": 172,
+  "heure": 0.745833,
+  "dt": 12609,
+  "durees": [
+   239.0,
+   0,
+   0
+  ]
+ },
+ {
+  "date": [
+   -190,
+   3,
+   24
+  ],
+  "numero": "04308",
+  "astre": 0,
+  "type": "A",
+  "serie": 65,
+  "lunaison": -27084,
+  "cellule": 172,
+  "heure": 23.118889,
+  "dt": 12609,
+  "durees": []
+ },
+ {
+  "date": [
+   -190,
+   4,
+   9
+  ],
+  "numero": "04352",
+  "astre": 1,
+  "type": "Nb",
+  "serie": 77,
+  "lunaison": -27084,
+  "cellule": 173,
+  "heure": 11.180556,
+  "dt": 12609,
+  "durees": [
+   59.9,
+   0,
+   0
+  ]
+ },
+ {
+  "date": [
+   -190,
+   9,
+   3
+  ],
+  "numero": "04353",
+  "astre": 1,
+  "type": "N",
+  "serie": 44,
+  "lunaison": -27079,
+  "cellule": 178,
+  "heure": 2.469722,
+  "dt": 12604,
+  "durees": [
+   208.4,
+   0,
+   0
+  ]
+ },
+ {
+  "date": [
+   -190,
+   9,
+   18
+  ],
+  "numero": "04309",
+  "astre": 0,
+  "type": "A",
+  "serie": 70,
+  "lunaison": -27078,
+  "cellule": 178,
+  "heure": 14.739444,
+  "dt": 12603,
+  "durees": []
+ },
+ {
+  "date": [
+   -190,
+   10,
+   2
+  ],
+  "numero": "04354",
+  "astre": 1,
+  "type": "N",
+  "serie": 82,
+  "lunaison": -27078,
+  "cellule": 179,
+  "heure": 14.142222,
+  "dt": 12603,
+  "durees": [
+   86.2,
+   0,
+   0
+  ]
+ },
+ {
+  "date": [
+   -189,
+   2,
+   28
+  ],
+  "numero": "04355",
+  "astre": 1,
+  "type": "T",
+  "serie": 49,
+  "lunaison": -27073,
+  "cellule": 184,
+  "heure": 6.383056,
+  "dt": 12598,
+  "durees": [
+   356.0,
+   210.4,
+   33.6
+  ]
+ },
+ {
+  "date": [
+   -189,
+   3,
+   14
+  ],
+  "numero": "04310",
+  "astre": 0,
+  "type": "T",
+  "serie": 75,
+  "lunaison": -27072,
+  "cellule": 184,
+  "heure": 10.493889,
+  "dt": 12597,
+  "durees": []
+ },
+ {
+  "date": [
+   -189,
+   8,
+   23
+  ],
+  "numero": "04356",
+  "astre": 1,
+  "type": "T",
+  "serie": 54,
+  "lunaison": -27067,
+  "cellule": 190,
+  "heure": 17.821111,
+  "dt": 12592,
+  "durees": [
+   303.1,
+   187.5,
+   16.9
+  ]
+ },
+ {
+  "date": [
+   -189,
+   9,
+   7
+  ],
+  "numero": "04311",
+  "astre": 0,
+  "type": "A",
+  "serie": 80,
+  "lunaison": -27066,
+  "cellule": 190,
+  "heure": 17.9225,
+  "dt": 12592,
+  "durees": []
+ },
+ {
+  "date": [
+   -188,
+   2,
+   2
+  ],
+  "numero": "04312",
+  "astre": 0,
+  "type": "P",
+  "serie": 47,
+  "lunaison": -27061,
+  "cellule": 195,
+  "heure": 17.453889,
+  "dt": 12587,
+  "durees": []
+ },
+ {
+  "date": [
+   -188,
+   2,
+   17
+  ],
+  "numero": "04357",
+  "astre": 1,
+  "type": "T",
+  "serie": 59,
+  "lunaison": -27061,
+  "cellule": 196,
+  "heure": 6.4375,
+  "dt": 12586,
+  "durees": [
+   370.4,
+   224.8,
+   79.0
+  ]
+ },
+ {
+  "date": [
+   -188,
+   7,
+   28
+  ],
+  "numero": "04313",
+  "astre": 0,
+  "type": "P",
+  "serie": 52,
+  "lunaison": -27055,
+  "cellule": 201,
+  "heure": 2.586389,
+  "dt": 12581,
+  "durees": []
+ },
+ {
+  "date": [
+   -188,
+   8,
+   12
+  ],
+  "numero": "04358",
+  "astre": 1,
+  "type": "T+",
+  "serie": 64,
+  "lunaison": -27055,
+  "cellule": 202,
+  "heure": 10.3175,
+  "dt": 12581,
+  "durees": [
+   319.6,
+   207.7,
+   86.2
+  ]
+ },
+ {
+  "date": [
+   -187,
+   1,
+   22
+  ],
+  "numero": "04314",
+  "astre": 0,
+  "type": "H",
+  "serie": 57,
+  "lunaison": -27049,
+  "cellule": 207,
+  "heure": 7.331389,
+  "dt": 12575,
+  "durees": []
+ },
+ {
+  "date": [
+   -187,
+   2,
+   5
+  ],
+  "numero": "04359",
+  "astre": 1,
+  "type": "P",
+  "serie": 69,
+  "lunaison": -27049,
+  "cellule": 208,
+  "heure": 8.066111,
+  "dt": 12575,
+  "durees": [
+   280.7,
+   27.9,
+   0
+  ]
+ },
+ {
+  "date": [
+   -187,
+   7,
+   17
+  ],
+  "numero": "04315",
+  "astre": 0,
+  "type": "T",
+  "serie": 62,
+  "lunaison": -27043,
+  "cellule": 213,
+  "heure": 10.488333,
+  "dt": 12569,
+  "durees": []
+ },
+ {
+  "date": [
+   -187,
+   8,
+   1
+  ],
+  "numero": "04360",
+  "astre": 1,
+  "type": "N",
+  "serie": 74,
+  "lunaison": -27043,
+  "cellule": 214,
+  "heure": 23.321944,
+  "dt": 12569,
+  "durees": [
+   261.1,
+   0,
+   0
+  ]
+ },
+ {
+  "date": [
+   -187,
+   12,
+   27
+  ],
+  "numero": "04361",
+  "astre": 1,
+  "type": "N",
+  "serie": 41,
+  "lunaison": -27038,
+  "cellule": 219,
+  "heure": 4.998611,
+  "dt": 12564,
+  "durees": [
+   230.7,
+   0,
+   0
+  ]
+ },
+ {
+  "date": [
+   -186,
+   1,
+   11
+  ],
+  "numero": "04316",
+  "astre": 0,
+  "type": "A",
+  "serie": 67,
+  "lunaison": -27037,
+  "cellule": 219,
+  "heure": 14.710556,
+  "dt": 12564,
+  "durees": []
+ },
+ {
+  "date": [
+   -177,
+   12,
+   22
+  ],
+  "numero": "04339",
+  "astre": 0,
+  "type": "A",
+  "serie": 58,
+  "lunaison": -26914,
+  "cellule": null,
+  "heure": 9.559444,
+  "dt": 12446,
+  "durees": []
+ }
+]
